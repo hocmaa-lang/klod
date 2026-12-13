@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL | קלוד בקליק</title>
+<meta name="description" content="התקנת קלוד קוד ב-Windows לפי התיעוד הרשמי: פקודת PowerShell, האם צריך Git for Windows, Windows רגיל או WSL, בדיקה עם claude doctor ופתרון תקלות נפוצות.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-code-windows/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL | קלוד בקליק">
+<meta property="og:description" content="התקנת קלוד קוד ב-Windows לפי התיעוד הרשמי: פקודת PowerShell, האם צריך Git for Windows, Windows רגיל או WSL, בדיקה עם claude doctor ופתרון תקלות נפוצות.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-code-windows/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxlvy5c4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL","item":"https://klod.ez-commerce.net/blog/claude-code-windows/"}]},{"@type":"BlogPosting","headline":"התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL","description":"התקנת קלוד קוד ב-Windows לפי התיעוד הרשמי: פקודת PowerShell, האם צריך Git for Windows, Windows רגיל או WSL, בדיקה עם claude doctor ופתרון תקלות נפוצות.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-code-windows/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"התקנת קלוד קוד ב-Windows","wordCount":1799,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"צריך להתקין Node.js כדי להתקין קלוד קוד ב-Windows?","acceptedAnswer":{"@type":"Answer","text":"לא, אם משתמשים במתקין המקורי (הפקודה irm ב-PowerShell). Node.js בגרסה 18 ומעלה נדרש רק למי שבוחר להתקין דרך npm, וזו לא הדרך שהתיעוד ממליץ עליה."}},{"@type":"Question","name":"צריך הרשאות מנהל (Administrator) כדי להתקין?","acceptedAnswer":{"@type":"Answer","text":"לא. לפי התיעוד הרשמי מריצים את פקודת ההתקנה מ-PowerShell או מ-CMD רגילים, וההתקנה נכתבת לתיקיית המשתמש, תחת %USERPROFILE%."}},{"@type":"Question","name":"קלוד קוד עובד בלי Git for Windows?","acceptedAnswer":{"@type":"Answer","text":"כן. Git for Windows אופציונלי. בלעדיו קלוד קוד מריץ פקודות דרך PowerShell. עם Git for Windows הוא משתמש גם ב-Git Bash, שכלי ה-Bash וכלי ה-Monitor צריכים."}},{"@type":"Question","name":"מה עדיף, Windows רגיל או WSL?","acceptedAnswer":{"@type":"Answer","text":"לרוב בעלי העסקים Windows רגיל מספיק: אין צורך בהתקנה נוספת והקבצים נשארים בתיקיות הרגילות. WSL 2 מתאים למי שעובד עם כלים של Linux או צריך sandboxing, שלא נתמך ב-Windows הרגיל."}},{"@type":"Question","name":"אחרי ההתקנה מופיעה השגיאה 'claude' is not recognized. מה עושים?","acceptedAnswer":{"@type":"Answer","text":"ברוב המקרים התיקייה %USERPROFILE%\\.local\\bin לא נמצאת ב-PATH. מוסיפים אותה עם שתי שורות PowerShell מהתיעוד, סוגרים את החלון ופותחים חלון חדש. אם השגיאה הופיעה מיד אחרי עדכון, משחזרים את claude.exe מקובץ הגיבוי."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL</h1>
+  <p class="lede">התקנת קלוד קוד ב-Windows לפי התיעוד הרשמי: פקודת PowerShell, האם צריך Git for Windows, Windows רגיל או WSL, בדיקה עם claude doctor ופתרון תקלות נפוצות.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-13">13 בדצמבר 2026</time> · 9 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">מה צריך לפני התקנת קלוד קוד ב-Windows</a></li><li><a href="#h-2">Windows רגיל או WSL: איך בוחרים</a></li><li><a href="#h-3">Git for Windows: מה הוא משנה בפועל</a></li><li><a href="#h-4">התקנת קלוד קוד ב-Windows, צעד אחרי צעד</a></li><li><a href="#h-5">בדיקה שההתקנה עובדת</a></li><li><a href="#h-6">תקלות נפוצות ב-Windows ואיך פותרים אותן</a></li><li><a href="#h-7">משימה ראשונה: סיכום קובץ הזמנות ב-Windows</a></li><li><a href="#h-8">מגבלות שכדאי להכיר ב-Windows</a></li><li><a href="#h-9">מקורות רשמיים</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>התקנת קלוד קוד ב-Windows לוקחת כמה דקות: פותחים PowerShell רגיל (לא כמנהל), מריצים <code dir="ltr">irm https://claude.ai/install.ps1 | iex</code>, פותחים חלון חדש ובודקים עם <code dir="ltr">claude --version</code>. לא צריך Node.js ולא צריך WSL. Git for Windows מומלץ אבל לא חובה, וצריך Windows 10 גרסה 1809 ומעלה במערכת של 64 ביט.</p></aside>
+<p>המדריך הזה עוסק רק ב-Windows. התמונה הכללית, כלומר מה זה קלוד קוד (Claude Code), איך עובדים איתו ואילו משימות לתת לו, נמצאת ב<a href="/claude-code/">מדריך המרכזי לקלוד קוד</a>. כאן נעבור על התקנת קלוד קוד ב-Windows לעומק: איזו דרך התקנה לבחור, מה Git for Windows משנה בפועל, איך בודקים שהכול תקין ואיך פותרים את התקלות שחוזרות אצל משתמשי Windows. כל פקודה כאן הועתקה מהתיעוד הרשמי כפי שהוא נראה היום.</p>
+<p>הערה לפני שמתחילים: הרבה מדריכים ברשת עדיין אומרים שצריך להתקין Node.js, או ש-WSL הוא חובה. זה כבר לא נכון. לפי <a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">עמוד ההתקנה הרשמי</a>, קלוד קוד רץ ישירות על Windows, והמתקין המומלץ לא צריך Node.js בכלל.</p>
+<h2 id="h-1">מה צריך לפני התקנת קלוד קוד ב-Windows</h2>
+<p>שלושה דברים לבדוק מראש:</p>
+<ul><li><strong>גרסת Windows.</strong> לפי דרישות המערכת: Windows 10 גרסה 1809 ומעלה, או Windows Server 2019 ומעלה. מעבד x64 או ARM64, ולפחות 4GB זיכרון.</li><li><strong>מערכת של 64 ביט.</strong> קלוד קוד לא תומך ב-Windows של 32 ביט. רוב המחשבים היום הם 64 ביט, אבל יש מלכודת אחת שנפרט בטבלת התקלות.</li><li><strong>מנוי מתאים.</strong> לפי התיעוד צריך חשבון Pro, Max, Ultra, Team, Enterprise או Console. החשבון החינמי של claude.ai לא כולל קלוד קוד. את המחירים בודקים <a href="https://claude.com/pricing" target="_blank" rel="noopener">בעמוד המחירים הרשמי</a>.</li></ul>
+<p>לא צריך הרשאות מנהל. ההתקנה נכתבת לתיקיית המשתמש שלכם, ולכן היא עובדת גם במחשב עבודה שבו אין לכם הרשאות Administrator, כל עוד מדיניות האבטחה של הארגון לא חוסמת אותה.</p>
+<h2 id="h-2">Windows רגיל או WSL: איך בוחרים</h2>
+<p>התיעוד מציע שלוש אפשרויות. הטבלה מבוססת על טבלת ההשוואה בעמוד ההתקנה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>אפשרות</th><th>מה צריך</th><th>Sandboxing</th><th>מתאים ל</th></tr></thead><tbody><tr><td data-l="אפשרות">Windows רגיל (Native)</td><td data-l="מה צריך">כלום. Git for Windows אופציונלי</td><td data-l="Sandboxing">לא נתמך</td><td data-l="מתאים ל">קבצים ותוכנות של Windows: אקסל, תיקיות על שולחן העבודה, דוחות</td></tr><tr><td data-l="אפשרות">WSL 2</td><td data-l="מה צריך">WSL 2 מופעל</td><td data-l="Sandboxing">נתמך</td><td data-l="מתאים ל">מי שעובד עם כלים של Linux או רוצה הרצת פקודות בסביבה מבודדת</td></tr><tr><td data-l="אפשרות">WSL 1</td><td data-l="מה צריך">WSL 1 מופעל</td><td data-l="Sandboxing">לא נתמך</td><td data-l="מתאים ל">רק אם WSL 2 לא זמין</td></tr></tbody></table></div>
+<p>ההמלצה לבעל עסק או למוכר אונליין: <strong>Windows רגיל</strong>. הקבצים שלכם כבר נמצאים בתיקיות של Windows, ואין צורך ללמוד סביבה נוספת. WSL שווה בדיקה רק אם כבר עובדים בו, או אם ה-sandboxing חשוב לכם.</p>
+<p>עוד נקודה לטובת Windows הרגיל: עמוד פתרון התקלות מציין שב-WSL, כשהפרויקט נמצא על כונן Windows (בנתיב שמתחיל ב-<code dir="ltr">/mnt/c/</code>), החיפוש בקבצים יכול להיות איטי ולהחזיר פחות תוצאות. הפתרונות שהתיעוד מציע הם להעביר את הפרויקט למערכת הקבצים של Linux, או להריץ את קלוד קוד ישירות ב-Windows.</p>
+<p>לא רוצים טרמינל בכלל? התיעוד מציע גם את <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">אפליקציית Claude למחשב</a>, שזמינה ל-Windows ומאפשרת לעבוד עם קלוד קוד בממשק גרפי.</p>
+<h2 id="h-3">Git for Windows: מה הוא משנה בפועל</h2>
+<p>זו השאלה שהכי מבלבלת משתמשי Windows, כי מדריכים ישנים מציגים אותו כחובה. לפי התיעוד העדכני הוא <strong>אופציונלי, אבל מומלץ</strong>:</p>
+<ul><li><strong>בלי Git for Windows</strong> קלוד קוד מריץ פקודות דרך כלי PowerShell. הכול עובד.</li><li><strong>עם Git for Windows</strong> קלוד קוד משתמש ב-Git Bash לכלי ה-Bash, וכלי PowerShell זמין לצידו (בחשבונות claude.ai ו-Console הוא פעיל כברירת מחדל). לפי התיעוד, גם כלי ה-Monitor צריך את Git Bash.</li></ul>
+<p>ההמלצה המעשית: התקינו אותו. התיעוד ממליץ עליו ב-Windows הרגיל, וחלק גדול מהסקריפטים והדוגמאות שתפגשו כתובים ל-Bash. מי שעובד ב-WSL לא צריך אותו.</p>
+<p>ההתקנה עצמה, לפי <a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener">מדריך הטרמינל הרשמי</a>:</p>
+<ol><li>נכנסים ל-<a href="https://git-scm.com/downloads/win" target="_blank" rel="noopener">git-scm.com/downloads/win</a> ומורידים את המתקין.</li><li>מריצים אותו ולוחצים Next בכל מסך, כדי לקבל את ברירות המחדל.</li><li>כשהוא שואל על עורך טקסט, משאירים את ברירת המחדל.</li><li>במסך &quot;Adjusting your PATH environment&quot; משאירים את האפשרות המומלצת מסומנת.</li></ol>
+<h2 id="h-4">התקנת קלוד קוד ב-Windows, צעד אחרי צעד</h2>
+<h3>שלב 1: פותחים PowerShell</h3>
+<p>לוחצים <code dir="ltr">Win + X</code> ובוחרים <strong>Windows PowerShell</strong> או <strong>Terminal</strong>. אם מחפשים בתפריט התחל, בוחרים <code dir="ltr">Windows PowerShell</code> ולא <code dir="ltr">Windows PowerShell (x86)</code>.</p>
+<p>איך יודעים שאתם ב-PowerShell ולא ב-CMD? בתחילת השורה מופיע <code dir="ltr">PS C:\Users\YourName&gt;</code>. ב-CMD השורה מתחילה ב-<code dir="ltr">C:\Users\YourName&gt;</code> בלי <code dir="ltr">PS</code>. ההבדל חשוב, כי לכל אחד מהם פקודת התקנה אחרת.</p>
+<h3>שלב 2: מריצים את פקודת ההתקנה</h3>
+<p>ב-PowerShell מדביקים (<code dir="ltr">Ctrl + V</code> או קליק ימני) ולוחצים Enter:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+<p><code dir="ltr">irm</code> מוריד את קובץ ההתקנה ו-<code dir="ltr">iex</code> מריץ אותו. הפקודה לא מציגה התקדמות בזמן ההורדה, אז משאירים את החלון פתוח ומחכים. בסיום תופיע ההודעה <code dir="ltr">Claude Code successfully installed!</code>.</p>
+<p>אם אתם ב-CMD, זו הפקודה המקבילה:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre></div>
+<h3>שלב 3: פותחים חלון חדש ומפעילים</h3>
+<p>סוגרים את החלון ופותחים PowerShell חדש. החלון הישן לא מכיר את ה-PATH המעודכן. עכשיו מפעילים:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude</code></pre></div>
+<p>בפעם הראשונה ייפתח דפדפן להתחברות עם חשבון Claude. אחרי ההתחברות חוזרים לטרמינל ומתחילים לעבוד.</p>
+<h3>דרך חלופית: WinGet</h3>
+<p>התיעוד מציע גם התקנה דרך מנהל החבילות של Windows:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>winget install Anthropic.ClaudeCode</code></pre></div>
+<p>ההבדל החשוב: התקנה דרך WinGet <strong>לא מתעדכנת לבד</strong>. צריך להריץ מדי פעם <code dir="ltr">winget upgrade Anthropic.ClaudeCode</code>. המתקין המקורי מתעדכן אוטומטית ברקע, ולכן הוא עדיף למי שלא רוצה לחשוב על זה.</p>
+<h3>ואם בחרתם ב-WSL</h3>
+<p>פותחים את הפצת ה-Linux שלכם ב-WSL ומריצים בתוכה את פקודת ההתקנה של Linux. את <code dir="ltr">claude</code> מתקינים ומפעילים מתוך הטרמינל של WSL, לא מ-PowerShell ולא מ-CMD:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+<h2 id="h-5">בדיקה שההתקנה עובדת</h2>
+<p>שתי פקודות, בחלון PowerShell חדש. הראשונה בודקת שהתוכנה נמצאת ושה-PATH תקין:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude --version</code></pre></div>
+<p>התקנה תקינה מחזירה מספר גרסה, למשל <code dir="ltr">2.1.211 (Claude Code)</code>. המספר אצלכם יהיה שונה, וזה בסדר.</p>
+<p>השנייה היא בדיקה מקיפה יותר:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude doctor</code></pre></div>
+<p>לפי התיעוד, <code dir="ltr">claude doctor</code> מדפיס אבחון של ההתקנה וההגדרות בלי לפתוח שיחה: תקינות ההתקנה, שגיאות בקובצי הגדרות ואזהרות עם הצעות לתיקון. הוא מציג גם את תוצאת ניסיון העדכון האוטומטי האחרון. אם קלוד קוד כבר פתוח, כותבים בתוכו <code dir="ltr">/doctor</code>, שבודק גם את ההגדרות ומציע תיקונים שאפשר להחיל אחרי אישור.</p>
+<h2 id="h-6">תקלות נפוצות ב-Windows ואיך פותרים אותן</h2>
+<p>כל הפתרונות בטבלה לקוחים מ<a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener">עמוד פתרון תקלות ההתקנה הרשמי</a>. הפקודות המלאות מופיעות מתחת לטבלה.</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מה מופיע</th><th>מה זה אומר</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה מופיע"><code dir="ltr">'irm' is not recognized</code></td><td data-l="מה זה אומר">אתם ב-CMD ולא ב-PowerShell</td><td data-l="מה עושים">פותחים PowerShell, או מריצים את פקודת ה-CMD</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">The token '&amp;&amp;' is not a valid statement separator</code></td><td data-l="מה זה אומר">הדבקתם את פקודת ה-CMD בתוך PowerShell</td><td data-l="מה עושים">מריצים את פקודת ה-PowerShell</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">A parameter cannot be found that matches parameter name 'fsSL'</code></td><td data-l="מה זה אומר">הרצתם את פקודת ה-Mac/Linux ב-PowerShell</td><td data-l="מה עושים">מריצים את פקודת ה-PowerShell</td></tr><tr><td data-l="מה מופיע">הפקודה מדפיסה טקסט של סקריפט ושום דבר לא מותקן</td><td data-l="מה זה אומר">הרצתם רק את החצי הראשון של הפקודה</td><td data-l="מה עושים">מריצים את הפקודה המלאה, כולל <code dir="ltr">iex</code></td></tr><tr><td data-l="מה מופיע"><code dir="ltr">'claude' is not recognized</code> אחרי ההתקנה</td><td data-l="מה זה אומר">התיקייה <code dir="ltr">%USERPROFILE%\.local\bin</code> לא ב-PATH</td><td data-l="מה עושים">מוסיפים אותה (פקודה 1) ופותחים חלון חדש</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">'claude' is not recognized</code> מיד אחרי עדכון</td><td data-l="מה זה אומר">העדכון נכשל באמצע ו-<code dir="ltr">claude.exe</code> חסר</td><td data-l="מה עושים">משחזרים מהגיבוי (פקודה 2)</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">Claude Code does not support 32-bit Windows</code></td><td data-l="מה זה אומר">פתחתם את <code dir="ltr">Windows PowerShell (x86)</code></td><td data-l="מה עושים">פותחים <code dir="ltr">Windows PowerShell</code> בלי x86 ומתקינים שוב</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">Could not create SSL/TLS secure channel</code></td><td data-l="מה זה אומר">נפוץ במחשבי Windows 10 ישנים</td><td data-l="מה עושים">מפעילים TLS 1.2 ומריצים שוב (פקודה 3)</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">The process cannot access the file ... being used by another process</code></td><td data-l="מה זה אומר">התקנה קודמת עדיין רצה, או שאנטי-וירוס סורק את הקובץ</td><td data-l="מה עושים">סוגרים חלונות התקנה אחרים, מוחקים את תיקיית ההורדות ומתקינים שוב (פקודה 4)</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">requires either Git for Windows (for bash) or PowerShell</code></td><td data-l="מה זה אומר">קלוד קוד לא מצא אף מעטפת</td><td data-l="מה עושים">מוודאים ש-PowerShell ב-PATH, או מתקינים Git for Windows עם Add to PATH</td></tr><tr><td data-l="מה מופיע"><code dir="ltr">claude</code> פותח את אפליקציית Claude במקום הטרמינל</td><td data-l="מה זה אומר">גרסה ישנה של אפליקציית Claude למחשב תופסת את הפקודה</td><td data-l="מה עושים">מעדכנים את אפליקציית Claude לגרסה האחרונה</td></tr><tr><td data-l="מה מופיע">טרמינל בתוך VS Code לא מכיר את <code dir="ltr">claude</code></td><td data-l="מה זה אומר">העורך קרא את ה-PATH לפני ההתקנה</td><td data-l="מה עושים">סוגרים את העורך לגמרי ופותחים מחדש</td></tr></tbody></table></div>
+<p><strong>פקודה 1: הוספת קלוד קוד ל-PATH.</strong> קודם בודקים שהקובץ קיים (<code dir="ltr">True</code> אומר שכן):</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>Test-Path &quot;$env:USERPROFILE\.local\bin\claude.exe&quot;</code></pre></div>
+<p>ואז מוסיפים את התיקייה ל-PATH של המשתמש, סוגרים את החלון ופותחים חדש:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>$currentPath = [Environment]::GetEnvironmentVariable('PATH', 'User')
+[Environment]::SetEnvironmentVariable('PATH', &quot;$currentPath;$env:USERPROFILE\.local\bin&quot;, 'User')</code></pre></div>
+<p><strong>פקודה 2: שחזור <code dir="ltr">claude.exe</code> אחרי עדכון שנכשל.</strong> בעדכון, קלוד קוד שומר את הגרסה הקודמת בשם שמתחיל ב-<code dir="ltr">claude.exe.old.</code>. הפקודה מחזירה את הגיבוי האחרון לשם המקורי:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>Get-ChildItem &quot;$env:USERPROFILE\.local\bin\claude.exe.old.*&quot; | Sort-Object Name | Select-Object -Last 1 | Rename-Item -NewName claude.exe</code></pre></div>
+<p>אם אין קובץ גיבוי, פשוט מריצים שוב את פקודת ההתקנה.</p>
+<p><strong>פקודה 3: הפעלת TLS 1.2 ב-Windows 10 ישן:</strong></p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+irm https://claude.ai/install.ps1 | iex</code></pre></div>
+<p><strong>פקודה 4: ניקוי תיקיית ההורדות והתקנה מחדש:</strong></p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>Remove-Item -Recurse -Force &quot;$env:USERPROFILE\.claude\downloads&quot;
+irm https://claude.ai/install.ps1 | iex</code></pre></div>
+<p><strong>ואם Git מותקן אבל קלוד קוד לא מוצא אותו:</strong> מוצאים איפה הוא מותקן עם <code dir="ltr">where.exe git</code>, ומגדירים את הנתיב לקובץ <code dir="ltr">bin\bash.exe</code> באותה התקנה בקובץ <code dir="ltr">settings.json</code> של קלוד קוד (בתיקייה <code dir="ltr">%USERPROFILE%\.claude</code>). זו הדוגמה מהתיעוד:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>{
+  &quot;env&quot;: {
+    &quot;CLAUDE_CODE_GIT_BASH_PATH&quot;: &quot;C:\\Program Files\\Git\\bin\\bash.exe&quot;
+  }
+}</code></pre></div>
+<p><strong>שגיאת <code dir="ltr">running scripts is disabled on this system</code>?</strong> לפי התיעוד היא מופיעה רק בהתקנה דרך npm, ולא משפיעה על פקודת ההתקנה של PowerShell. הפתרון הפשוט: להתקין עם המתקין המקורי במקום npm.</p>
+<h2 id="h-7">משימה ראשונה: סיכום קובץ הזמנות ב-Windows</h2>
+<p>ההתקנה עובדת. עכשיו משימה קצרה שמראה אם הכול באמת מחובר: קריאת קבצים, הרצת פקודות ויצירת קובץ חדש. צריך קובץ CSV של הזמנות, מאמזון, משופיפיי או מכל מערכת אחרת.</p>
+<p><strong>הכנה ב-PowerShell.</strong> יוצרים תיקייה חדשה על שולחן העבודה. שם תיקייה באנגלית חוסך בלבול בהקלדה בטרמינל:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>mkdir &quot;$env:USERPROFILE\Desktop\claude-test&quot;</code></pre></div>
+<p>מעתיקים לתיקייה עותק של קובץ ה-CSV דרך סייר הקבצים, כרגיל. אחר כך נכנסים אליה ומפעילים את קלוד קוד:</p>
+<div class="code"><span class="lbl">powershell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>cd &quot;$env:USERPROFILE\Desktop\claude-test&quot;
+claude</code></pre></div>
+<p><strong>לפני הבקשה הראשונה: מצב הרשאות.</strong> לפי <a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">עמוד מצבי ההרשאות</a>, בגרסאות העדכניות סשן חדש בטרמינל מתחיל לרוב במצב auto: מודל נוסף בודק את הפעולות במקומכם, וקלוד לא עוצר לשאול על כל פעולה. בשורת המצב למטה יופיע <code dir="ltr">⏵⏵ auto mode on</code>. בתרגיל ראשון עדיף לראות כל פעולה בעיניים: לוחצים <code dir="ltr">Shift+Tab</code> פעם אחת, עד שמופיע <code dir="ltr">⏸ manual mode on</code>. במצב הזה קלוד עוצר ושואל לפני רוב הפעולות שעורכות קבצים, מריצות פקודות או ניגשות לרשת.</p>
+<p><strong>בקשה ראשונה: בדיקת הבנה, בלי שינויים.</strong></p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תקרא את קובץ ה-CSV בתיקייה. תגיד לי אילו עמודות יש בו, מאיזה תאריך עד איזה תאריך הוא, וכמה שורות יש. אל תשנה שום דבר.</code></pre></div>
+<p>קלוד יקרא את הקובץ בעצמו ויענה. אם הוא טועה בשם של עמודה, זה הזמן לתקן אותו.</p>
+<p><strong>בקשה שנייה: יצירת קובץ סיכום.</strong></p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תיצור קובץ חדש בשם summary.csv: שורה לכל מוצר, עם כמות יחידות וסך הכנסות, ממוין מהגבוה לנמוך. אל תשנה את הקובץ המקורי. בסוף תראה לי את סך ההכנסות בקובץ המקורי ואת סך ההכנסות ב-summary.csv, כדי שאוודא שהם זהים.</code></pre></div>
+<p>מה יקרה: במצב manual קלוד יבקש אישור לפני שהוא מריץ פקודה או יוצר קובץ. בלי Git for Windows הפקודות ירוצו ב-PowerShell, ועם Git for Windows הוא יכול להשתמש גם ב-Bash. קוראים כל בקשת אישור לפני שמאשרים.</p>
+<p><strong>איך בודקים את התוצאה:</strong> פותחים את <code dir="ltr">summary.csv</code> באקסל, ומוודאים ששני הסכומים שקלוד הציג זהים. אם יש פער, שואלים אותו מאיפה הוא מגיע. בדרך כלל זו שורת סיכום או החזרים בקובץ המקורי. אם הכול תקין, ההתקנה מוכנה לעבודה אמיתית. להמשך, כולל קובץ CLAUDE.md, מצבי הרשאות וביטול שינויים, עברו ל<a href="/claude-code/">מדריך המרכזי</a>.</p>
+<h2 id="h-8">מגבלות שכדאי להכיר ב-Windows</h2>
+<ul><li><strong>אין sandboxing ב-Windows הרגיל.</strong> הרצת פקודות בסביבה מבודדת נתמכת רק ב-WSL 2. ב-Windows הרגיל ההגנה היא מצב ההרשאות שבחרתם: במצב manual אתם מאשרים כל פעולה, ולכן חשוב לקרוא כל פקודה לפני שמאשרים.</li><li><strong>כלי PowerShell עדיין בתצוגה מקדימה (preview).</strong> לפי התיעוד, בשלב הזה הוא לא טוען פרופילים של PowerShell. כלומר, קיצורים והגדרות שהוספתם לפרופיל לא יהיו זמינים לקלוד.</li><li><strong>WinGet לא מתעדכן לבד.</strong> מי שהתקין דרכו צריך לעדכן ידנית, או לעבור למתקין המקורי.</li><li><strong>WSL על קבצי Windows איטי יותר.</strong> פרויקט שנמצא בנתיב <code dir="ltr">/mnt/c/</code> עלול להחזיר פחות תוצאות חיפוש. אם הקבצים שלכם על Windows, עדיף להריץ את קלוד קוד ב-Windows.</li><li><strong>תצוגת עברית בטרמינל.</strong> קלוד קוד מבין עברית היטב, אבל בטרמינל שורה שמערבבת עברית ואנגלית מוצגת לפעמים בסדר הפוך. אם זה מפריע, אפליקציית Claude למחשב היא חלופה נוחה. הרחבה על כך במדריך המרכזי.</li></ul>
+<h2 id="h-9">מקורות רשמיים</h2>
+<ul><li><a href="https://code.claude.com/docs/en/setup" target="_blank" rel="noopener">התקנה ודרישות מערכת</a></li><li><a href="https://code.claude.com/docs/en/troubleshoot-install" target="_blank" rel="noopener">פתרון תקלות התקנה והתחברות</a></li><li><a href="https://code.claude.com/docs/en/terminal-guide" target="_blank" rel="noopener">מדריך טרמינל למתחילים, כולל Windows</a></li><li><a href="https://code.claude.com/docs/en/troubleshooting" target="_blank" rel="noopener">פתרון תקלות כללי, כולל WSL</a></li><li><a href="https://code.claude.com/docs/en/tools-reference#powershell-tool" target="_blank" rel="noopener">כלי PowerShell ומגבלותיו</a></li><li><a href="https://code.claude.com/docs/en/quickstart" target="_blank" rel="noopener">מדריך התחלה מהירה</a></li><li><a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener">מצבי הרשאות</a></li></ul>
+<p>רוצים ללמוד עוד? כל <a href="/guides/">המדריכים באתר</a> נכתבים באותה שיטה.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>צריך להתקין Node.js כדי להתקין קלוד קוד ב-Windows?</summary><p>לא, אם משתמשים במתקין המקורי (הפקודה irm ב-PowerShell). Node.js בגרסה 18 ומעלה נדרש רק למי שבוחר להתקין דרך npm, וזו לא הדרך שהתיעוד ממליץ עליה.</p></details><details><summary>צריך הרשאות מנהל (Administrator) כדי להתקין?</summary><p>לא. לפי התיעוד הרשמי מריצים את פקודת ההתקנה מ-PowerShell או מ-CMD רגילים, וההתקנה נכתבת לתיקיית המשתמש, תחת %USERPROFILE%.</p></details><details><summary>קלוד קוד עובד בלי Git for Windows?</summary><p>כן. Git for Windows אופציונלי. בלעדיו קלוד קוד מריץ פקודות דרך PowerShell. עם Git for Windows הוא משתמש גם ב-Git Bash, שכלי ה-Bash וכלי ה-Monitor צריכים.</p></details><details><summary>מה עדיף, Windows רגיל או WSL?</summary><p>לרוב בעלי העסקים Windows רגיל מספיק: אין צורך בהתקנה נוספת והקבצים נשארים בתיקיות הרגילות. WSL 2 מתאים למי שעובד עם כלים של Linux או צריך sandboxing, שלא נתמך ב-Windows הרגיל.</p></details><details><summary>אחרי ההתקנה מופיעה השגיאה 'claude' is not recognized. מה עושים?</summary><p>ברוב המקרים התיקייה %USERPROFILE%\.local\bin לא נמצאת ב-PATH. מוסיפים אותה עם שתי שורות PowerShell מהתיעוד, סוגרים את החלון ופותחים חלון חדש. אם השגיאה הופיעה מיד אחרי עדכון, משחזרים את claude.exe מקובץ הגיבוי.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-amazon-listing/"><span class="k">איקומרס</span><h3>כתיבת ליסטינג לאמזון עם קלוד: פרומפטים מלאים ובדיקת מגבלות</h3><p>איך כותבים כותרת, בולטים, תיאור ומילות חיפוש לאמזון עם קלוד: פרומפטים להעתקה, דוגמה מלאה ובדיקה של מגבלות התווים והטענות האסורות.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-product-reviews-analysis/"><span class="k">איקומרס</span><h3>ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר</h3><p>מדריך מעשי לניתוח ביקורות עם קלוד: איך מכינים קובץ ביקורות של מתחרים, אילו פרומפטים להריץ, ואיך בודקים שהספירות והציטוטים אמיתיים.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-hebrew/"><span class="k">יסודות</span><h3>קלוד בעברית: איך לקבל תשובות טובות ולפתור בעיות כיווניות</h3><p>איך קלוד עובד בעברית, איך מגדירים שיענה תמיד בעברית, איך מנסחים בקשות לטקסט שיווקי, ומה עושים כשעברית ואנגלית מתהפכות באותה שורה.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="התקנת קלוד קוד ב-Windows">
+    <label class="vh" for="em-התקנת קלוד קוד ב-Windows">כתובת מייל</label>
+    <input id="em-התקנת קלוד קוד ב-Windows" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxlvy5c4" defer></script>
+</body>
+</html>

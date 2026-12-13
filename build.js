@@ -45,7 +45,7 @@ function md(src) {
       const label = m[2] || (m[1] && m[1] !== 'text' ? m[1] : ''); const buf = []; i++;
       while (i < lines.length && !/^```\s*$/.test(lines[i])) { buf.push(lines[i]); i++; }
       i++;
-      out.push(`<div class="code">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<button class="copy" type="button">העתקה</button><pre dir="ltr"><code>${esc(buf.join('\n'))}</code></pre></div>`);
+      out.push(`<div class="code">${label ? `<span class="lbl">${esc(label)}</span>` : ''}<button class="copy" type="button">העתקה</button><pre dir="${/^(bash|powershell|sh|json)$/.test(m[1]) || !/[\u0590-\u05FF]/.test(buf.join('')) ? 'ltr' : 'rtl'}"><code>${esc(buf.join('\n'))}</code></pre></div>`);
       continue;
     }
     if ((m = l.match(/^(##|###)\s+(.*)$/))) {

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר | קלוד בקליק</title>
+<meta name="description" content="מדריך מעשי לניתוח ביקורות עם קלוד: איך מכינים קובץ ביקורות של מתחרים, אילו פרומפטים להריץ, ואיך בודקים שהספירות והציטוטים אמיתיים.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-product-reviews-analysis/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר | קלוד בקליק">
+<meta property="og:description" content="מדריך מעשי לניתוח ביקורות עם קלוד: איך מכינים קובץ ביקורות של מתחרים, אילו פרומפטים להריץ, ואיך בודקים שהספירות והציטוטים אמיתיים.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-product-reviews-analysis/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxlvy5c4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר","item":"https://klod.ez-commerce.net/blog/claude-product-reviews-analysis/"}]},{"@type":"BlogPosting","headline":"ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר","description":"מדריך מעשי לניתוח ביקורות עם קלוד: איך מכינים קובץ ביקורות של מתחרים, אילו פרומפטים להריץ, ואיך בודקים שהספירות והציטוטים אמיתיים.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-product-reviews-analysis/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"ניתוח ביקורות עם קלוד","wordCount":1150,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אפשר להעלות לקלוד קובץ אקסל או CSV עם ביקורות?","acceptedAnswer":{"@type":"Answer","text":"כן. לפי מרכז העזרה של Claude, אפשר להעלות לשיחה קובצי CSV ו-XLSX. כדי להעלות XLSX צריך להפעיל בהגדרות את Code execution and file creation. בשיחה אחת אפשר לצרף עד 20 קבצים."}},{"@type":"Question","name":"כמה ביקורות כדאי להכניס לניתוח אחד?","acceptedAnswer":{"@type":"Answer","text":"אין מספר קסם. מספיק שיש לכל מוצר מספיק ביקורות שליליות כדי לראות דפוס, ולא רק תלונה בודדת. אם הקובץ גדול מאוד, מרכז העזרה ממליץ לחלק אותו לחלקים קטנים יותר."}},{"@type":"Question","name":"קלוד יכול להמציא ציטוטים מתוך הביקורות?","acceptedAnswer":{"@type":"Answer","text":"כן, זה יכול לקרות, כמו בכל מודל שפה. לכן מבקשים מספר שורה לכל ציטוט, ובודקים כמה ציטוטים מול הקובץ המקורי לפני שמשתמשים בהם."}},{"@type":"Question","name":"מותר לאסוף ביקורות של מתחרים מאמזון?","acceptedAnswer":{"@type":"Answer","text":"קראו קודם את תנאי השימוש של הפלטפורמה. אל תשתמשו בכלי גריפה שעוקפים חסימות או מפרים את התנאים. העתקה ידנית של מדגם קטן, ייצוא של הביקורות שלכם או כלי מחקר שמותר לכם להשתמש בו הם דרכים בטוחות יותר."}},{"@type":"Question","name":"האם השיחות שלי עם קלוד משמשות לאימון המודל?","acceptedAnswer":{"@type":"Answer","text":"בחשבונות Free, Pro ו-Max זה תלוי בהגדרה Help Improve our AI models תחת Settings ואז Privacy. אפשר לכבות אותה בכל רגע. בשיחות Incognito השיחות לא משמשות לשיפור Claude."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>ניתוח ביקורות עם קלוד: מביקורות מתחרים לרעיונות למוצר</h1>
+  <p class="lede">מדריך מעשי לניתוח ביקורות עם קלוד: איך מכינים קובץ ביקורות של מתחרים, אילו פרומפטים להריץ, ואיך בודקים שהספירות והציטוטים אמיתיים.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-13">13 בדצמבר 2026</time> · 6 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">למה ניתוח ביקורות עם קלוד ולא סתם לקרוא ביקורות?</a></li><li><a href="#h-2">שלב 1: איסוף הביקורות, בלי להפר תנאי שימוש</a></li><li><a href="#h-3">דוגמה מלאה: שלוש כוסות תרמיות מתחרות</a></li><li><a href="#h-4">ארבעה פרומפטים לניתוח ביקורות עם קלוד, לפי הסדר</a></li><li><a href="#h-5">איך בודקים שהניתוח נכון</a></li><li><a href="#h-6">טעויות נפוצות בניתוח ביקורות, ואיך נמנעים מהן</a></li><li><a href="#h-7">פרטיות ומגבלות שכדאי לדעת</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>ניתוח ביקורות עם קלוד (Claude) עובד הכי טוב כשמעלים קובץ CSV מסודר של ביקורות, מבקשים מקלוד לספור תלונות לפי נושא עם קוד ולא בהערכה, ודורשים ציטוט עם מספר שורה לכל טענה. ככה מקבלים בתוך שיחה אחת רשימת כאבים עם מספרים, יתרונות שהלקוחות אוהבים, רעיונות לשיפור המוצר וזוויות לליסטינג, וגם דרך לבדוק שהכול אמיתי.</p></aside>
+<p>ביקורות של מתחרים הן מחקר שוק חינמי: הלקוחות כבר כתבו מה שבר להם, מה הפתיע אותם לטובה ומה הם היו רוצים אחרת. הבעיה היא הכמות. אף אחד לא קורא 600 ביקורות על שלושה מוצרים ומסכם אותן בלי לפספס. ניתוח ביקורות עם קלוד פותר בדיוק את זה, בתנאי שעובדים בשיטה. במדריך הזה תמצאו קובץ לדוגמה, ארבעה פרומפטים מוכנים להעתקה, ודרך לבדוק את התוצאה לפני שמחליטים על שינוי במוצר.</p>
+<h2 id="h-1">למה ניתוח ביקורות עם קלוד ולא סתם לקרוא ביקורות?</h2>
+<p>כשקוראים ביקורות לבד, נזכרים בעיקר בביקורות הצועקות. ביקורת אחת עם תמונה של מכסה שבור נשארת בראש, גם אם היא תלונה יחידה. מה שצריך הוא ספירה: כמה לקוחות התלוננו על דליפה, כמה על הידית, וכמה מהתלונות חוזרות אצל כל המתחרים ולא רק אצל אחד.</p>
+<p>כאן קלוד עוזר בשלוש דרכים:</p>
+<ul><li><strong>מקבץ ניסוחים שונים לנושא אחד.</strong> &quot;leaks in my bag&quot;, &quot;lid doesn't seal&quot; ו-&quot;water everywhere&quot; הם אותה בעיה. קלוד מזהה את זה גם כשהמילים שונות.</li><li><strong>סופר באמת, אם מבקשים.</strong> לפי מרכז העזרה של Claude, כשמופעלת היכולת Code execution and file creation, קלוד יכול לכתוב סקריפטים בפייתון לניתוח נתונים ולעבד קובצי CSV ו-TSV (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">מקור</a>). המשמעות: הוא יכול לספור שורות בקוד במקום לנחש.</li><li><strong>מתרגם תובנות לפעולות.</strong> מאותה רשימת כאבים הוא יכול לגזור רעיונות לשיפור המוצר, נקודות לליסטינג ושאלות ל-FAQ.</li></ul>
+<p>מה שקלוד לא עושה: הוא לא יודע אם ביקורת אמיתית או מזויפת, והוא לא מכיר את עלויות הייצור שלכם. את ההחלטה עדיין מקבלים אתם.</p>
+<h2 id="h-2">שלב 1: איסוף הביקורות, בלי להפר תנאי שימוש</h2>
+<p>לפני הכלים, שאלה של כללים. לכל פלטפורמה יש תנאי שימוש, וכדאי לבדוק מה הם אומרים על איסוף תוכן לפני שמתחילים. אל תריצו כלי גריפה שעוקפים חסימות, ואל תבקשו מקלוד לכתוב כזה. יש דרכים מספיק טובות בלי זה:</p>
+<ol><li><strong>הביקורות שלכם.</strong> אם אתם המוכרים, השתמשו בייצוא או בכלים שהפלטפורמה או ספק הנתונים שלכם מאפשרים לכם.</li><li><strong>העתקה ידנית של מדגם.</strong> לשלושה מתחרים, העתקה של 30 עד 60 ביקורות לכל מוצר, עם דגש על 1 עד 3 כוכבים, מספיקה בדרך כלל כדי להתחיל לראות דפוסים.</li><li><strong>כלי מחקר שמותר לכם להשתמש בו.</strong> אם אתם כבר משלמים על כלי מחקר שוק שמציג ביקורות ומאפשר ייצוא, בדקו בתנאים שלו שהשימוש הזה מותר.</li></ol>
+<p>שמרו הכול בגיליון אחד, שורה לכל ביקורת. את הגיליון שומרים כ-CSV. לפי מרכז העזרה, קלוד מקבל בשיחה קבצים מסוגים כמו CSV, XLSX, TXT, PDF ו-DOCX, עד 20 קבצים בשיחה אחת. כדי להעלות XLSX צריך להפעיל את Code execution and file creation בהגדרות, ולכן CSV הוא הבחירה הפשוטה (<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">מקור</a>).</p>
+<h2 id="h-3">דוגמה מלאה: שלוש כוסות תרמיות מתחרות</h2>
+<p>נניח שאתם שוקלים להשיק כוס תרמית עם ידית ורוצים לדעת מה מציק לקונים של שלושת המתחרים הבולטים. <strong>הנתונים כאן להמחשה בלבד</strong>: שמות המוצרים והביקורות בדויים, והקובץ קצר כדי שיהיה קל לעקוב. בעבודה אמיתית יהיו בו מאות שורות.</p>
+<p>הקובץ נקרא <code dir="ltr">reviews.csv</code>. הביקורות באנגלית, כמו באמזון ארה״ב, והפלט יהיה בעברית:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>row,product,rating,date,text
+1,Competitor A,2,2026-10-02,&quot;Lid leaks when the bottle tips over in my bag. Coffee everywhere.&quot;
+2,Competitor A,5,2026-10-05,&quot;Keeps ice for a full day. Handle is comfortable.&quot;
+3,Competitor A,1,2026-10-11,&quot;Doesn't fit my car cup holder. Had to return it.&quot;
+4,Competitor A,3,2026-10-20,&quot;Great cold retention but the lid seal is weak.&quot;
+5,Competitor B,1,2026-09-14,&quot;Paint started chipping after two weeks in the dishwasher.&quot;
+6,Competitor B,4,2026-09-21,&quot;Fits the cup holder, light, but the straw is hard to clean.&quot;
+7,Competitor B,2,2026-10-01,&quot;Paint peeled off near the base. Looks cheap now.&quot;
+8,Competitor B,5,2026-10-08,&quot;Love the colors and it fits my car.&quot;
+9,Competitor C,2,2026-09-30,&quot;Too heavy when full, my wrist hurts.&quot;
+10,Competitor C,1,2026-10-03,&quot;Lid leaked on day one. Water all over my desk.&quot;
+11,Competitor C,5,2026-10-15,&quot;Ice still there after 24 hours. Worth it.&quot;
+12,Competitor C,3,2026-10-22,&quot;Straw cleaning brush not included, mold in the straw.&quot;</code></pre></div>
+<p>עכשיו פותחים שיחה חדשה ב-claude.ai, מוודאים ש-Code execution and file creation מופעל תחת Settings ואז Capabilities (בממשק ההגדרות המעודכן השם הוא Create and edit files), ומעלים את הקובץ. אם תחזרו על הניתוח כל חודש, כדאי לפתוח פרויקט (Project) ולשים בו את ההוראות הקבועות, כך שלא תצטרכו להדביק אותן מחדש בכל שיחה (<a href="https://support.claude.com/en/articles/9517075-what-are-projects" target="_blank" rel="noopener">מקור</a>).</p>
+<h2 id="h-4">ארבעה פרומפטים לניתוח ביקורות עם קלוד, לפי הסדר</h2>
+<p>מריצים אותם באותה שיחה, אחד אחרי השני. כל פרומפט נשען על התוצאה של הקודם.</p>
+<h3>פרומפט 1: קיבוץ כאבים עם ספירה</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי קובץ reviews.csv עם ביקורות על שלושה מוצרים מתחרים בקטגוריית כוסות תרמיות.
+כל שורה היא ביקורת, ויש עמודת row עם מספר שורה.
+
+המשימה:
+1. קרא את כל הביקורות וקבע רשימה של עד 8 נושאי תלונה (למשל: דליפה מהמכסה, התאמה למחזיק כוסות).
+2. סווג כל ביקורת לנושא אחד או יותר. ביקורת חיובית בלבד מסווגת ל&quot;אין תלונה&quot;.
+3. ספור באמצעות קוד, לא בהערכה, כמה ביקורות יש בכל נושא, בפילוח לפי מוצר.
+4. הצג טבלה: נושא | Competitor A | Competitor B | Competitor C | סה&quot;כ | מספרי השורות.
+5. סמן אילו נושאים מופיעים אצל לפחות שני מתחרים. אלה בעיות של הקטגוריה, לא של מוצר אחד.
+
+ענה בעברית. אל תוסיף נושא שאין לו לפחות ביקורת אחת בקובץ.</code></pre></div>
+<p><strong>מה תקבלו:</strong> בדוגמה שלמעלה, דליפה מהמכסה תופיע בשורות 1, 4 ו-10, אצל שני מתחרים, ולכן היא בעיה של הקטגוריה. קילוף צבע יופיע רק אצל Competitor B, בשורות 5 ו-7. עמודת מספרי השורות היא מה שמאפשר לבדוק אחר כך.</p>
+<h3>פרומפט 2: ראיות בציטוט</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>לכל אחד משלושת נושאי התלונה הגדולים בטבלה:
+- תן עד 3 ציטוטים מדויקים מהקובץ, מילה במילה, באנגלית המקורית.
+- ליד כל ציטוט כתוב את מספר השורה ואת שם המוצר.
+- אם אין מספיק ציטוטים, כתוב זאת. אל תנסח ציטוט משלך.
+
+אחר כך, בנפרד: אילו דברים הלקוחות משבחים שוב ושוב? אותו פורמט, עם מספרי שורות.</code></pre></div>
+<p>החלק השני חשוב לא פחות. יתרונות שחוזרים, כמו שמירה על קרח לאורך יום שלם בשורות 2, 4 ו-11, הם הסף המינימלי: מוצר חדש שלא עומד בהם יקבל ביקורות רעות גם אם תיקן את המכסה.</p>
+<h3>פרומפט 3: רעיונות לשיפור המוצר</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>על סמך הטבלה והציטוטים, הצע שיפורים למוצר שלנו.
+לכל רעיון כתוב:
+- איזה נושא תלונה הוא פותר, וכמה ביקורות בקובץ תומכות בו.
+- מה בדיוק לבקש מהמפעל (למשל: אטם כפול במכסה, צבע אבקה במקום צבע רגיל).
+- מה צריך לבדוק בדוגמה מהמפעל לפני הזמנה.
+- רמת ביטחון: גבוהה, בינונית או נמוכה, ולמה.
+
+אל תמציא נתונים על עלויות או על חומרים. אם משהו דורש בדיקה מול ספק, כתוב &quot;לבדוק מול ספק&quot;.</code></pre></div>
+<h3>פרומפט 4: זוויות לליסטינג</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>עכשיו תרגם את הממצאים לליסטינג באמזון ארה&quot;ב, באנגלית:
+1. 5 רעיונות לבולטים, כל אחד עונה על כאב שמופיע בטבלה. ציין את מספרי השורות שמצדיקים אותו.
+2. 3 שאלות ותשובות שאפשר להכניס לתוכן התמונות או לשאלות הנפוצות (למשל: האם נכנס למחזיק כוסות).
+3. רעיון לתמונה אחת לכל אחד משלושת הכאבים הגדולים.
+
+כתוב רק הבטחות שהמוצר שלנו באמת יכול לעמוד בהן. היכן שצריך מידע מאיתנו (מידות, בדיקות דליפה), השאר [למלא] במקום לנחש.</code></pre></div>
+<p>ההוראה האחרונה חוסכת בעיה מוכרת: טענה כמו &quot;100% leakproof&quot; שנכתבה בלי בדיקה עלולה להפוך בעצמה לנושא הביקורות השליליות הבא.</p>
+<h2 id="h-5">איך בודקים שהניתוח נכון</h2>
+<p>אל תעבירו את הטבלה לספק או למעצב לפני שלוש בדיקות קצרות:</p>
+<ol><li><strong>בדיקה מדגמית של ספירה.</strong> בחרו נושא אחד, סננו בגיליון לפי מילת מפתח (למשל leak או lid) וספרו בעצמכם. אם הספירה שלכם רחוקה מזו של קלוד, בקשו ממנו להציג את הקוד שהריץ ואת רשימת השורות לכל נושא.</li><li><strong>בדיקת ציטוטים.</strong> קחו שלושה ציטוטים וחפשו אותם בקובץ לפי מספר השורה (Ctrl+F). ציטוט שלא מופיע מילה במילה הוא סימן אזהרה לכל הסיכום, לא רק לשורה הזו.</li><li><strong>בדיקת כיסוי.</strong> שאלו: &quot;כמה שורות לא סווגו לאף נושא, ומה כתוב בהן?&quot;. ככה תופסים נושא שנבלע.</li></ol>
+<p>אם משהו לא מסתדר, הפרומפט הבא עוזר:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>עבור על הטבלה שהכנת. לכל נושא, הדפס את רשימת מספרי השורות ששויכו אליו ואת הקוד שספר אותן.
+אם מצאת טעות בסיווג או בספירה, תקן והצג טבלה מעודכנת עם הסבר מה השתנה.</code></pre></div>
+<h2 id="h-6">טעויות נפוצות בניתוח ביקורות, ואיך נמנעים מהן</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>הטעות</th><th>מה קורה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="הטעות">מדביקים טקסט בלי מספרי שורות</td><td data-l="מה קורה">אי אפשר לבדוק אף ציטוט או ספירה</td><td data-l="מה עושים">מוסיפים עמודת row לפני ההעלאה</td></tr><tr><td data-l="הטעות">מבקשים &quot;תסכם את הביקורות&quot;</td><td data-l="מה קורה">מקבלים סיכום כללי בלי מספרים</td><td data-l="מה עושים">מבקשים נושאים, ספירה בקוד וטבלה לפי מוצר</td></tr><tr><td data-l="הטעות">מערבבים שוקים ותקופות</td><td data-l="מה קורה">תלונה שתוקנה לפני שנה נראית עדכנית</td><td data-l="מה עושים">עמודת date, וסינון לתקופה אחת</td></tr><tr><td data-l="הטעות">רק ביקורות של כוכב אחד</td><td data-l="מה קורה">לא רואים מה הלקוחות אוהבים ומה חייב להישאר</td><td data-l="מה עושים">מכניסים גם 4 ו-5 כוכבים, ומנתחים בנפרד</td></tr><tr><td data-l="הטעות">קובץ ענק בשיחה אחת</td><td data-l="מה קורה">קשה לבדוק, ואפשר לחרוג ממגבלות הקובץ וההקשר</td><td data-l="מה עושים">מחלקים לפי מוצר, כמו שמרכז העזרה ממליץ לגבי קבצים גדולים</td></tr><tr><td data-l="הטעות">מעתיקים ביקורות עם &quot;הוראות&quot; בתוכן</td><td data-l="מה קורה">טקסט חיצוני יכול לנסות להטות את קלוד</td><td data-l="מה עושים">קוראים את התוצאה בעין ביקורתית ולא נותנים לניתוח לבצע פעולות בכלים אחרים</td></tr></tbody></table></div>
+<p>לגבי השורה האחרונה: מרכז העזרה של Claude מזהיר במפורש שגורם זדוני יכול להחביא הוראות בקבצים חיצוניים ובאתרים, וממליץ לעקוב אחרי מה שקלוד עושה ולעצור אותו אם הוא ניגש לנתונים בצורה לא צפויה (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">מקור</a>). ביקורות הן בדיוק טקסט חיצוני כזה.</p>
+<h2 id="h-7">פרטיות ומגבלות שכדאי לדעת</h2>
+<p><strong>פרטיות.</strong> בחשבונות Free, Pro ו-Max, השימוש בשיחות לשיפור המודל תלוי בהגדרה Help Improve our AI models. מגיעים אליה דרך Settings ואז Privacy, ואפשר לכבות אותה בכל רגע. שיחות Incognito לא משמשות לשיפור Claude גם כשההגדרה מופעלת (<a href="https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training" target="_blank" rel="noopener">מקור</a>). אם הקובץ כולל שמות או פרטים של לקוחות, מחקו את העמודות האלה לפני ההעלאה. לניתוח הם לא נחוצים.</p>
+<p><strong>מגבלות כנות:</strong></p>
+<ul><li><strong>קלוד לא מזהה ביקורות מזויפות.</strong> אם מתחרה מנפח ביקורות, הניתוח ישקף את זה.</li><li><strong>מדגם קטן נותן תמונה חלקית.</strong> 12 שורות מספיקות כדי ללמוד את השיטה, לא כדי להחליט על תבנית ייצור.</li><li><strong>קלוד לא מכיר את הספק שלכם.</strong> &quot;אטם כפול&quot; הוא כיוון לשיחה עם המפעל, לא מפרט טכני.</li><li><strong>הוא לא אוסף ביקורות בעצמו מכל אתר.</strong> את איסוף הנתונים עושים אתם, בדרך שמותרת לכם.</li></ul>
+<p>אם תרצו להפוך את זה לתהליך קבוע, למשל קובץ ביקורות חדש כל חודש שמנותח אוטומטית ונשמר כדוח, זה כבר מתאים לקלוד קוד. תמצאו את הצעדים הראשונים ב<a href="/claude-code/">מדריך קלוד קוד למתחילים</a>, ועוד מדריכים בעמוד <a href="/guides/">המדריכים</a>.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>אפשר להעלות לקלוד קובץ אקסל או CSV עם ביקורות?</summary><p>כן. לפי מרכז העזרה של Claude, אפשר להעלות לשיחה קובצי CSV ו-XLSX. כדי להעלות XLSX צריך להפעיל בהגדרות את Code execution and file creation. בשיחה אחת אפשר לצרף עד 20 קבצים.</p></details><details><summary>כמה ביקורות כדאי להכניס לניתוח אחד?</summary><p>אין מספר קסם. מספיק שיש לכל מוצר מספיק ביקורות שליליות כדי לראות דפוס, ולא רק תלונה בודדת. אם הקובץ גדול מאוד, מרכז העזרה ממליץ לחלק אותו לחלקים קטנים יותר.</p></details><details><summary>קלוד יכול להמציא ציטוטים מתוך הביקורות?</summary><p>כן, זה יכול לקרות, כמו בכל מודל שפה. לכן מבקשים מספר שורה לכל ציטוט, ובודקים כמה ציטוטים מול הקובץ המקורי לפני שמשתמשים בהם.</p></details><details><summary>מותר לאסוף ביקורות של מתחרים מאמזון?</summary><p>קראו קודם את תנאי השימוש של הפלטפורמה. אל תשתמשו בכלי גריפה שעוקפים חסימות או מפרים את התנאים. העתקה ידנית של מדגם קטן, ייצוא של הביקורות שלכם או כלי מחקר שמותר לכם להשתמש בו הם דרכים בטוחות יותר.</p></details><details><summary>האם השיחות שלי עם קלוד משמשות לאימון המודל?</summary><p>בחשבונות Free, Pro ו-Max זה תלוי בהגדרה Help Improve our AI models תחת Settings ואז Privacy. אפשר לכבות אותה בכל רגע. בשיחות Incognito השיחות לא משמשות לשיפור Claude.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-code-windows/"><span class="k">התקנה</span><h3>התקנת קלוד קוד ב-Windows: צעד אחרי צעד, כולל Git ו-WSL</h3><p>התקנת קלוד קוד ב-Windows לפי התיעוד הרשמי: פקודת PowerShell, האם צריך Git for Windows, Windows רגיל או WSL, בדיקה עם claude doctor ופתרון תקלות נפוצות.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 9 דק׳ קריאה</span></a><a class="g" href="/blog/claude-amazon-listing/"><span class="k">איקומרס</span><h3>כתיבת ליסטינג לאמזון עם קלוד: פרומפטים מלאים ובדיקת מגבלות</h3><p>איך כותבים כותרת, בולטים, תיאור ומילות חיפוש לאמזון עם קלוד: פרומפטים להעתקה, דוגמה מלאה ובדיקה של מגבלות התווים והטענות האסורות.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-hebrew/"><span class="k">יסודות</span><h3>קלוד בעברית: איך לקבל תשובות טובות ולפתור בעיות כיווניות</h3><p>איך קלוד עובד בעברית, איך מגדירים שיענה תמיד בעברית, איך מנסחים בקשות לטקסט שיווקי, ומה עושים כשעברית ואנגלית מתהפכות באותה שורה.</p><span class="v"><time datetime="2026-12-13">13 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="ניתוח ביקורות עם קלוד">
+    <label class="vh" for="em-ניתוח ביקורות עם קלוד">כתובת מייל</label>
+    <input id="em-ניתוח ביקורות עם קלוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxlvy5c4" defer></script>
+</body>
+</html>
