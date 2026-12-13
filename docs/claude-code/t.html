@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קלוד קוד (Claude Code) למתחילים: מדריך התקנה ושימוש בעברית</title>
+<meta name="description" content="מה זה קלוד קוד, איך מתקינים אותו ב-Windows וב-Mac, איך מפעילים בפעם הראשונה ואיך משתמשים בו לעסק גם בלי לדעת לתכנת. צעד אחרי צעד, בעברית.">
+<link rel="canonical" href="https://klod.ez-commerce.net/claude-code/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="קלוד קוד (Claude Code) למתחילים: מדריך התקנה ושימוש בעברית">
+<meta property="og:description" content="מה זה קלוד קוד, איך מתקינים אותו ב-Windows וב-Mac, איך מפעילים בפעם הראשונה ואיך משתמשים בו לעסק גם בלי לדעת לתכנת. צעד אחרי צעד, בעברית.">
+<meta property="og:url" content="https://klod.ez-commerce.net/claude-code/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxlfnl2e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"מדריכים","item":"https://klod.ez-commerce.net/guides/"},{"@type":"ListItem","position":3,"name":"קלוד קוד למתחילים: המדריך המלא בעברית","item":"https://klod.ez-commerce.net/claude-code/"}]},{"@type":"TechArticle","headline":"קלוד קוד למתחילים: המדריך המלא בעברית","description":"מה זה קלוד קוד, איך מתקינים אותו ב-Windows וב-Mac, איך מפעילים בפעם הראשונה ואיך משתמשים בו לעסק גם בלי לדעת לתכנת. צעד אחרי צעד, בעברית.","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/claude-code/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"קלוד קוד","wordCount":1514,"about":"Claude Code","author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם קלוד קוד חינמי?","acceptedAnswer":{"@type":"Answer","text":"לא. לפי התיעוד הרשמי, חשבון claude.ai חינמי לא כולל גישה לקלוד קוד. צריך מנוי בתשלום (Pro, Max, Team או Enterprise) או חשבון Console של Anthropic עם קרדיטים."}},{"@type":"Question","name":"צריך לדעת לתכנת כדי להשתמש בקלוד קוד?","acceptedAnswer":{"@type":"Answer","text":"לא. כותבים לקלוד קוד בשפה רגילה, גם בעברית, מה רוצים שיקרה, והוא קורא את הקבצים, מציע תוכנית ומבצע. מספיק לדעת לפתוח תיקייה ולאשר או לדחות את מה שהוא מציע."}},{"@type":"Question","name":"מה ההבדל בין קלוד רגיל לקלוד קוד?","acceptedAnswer":{"@type":"Answer","text":"בקלוד הרגיל מדברים בצ׳אט ומעתיקים תוצאות. קלוד קוד עובד ישירות על קבצים במחשב או בפרויקט: יוצר, עורך ומסדר קבצים ומריץ פקודות, אחרי שאתם מאשרים."}},{"@type":"Question","name":"איך מתקינים קלוד קוד ב-Windows?","acceptedAnswer":{"@type":"Answer","text":"פותחים PowerShell ומריצים את הפקודה irm https://claude.ai/install.ps1 | iex. אחר כך פותחים חלון חדש ובודקים עם claude --version. צריך Windows 10 גרסה 1809 ומעלה."}},{"@type":"Question","name":"אפשר לבטל שינוי שקלוד קוד עשה?","acceptedAnswer":{"@type":"Answer","text":"כן, ברוב המקרים. לוחצים Esc פעמיים כשתיבת ההודעה ריקה, או כותבים /rewind, וחוזרים לנקודה שלפני השינוי. שינויים שנעשו דרך פקודות טרמינל לא נשמרים בנקודות האלה, ולכן על דברים חשובים כדאי לעבוד על עותק."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/" aria-current="page">קלוד קוד</a><a href="/blog/">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/guides/">מדריכים</a></nav>
+  <h1>קלוד קוד למתחילים: המדריך המלא בעברית</h1>
+  <p class="lede">מה זה קלוד קוד, איך מתקינים אותו ב-Windows וב-Mac, איך מפעילים בפעם הראשונה ואיך משתמשים בו לעסק גם בלי לדעת לתכנת. צעד אחרי צעד, בעברית.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-13">13 בדצמבר 2026</time> · 8 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">מה זה קלוד קוד, ובמה הוא שונה מהצ׳אט הרגיל?</a></li><li><a href="#h-2">מה צריך לפני שמתחילים עם קלוד קוד?</a></li><li><a href="#h-3">איפה אפשר להשתמש בקלוד קוד?</a></li><li><a href="#h-4">התקנת קלוד קוד, צעד אחרי צעד</a></li><li><a href="#h-5">ההפעלה הראשונה של קלוד קוד</a></li><li><a href="#h-6">CLAUDE.md: קובץ ההוראות שחוסך לכם לחזור על עצמכם</a></li><li><a href="#h-7">הרשאות: מי מחליט מה קלוד קוד עושה?</a></li><li><a href="#h-8">טעה? ככה מבטלים שינוי בקלוד קוד</a></li><li><a href="#h-9">10 פקודות שכדאי להכיר בקלוד קוד</a></li><li><a href="#h-10">5 משימות ראשונות לקלוד קוד, למוכרים אונליין</a></li><li><a href="#h-11">מה למדתי מעבודה יומיומית עם קלוד קוד</a></li><li><a href="#h-12">עברית בקלוד קוד: מה לדעת</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>קלוד קוד (Claude Code) הוא הגרסה של Claude שעובדת ישירות על הקבצים במחשב שלכם: אתם כותבים בשפה רגילה מה צריך לעשות, והוא קורא, עורך, יוצר קבצים ומריץ פקודות, ושואל לפני כל שינוי. מתקינים אותו בפקודה אחת, צריך מנוי בתשלום, ולא צריך לדעת לתכנת כדי להתחיל.</p></aside>
+<p>קלוד קוד הוא הכלי שהכי שינה לי את העבודה השנה. דוחות שלקחו שעות, דשבורדים ששילמתי עליהם למתכנתים ומשימות חוזרות של העתק-הדבק הפכו לבקשה של שתי שורות. במדריך הזה תמצאו את כל מה שצריך כדי להתחיל היום: מה זה, מה צריך, איך מתקינים, איך עובדים בלי לפחד לשבור משהו, ומה כדאי לתת לו לעשות קודם.</p>
+<h2 id="h-1">מה זה קלוד קוד, ובמה הוא שונה מהצ׳אט הרגיל?</h2>
+<p>בצ׳אט הרגיל של קלוד אתם שואלים, מקבלים תשובה, ומעתיקים אותה לאן שצריך. קלוד קוד לא מסתפק בתשובה: הוא מקבל גישה לתיקייה שבחרתם ועושה את העבודה עצמה.</p>
+<ul><li><strong>קורא את הקבצים לבד.</strong> לא צריך להעתיק אקסל או דוח לשיחה. אומרים לו &quot;תסתכל על הדוח בתיקייה&quot; והוא פותח אותו.</li><li><strong>יוצר ועורך קבצים.</strong> דוח, דשבורד, קובץ אקסל מסודר, דף נחיתה או סקריפט שרץ כל בוקר.</li><li><strong>מריץ פקודות במחשב.</strong> מתקין כלים, מעבד תמונות ומחבר בין מערכות.</li><li><strong>שואל לפני שהוא משנה.</strong> בברירת המחדל הוא עוצר ומבקש אישור לפני עריכה, הרצת פקודה או גישה לרשת.</li></ul>
+<p>השם &quot;קוד&quot; מטעה. הכלי נבנה למתכנתים, אבל הוא עובד מצוין גם למי שלא כתב שורת קוד מימיו, כי אתם מדברים איתו בשפה רגילה. הוא זה שכותב את הקוד.</p>
+<h2 id="h-2">מה צריך לפני שמתחילים עם קלוד קוד?</h2>
+<p>שלושה דברים: מנוי מתאים, מחשב שעומד בדרישות וחיבור לאינטרנט.</p>
+<p><strong>המנוי.</strong> לפי התיעוד הרשמי, החשבון החינמי של claude.ai לא כולל גישה לקלוד קוד. צריך אחד מאלה: מנוי Pro, Max, Team או Enterprise (יש גם מסלולים מתקדמים יותר), או חשבון Console של Anthropic עם קרדיטים מראש. את המחירים העדכניים בדקו באתר של Claude, כי הם משתנים.</p>
+<p><strong>המחשב.</strong> אלה הדרישות המינימליות לפי התיעוד:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מערכת</th><th>גרסה מינימלית</th></tr></thead><tbody><tr><td data-l="מערכת">Mac</td><td data-l="גרסה מינימלית">macOS 13.0 ומעלה</td></tr><tr><td data-l="מערכת">Windows</td><td data-l="גרסה מינימלית">Windows 10 גרסה 1809 ומעלה</td></tr><tr><td data-l="מערכת">Linux</td><td data-l="גרסה מינימלית">Ubuntu 20.04, Debian 10 או Alpine 3.19 ומעלה</td></tr><tr><td data-l="מערכת">זיכרון</td><td data-l="גרסה מינימלית">4GB RAM לפחות</td></tr></tbody></table></div>
+<p>ב-Windows מומלץ להתקין גם Git for Windows. זה לא חובה, אבל בלעדיו קלוד קוד משתמש ב-PowerShell במקום בכלים שהוא עובד איתם הכי טוב.</p>
+<h2 id="h-3">איפה אפשר להשתמש בקלוד קוד?</h2>
+<p>קלוד קוד זמין היום בכמה מקומות, וכולם עובדים עם אותו חשבון:</p>
+<ul><li><strong>הטרמינל (שורת הפקודה):</strong> הגרסה המלאה. זה מה שמתקינים בפרק הבא.</li><li><strong>אפליקציית Claude למחשב:</strong> בלשונית Code. זמינה ל-Mac, ל-Windows ובבטא גם ל-Linux. למתחילים זו לרוב הדרך הנוחה ביותר.</li><li><strong>בדפדפן:</strong> בכתובת <a href="https://claude.ai/code" target="_blank" rel="noopener">claude.ai/code</a>, בלי שום התקנה. העבודה רצה בענן.</li><li><strong>בתוך VS Code או JetBrains:</strong> תוספים למי שכבר עובד בתוכנות האלה.</li><li><strong>בטלפון:</strong> דרך אפליקציית Claude ל-iOS ול-Android, על סשנים שרצים בענן.</li></ul>
+<p>ההמלצה שלי למי שלא מגיע מתכנות: להתחיל באפליקציה למחשב או בדפדפן, כדי להכיר את צורת העבודה, ולעבור לטרמינל כשרוצים לתת לו לעבוד על קבצים מקומיים ולהריץ דברים מתוזמנים.</p>
+<h2 id="h-4">התקנת קלוד קוד, צעד אחרי צעד</h2>
+<p>ההתקנה המומלצת בתיעוד הרשמי היא המתקין המקורי. הוא גם מתעדכן לבד ברקע. בוחרים את הפקודה לפי המחשב, מעתיקים ומריצים.</p>
+<h3>Mac ו-Linux</h3>
+<p>פותחים את אפליקציית Terminal ומדביקים:</p>
+<div class="code"><span class="lbl">Mac / Linux / WSL</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre></div>
+<h3>Windows</h3>
+<p>פותחים את PowerShell (מחפשים &quot;PowerShell&quot; בתפריט התחל) ומדביקים:</p>
+<div class="code"><span class="lbl">Windows PowerShell</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>irm https://claude.ai/install.ps1 | iex</code></pre></div>
+<p>אם אתם ב-CMD הישן ולא ב-PowerShell, זו הפקודה:</p>
+<div class="code"><span class="lbl">Windows CMD</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>curl -fsSL https://claude.ai/install.cmd -o install.cmd &amp;&amp; install.cmd &amp;&amp; del install.cmd</code></pre></div>
+<p>טיפ שחוסך בלבול: אם קיבלתם שגיאה על <code dir="ltr">&amp;&amp;</code>, אתם ב-PowerShell ולא ב-CMD. אם קיבלתם שגיאה על <code dir="ltr">irm</code>, אתם ב-CMD ולא ב-PowerShell. אין צורך להריץ כמנהל מערכת.</p>
+<h3>בדיקה שההתקנה הצליחה</h3>
+<p>סוגרים את החלון, פותחים חלון חדש ומריצים:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude --version</code></pre></div>
+<p>אם מופיע מספר גרסה, הכול מוכן. אם משהו לא עובד, אפשר להפעיל את קלוד קוד ולכתוב <code dir="ltr">/doctor</code>, פקודה שבודקת את ההתקנה ומראה מה לא תקין.</p>
+<p>יש גם דרכים נוספות להתקין: Homebrew ב-Mac (<code dir="ltr">brew install --cask claude-code</code>), WinGet ב-Windows (<code dir="ltr">winget install Anthropic.ClaudeCode</code>) או npm. בדרכים האלה העדכונים לא אוטומטיים, ולכן למתחילים המתקין המקורי עדיף.</p>
+<h2 id="h-5">ההפעלה הראשונה של קלוד קוד</h2>
+<ol><li><strong>בוחרים תיקייה.</strong> עדיף להתחיל מתיקייה ייעודית, למשל &quot;ניסוי-קלוד&quot;, עם כמה קבצים שלא חבל עליהם.</li><li><strong>נכנסים אליה בטרמינל.</strong> כותבים <code dir="ltr">cd</code> ואחריו הנתיב לתיקייה.</li><li><strong>מפעילים.</strong> כותבים <code dir="ltr">claude</code> ולוחצים Enter.</li><li><strong>מתחברים.</strong> בפעם הראשונה ייפתח דפדפן להתחברות עם חשבון claude.ai או Console. אחרי ההתחברות חוזרים לטרמינל.</li><li><strong>שואלים משהו פשוט.</strong> למשל: &quot;מה יש בתיקייה הזו? תסכם לי כל קובץ במשפט&quot;. קלוד יקרא את הקבצים בעצמו.</li></ol>
+<div class="code"><span class="lbl">דוגמה</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>cd ~/Desktop/nisui-claude
+claude</code></pre></div>
+<p>מכאן פשוט כותבים לו מה צריך, בעברית או באנגלית. הוא מבין עברית מצוין.</p>
+<h2 id="h-6">CLAUDE.md: קובץ ההוראות שחוסך לכם לחזור על עצמכם</h2>
+<p>זה הפיצ׳ר שהכי משפיע על איכות העבודה, ורוב המתחילים מפספסים אותו. CLAUDE.md הוא קובץ טקסט בתיקיית הפרויקט, וקלוד קוד קורא אותו בתחילת כל שיחה. כל מה שכתוב בו הוא &quot;הוראות קבע&quot;.</p>
+<p>כדי ליצור אחד, כותבים בתוך קלוד קוד:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>/init</code></pre></div>
+<p>קלוד יסרוק את התיקייה וייצור קובץ התחלתי. אחר כך מוסיפים לו את מה שחשוב לכם, למשל:</p>
+<ul><li>&quot;כל טקסט ללקוחות נכתב בעברית, בגוף שני רבים&quot;</li><li>&quot;המותג שלנו לא כותב 'הכי טוב' או 'מספר 1'&quot;</li><li>&quot;דוחות שומרים בתיקייה reports עם התאריך בשם הקובץ&quot;</li></ul>
+<p>אצלי לכל לקוח יש קובץ כזה, עם המוצרים, הטענות המותרות והאסורות וסגנון הכתיבה. ההבדל בתוצאה ניכר מהיום הראשון.</p>
+<h2 id="h-7">הרשאות: מי מחליט מה קלוד קוד עושה?</h2>
+<p>בברירת המחדל קלוד קוד קורא קבצים בתיקייה בחופשיות, אבל עוצר ושואל לפני עריכת קבצים, הרצת פקודות או גישה לרשת. אתם רואים מה הוא רוצה לעשות ומאשרים או דוחים.</p>
+<p>לחיצה על <strong>Shift+Tab</strong> מחליפה בין שלושה מצבים עיקריים:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מצב</th><th>מה קורה</th><th>מתי להשתמש</th></tr></thead><tbody><tr><td data-l="מצב">רגיל (default)</td><td data-l="מה קורה">שואל לפני כל עריכה ופקודה</td><td data-l="מתי להשתמש">בהתחלה, ובכל דבר רגיש</td></tr><tr><td data-l="מצב">אישור עריכות (acceptEdits)</td><td data-l="מה קורה">עורך קבצים בלי לשאול כל פעם</td><td data-l="מתי להשתמש">כשסומכים על הכיוון ורוצים מהירות</td></tr><tr><td data-l="מצב">תכנון (plan)</td><td data-l="מה קורה">חוקר וכותב תוכנית, לא עורך עד שמאשרים</td><td data-l="מתי להשתמש">לפני כל משימה גדולה</td></tr></tbody></table></div>
+<p>הטיפ החשוב ביותר במדריך: <strong>לפני משימה גדולה, עברו למצב תכנון.</strong> קלוד יקרא הכול, יציג תוכנית מסודרת, ורק אחרי האישור שלכם יתחיל לבצע. ככה תופסים טעות בכיוון לפני שהיא קורית. אפשר להיכנס למצב הזה גם עם הפקודה <code dir="ltr">/plan</code>.</p>
+<p>יש גם מצבים מתקדמים שבהם קלוד לא שואל בכלל. למתחילים אני לא ממליץ עליהם.</p>
+<h2 id="h-8">טעה? ככה מבטלים שינוי בקלוד קוד</h2>
+<p>כל הודעה ששולחים יוצרת נקודת שמירה של הקבצים שקלוד ערך. כדי לחזור אחורה:</p>
+<ul><li>לוחצים <strong>Esc פעמיים</strong> כשתיבת ההודעה ריקה, או כותבים <code dir="ltr">/rewind</code>.</li><li>בוחרים לאיזו נקודה לחזור, ואם לשחזר את הקבצים, את השיחה או את שניהם.</li></ul>
+<p>שתי מגבלות שכדאי להכיר. הראשונה: שינויים שנעשו דרך פקודות טרמינל, למשל מחיקה או העברה של קבצים, לא נשמרים בנקודות האלה. השנייה: התיעוד עצמו אומר שזה לא תחליף לגיבוי אמיתי. לכן, על כל דבר חשוב, עבדו על עותק של התיקייה.</p>
+<h2 id="h-9">10 פקודות שכדאי להכיר בקלוד קוד</h2>
+<p>פקודות מתחילות בלוכסן וכותבים אותן בתיבת ההודעה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>פקודה</th><th>מה היא עושה</th></tr></thead><tbody><tr><td data-l="פקודה"><code dir="ltr">/help</code></td><td data-l="מה היא עושה">עזרה ורשימת כל הפקודות</td></tr><tr><td data-l="פקודה"><code dir="ltr">/init</code></td><td data-l="מה היא עושה">יוצר קובץ CLAUDE.md לתיקייה</td></tr><tr><td data-l="פקודה"><code dir="ltr">/plan</code></td><td data-l="מה היא עושה">נכנס למצב תכנון</td></tr><tr><td data-l="פקודה"><code dir="ltr">/clear</code></td><td data-l="מה היא עושה">שיחה חדשה עם הקשר נקי</td></tr><tr><td data-l="פקודה"><code dir="ltr">/compact</code></td><td data-l="מה היא עושה">מסכם את השיחה כדי לפנות מקום</td></tr><tr><td data-l="פקודה"><code dir="ltr">/resume</code></td><td data-l="מה היא עושה">חוזר לשיחה קודמת</td></tr><tr><td data-l="פקודה"><code dir="ltr">/rewind</code></td><td data-l="מה היא עושה">מבטל שינויים וחוזר לנקודת שמירה</td></tr><tr><td data-l="פקודה"><code dir="ltr">/model</code></td><td data-l="מה היא עושה">בחירת מודל</td></tr><tr><td data-l="פקודה"><code dir="ltr">/usage</code></td><td data-l="מה היא עושה">כמה מהמכסה ניצלתם</td></tr><tr><td data-l="פקודה"><code dir="ltr">/exit</code></td><td data-l="מה היא עושה">יציאה מקלוד קוד</td></tr></tbody></table></div>
+<p>כלל אצבע: כשעוברים למשימה חדשה, <code dir="ltr">/clear</code>. שיחה ארוכה מדי עם נושאים מעורבבים פוגעת בדיוק.</p>
+<h2 id="h-10">5 משימות ראשונות לקלוד קוד, למוכרים אונליין</h2>
+<p>אלה משימות שאני נותן לקלוד קוד כל שבוע בעבודה עם מותגים באמזון ובשופיפיי. אפשר להעתיק את הבקשה כמו שהיא.</p>
+<ol><li><strong>לסדר תמונות מוצר:</strong> &quot;תסדר את כל התמונות בתיקייה לפי מק״ט, תקטין כל אחת ל-2000 פיקסלים בצד הארוך ותכין קובץ אקסל עם רשימת הקבצים.&quot;</li><li><strong>ניתוח ביקורות של מתחרים:</strong> &quot;בתיקייה יש קובץ עם ביקורות של 3 מתחרים. תמצא את 5 התלונות הכי חוזרות ותציע איך המוצר שלנו עונה על כל אחת, בלי טענות שאי אפשר להוכיח.&quot;</li><li><strong>ניקוי דוח קמפיינים:</strong> &quot;זה דוח Search Terms של 60 יום. תמצא ביטויים שהוציאו כסף בלי מכירות, ותכין טבלה עם המלצה לכל אחד.&quot;</li><li><strong>דשבורד מכירות:</strong> &quot;תבנה לי עמוד HTML אחד שמציג את המכירות היומיות מקובץ האקסל, עם סימון אדום ליום שיורד ביותר מ-20% מהממוצע.&quot;</li><li><strong>תבנית למייל ללקוחות:</strong> &quot;תכתוב 3 גרסאות למייל נטישת עגלה לפי קובץ המותג שלנו, ותשמור כל אחת בקובץ נפרד.&quot;</li></ol>
+<p>התחילו ממשימה אחת, בתיקייה עם עותק של הקבצים, ובמצב תכנון. אחרי שתיים-שלוש משימות כאלה תבינו לבד מה עוד אפשר להעביר אליו.</p>
+<h2 id="h-11">מה למדתי מעבודה יומיומית עם קלוד קוד</h2>
+<p>אני מוכר באמזון יותר מ-15 שנה, ובשנה האחרונה רוב הכלים שאני בונה ללקוחות של EZ-Commerce נבנים עם קלוד קוד: דשבורדים, דוחות בוקר אוטומטיים ומערכות לניתוח ליסטינגים. על זה גם הרציתי ב-AMAFEST UK בבירמינגהם באוקטובר 2026. שלושה דברים שהייתי רוצה לדעת ביום הראשון:</p>
+<ul><li><strong>כמה שהבקשה מדויקת יותר, כך התוצאה טובה יותר.</strong> &quot;תשפר את הדוח&quot; מביא תוצאה בינונית. &quot;תוסיף עמודת TACoS ותסמן באדום כל מוצר מעל 15%&quot; מביא בדיוק את מה שרציתם.</li><li><strong>CLAUDE.md הוא חצי מהעבודה.</strong> כל פעם שאני מתקן את קלוד על אותו דבר, אני מוסיף שורה לקובץ, ולא מתקן שוב.</li><li><strong>קודם תוכנית, אחר כך ביצוע.</strong> רוב הטעויות שראיתי היו של כיוון, לא של ביצוע. מצב תכנון תופס אותן בזול.</li></ul>
+<h2 id="h-12">עברית בקלוד קוד: מה לדעת</h2>
+<p>קלוד קוד מבין עברית מצוין ואפשר לכתוב לו את כל הבקשות בעברית. התצוגה בטרמינל היא סיפור אחר: משתמשים מדווחים שעברית, ובמיוחד שילוב של עברית ואנגלית באותה שורה, מוצגת לפעמים בסדר הפוך. זה תלוי בגרסה ובתוכנת הטרמינל. אם זה מפריע לכם, עבדו מאפליקציית Claude למחשב, מהדפדפן או מתוך VS Code, ושם הטקסט מוצג כרגיל. התוצאה עצמה, כלומר הקבצים שקלוד יוצר, נשמרת תקינה בכל מקרה.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>האם קלוד קוד חינמי?</summary><p>לא. לפי התיעוד הרשמי, חשבון claude.ai חינמי לא כולל גישה לקלוד קוד. צריך מנוי בתשלום (Pro, Max, Team או Enterprise) או חשבון Console של Anthropic עם קרדיטים.</p></details><details><summary>צריך לדעת לתכנת כדי להשתמש בקלוד קוד?</summary><p>לא. כותבים לקלוד קוד בשפה רגילה, גם בעברית, מה רוצים שיקרה, והוא קורא את הקבצים, מציע תוכנית ומבצע. מספיק לדעת לפתוח תיקייה ולאשר או לדחות את מה שהוא מציע.</p></details><details><summary>מה ההבדל בין קלוד רגיל לקלוד קוד?</summary><p>בקלוד הרגיל מדברים בצ׳אט ומעתיקים תוצאות. קלוד קוד עובד ישירות על קבצים במחשב או בפרויקט: יוצר, עורך ומסדר קבצים ומריץ פקודות, אחרי שאתם מאשרים.</p></details><details><summary>איך מתקינים קלוד קוד ב-Windows?</summary><p>פותחים PowerShell ומריצים את הפקודה irm https://claude.ai/install.ps1 | iex. אחר כך פותחים חלון חדש ובודקים עם claude --version. צריך Windows 10 גרסה 1809 ומעלה.</p></details><details><summary>אפשר לבטל שינוי שקלוד קוד עשה?</summary><p>כן, ברוב המקרים. לוחצים Esc פעמיים כשתיבת ההודעה ריקה, או כותבים /rewind, וחוזרים לנקודה שלפני השינוי. שינויים שנעשו דרך פקודות טרמינל לא נשמרים בנקודות האלה, ולכן על דברים חשובים כדאי לעבוד על עותק.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="קלוד קוד">
+    <label class="vh" for="em-קלוד קוד">כתובת מייל</label>
+    <input id="em-קלוד קוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxlfnl2e" defer></script>
+<script>setTimeout(()=>{const W=document.documentElement.clientWidth,o=[];document.querySelectorAll("body *").forEach(e=>{if(e.closest("pre,.tabs,.links,.tbl"))return;const r=e.getBoundingClientRect();if(r.right>W+1||r.left<-1)o.push(e.tagName+"."+e.className+" L"+Math.round(r.left)+" R"+Math.round(r.right))});document.body.setAttribute("data-o",W+"|"+document.documentElement.scrollWidth+"|"+o.slice(0,15).join(" ; "))},1500)</script></body>
+</html>

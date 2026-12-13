@@ -1,0 +1,20 @@
+{
+  "name": "קלוד בקליק",
+  "url": "https://klod.ez-commerce.net",
+  "cname": "klod.ez-commerce.net",
+  "email": "office.hocmaa@ez-commerce.net",
+  "whatsapp": "972526789982",
+  "formEndpoint": "https://formsubmit.co/ajax/hocmaa@gmail.com",
+  "courseUrl": "https://prompt.ez-commerce.net",
+  "consultUrl": "https://consulting.ez-commerce.net/contact/",
+  "description": "קלוד בעברית: מדריכים מעשיים ל-Claude ול-Claude Code לעסקים ולמוכרי איקומרס, מאת דביר כהן. אתר עצמאי, לא קשור ל-Anthropic.",
+  "disclaimer": "אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.",
+  "authorBio": "מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.",
+  "llmsSummary": "קלוד בקליק הוא אתר עצמאי בעברית עם מדריכים מעשיים לשימוש ב-Claude וב-Claude Code, עם דגש על עסקים ומוכרי איקומרס (Amazon, Shopify). נכתב על ידי דביר כהן, מייסד סוכנות EZ-Commerce. האתר אינו קשור ל-Anthropic.",
+  "person": {
+    "name": "דביר כהן",
+    "nameEn": "Dvir Cohen",
+    "jobTitle": "מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס",
+    "sameAs": ["https://ez-commerce.net", "https://consulting.ez-commerce.net/about/"]
+  }
+}
