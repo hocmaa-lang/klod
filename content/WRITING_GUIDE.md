@@ -71,3 +71,13 @@ The reader must finish able to DO something they could not do before. Generic AI
 
 ## Before saving
 Run `node build.js && node tools/verify.js`. Push only if ALL PASS. If something fails, fix it. If you can't fix it, don't push, and report the failure.
+
+## Traps found in the Dec-2026 fact-check (avoid them)
+- **Quantifiers.** Don't write "כל" or "תמיד" when the doc says "most" or "by default". Examples: manual mode asks before *most* actions, and Homebrew/WinGet don't auto-update *by default*.
+- **Commands.** Look up every slash command in https://code.claude.com/docs/en/commands.md today. Plan usage is `/usage`. `/status` shows the account, not the remaining quota.
+- **Defaults change.** New terminal sessions start in auto mode (v2.1.283+). At plan approval, "Yes, and use auto mode" is the FIRST option. Tell beginners to choose "Yes, manually approve edits".
+- **Your own examples must obey your own rules.** No claim in the sample output unless it is in the sample facts. Recount every character and byte count with node.
+- **RTL.** In Hebrew text and Hebrew code blocks, write ranges as "בין 10 ל-20" or "10 עד 20", never with an en dash.
+- **Help-center URLs move.** Check every link with curl right before publishing.
+- **Local vs cloud.** claude.ai/code runs in the cloud on a GitHub repo, not on local files. The Desktop app's Code tab works on local files.
+- **Windows Desktop may be in OneDrive.** Use `[Environment]::GetFolderPath('Desktop')`.
