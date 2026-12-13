@@ -35,10 +35,25 @@ File = JSON front matter between `---` lines, then markdown:
 ```
 - Open with a `> ` callout that answers the search directly (for Google and for AI answers), with the keyword.
 - Keyword in the title, the first two paragraphs and at least one `##` heading.
-- At least 700 words, at least 3 FAQ. `##`/`###` only (no `#`), no HTML. Allowed: lists, tables, **bold**, links, `inline code`, ``` fences (with a language label: bash / powershell / text).
+- At least 900 words (aim 1,100–1,600), at least 3 FAQ, at least 4 `##` sections, at least 1 link to an official source (code.claude.com / docs.claude.com / support.claude.com / claude.com / anthropic.com), at least 1 internal link, at least 1 code block. `##`/`###` only (no `#`), no HTML. Allowed: lists, tables, **bold**, links, `inline code`, ``` fences (with a language label: bash / powershell / text).
 - No "N+ מילה" (RTL flips it): write "יותר מ-N".
 - Banned words: מובטח, הכי טוב בעולם, LATI, M19, Ruthie.
 - Do NOT add a course CTA. The build adds it at the end automatically. You may link internally: /claude-code/, /guides/, /workshops/.
+
+## Quality bar (Dvir: "the guides must be written at a high level")
+The reader must finish able to DO something they could not do before. Generic AI filler is a failure even if verify passes.
+- **Lead with the answer** in the callout, then go deeper than the top Google results. Before writing, WebSearch the keyword, see what already ranks, and cover what those pages miss.
+- **A worked example is mandatory**: a real end-to-end mini-task for a business or e-commerce seller. Give the exact prompts in code blocks, say what Claude will do, and say how to check the result.
+- **Specifics, not adjectives**: exact menu names, commands, settings and file names, verified in the official docs today. No "powerful", "revolutionary", "game-changer", "in the modern world".
+- **One troubleshooting or "common mistakes" block** (table or list) with real fixes from the docs.
+- **Honest limits**: say what the feature cannot do, or when to use something else.
+- **Hebrew editing**: short sentences, no translated-English phrasing, consistent terms (קלוד / קלוד קוד / פרויקט / ארטיפקט), correct RTL around English terms.
+- **Self-review before saving**: reread as a demanding editor and fix what you find:
+  - Does each section answer a question a real reader would ask?
+  - Delete any sentence that could appear in any article on any topic.
+  - Does every factual claim have a source you opened today?
+  - Does the worked example actually work as written?
+- Model for depth and structure: /claude-code/ (content/guides/claude-code.md).
 
 ## Voice
 - Hebrew, plain and practical, aimed at a business owner or e-commerce seller who isn't a programmer. Write "קלוד" / "קלוד קוד" in Hebrew, with the English name once in brackets.

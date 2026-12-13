@@ -1,0 +1,26 @@
+name: GA4 stats for morning report
+on:
+  schedule:
+    - cron: '35 2 * * *'   # ~04:35-05:35 Israel, before the 06:20 report
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: stats, cancel-in-progress: false }
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - run: node tools/ga_stats.js
+        env:
+          GA4_SA_KEY: ${{ secrets.GA4_SA_KEY }}
+          GA4_PROPERTY: ${{ secrets.GA4_PROPERTY }}
+      - name: commit
+        run: |
+          git config user.name "klod-stats-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add stats/latest.json
+          git diff --cached --quiet || git commit -m "stats: $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin HEAD:main && break; sleep 5; done

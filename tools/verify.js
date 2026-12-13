@@ -61,9 +61,14 @@ for (const p of arts) {
   ok(p.title.includes(p.keyword), `${id}: keyword not in title`);
   ok(body.split(/\n\s*\n/).slice(0, 2).join(' ').includes(p.keyword), `${id}: keyword not in opening`);
   ok(body.split('\n').some(l => /^##\s/.test(l) && l.includes(p.keyword)), `${id}: keyword not in any H2`);
-  ok(p.words >= (p.kind === 'guides' ? 1500 : 700), `${id}: ${p.words} words — too short`);
+  ok(p.words >= (p.kind === 'guides' ? 2500 : 900), `${id}: ${p.words} words — too short (quality bar: guides 2500, posts 900)`);
+  const official = (body.match(/\]\(https:\/\/(?:code|docs|support)\.claude\.com[^)]*\)|\]\(https:\/\/(?:www\.)?(?:anthropic|claude)\.com[^)]*\)/g) || []).length;
+  ok(official >= (p.kind === 'guides' ? 3 : 1), `${id}: ${official} links to official sources — guides need 3, posts 1`);
+  ok((body.match(/^```/gm) || []).length >= 2, `${id}: needs at least one copyable code block (prompt or command)`);
+  ok(body.split('\n').filter(l => /^##\s/.test(l)).length >= 4, `${id}: needs at least 4 H2 sections`);
+  ok(/\]\(\/[a-z]/.test(body), `${id}: needs at least one internal link`);
   ok(Array.isArray(p.faq) && p.faq.length >= 3, `${id}: needs ≥3 FAQ`);
-  ok(!/^#\s/m.test(body) && !/<[a-z]/i.test(body), `${id}: markdown outside the subset`);
+  ok(!/^#\s/m.test(body.replace(/```[\s\S]*?```/g, '')) && !/<[a-z]/i.test(body.replace(/```[\s\S]*?```/g, '')), `${id}: markdown outside the subset`);
   ok(!/₪\s?\d|\d\s?₪|\$\d+\s*(?:לחודש|בחודש)|per month/.test(body), `${id}: prices are not stated in articles (they change) — link to the official site instead`);
   const built = path.join(OUT, p.path, 'index.html');
   ok(fs.existsSync(built), `${id}: not built`);
