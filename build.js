@@ -240,7 +240,7 @@ ${signup(p.keyword)}`;
 
 /* ---------- build ---------- */
 function build() {
-  fs.rmSync(OUT, { recursive: true, force: true }); mkdirp(OUT);
+  mkdirp(OUT); for (const e of fs.readdirSync(OUT)) fs.rmSync(path.join(OUT, e), { recursive: true, force: true });
   copyDir(path.join(ROOT, 'assets'), path.join(OUT, 'assets'));
   const guides = loadGuides(), posts = loadPosts(), pages = loadPages();
   const urls = [];
