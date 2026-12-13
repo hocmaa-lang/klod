@@ -4,7 +4,7 @@
    The service account has Viewer on the property only. No dependencies. */
 const crypto = require('crypto'), fs = require('fs'), path = require('path');
 
-const key = JSON.parse(process.env.GA4_SA_KEY || '{}');
+const key = JSON.parse((process.env.GA4_SA_KEY || '{}').replace(/^\uFEFF/, '').trim());
 const PROP = process.env.GA4_PROPERTY;
 if (!key.client_email || !PROP) { console.error('missing GA4_SA_KEY / GA4_PROPERTY'); process.exit(1); }
 
