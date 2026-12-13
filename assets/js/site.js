@@ -52,7 +52,7 @@
         body: JSON.stringify({ 'אימייל': email, 'עמוד': location.href, 'הקשר': f.dataset.topic || '', _replyto: email, _subject: 'נרשם חדש: קלוד בקליק', _template: 'table', _captcha: 'false' }) });
       const j = await r.json().catch(() => ({})); ok = r.ok && String(j.success) === 'true';
     } catch (err) { ok = false; }
-    if (ok) { msg.innerHTML = '<b>תודה!</b> הרשימה תגיע אליכם למייל בקרוב.'; f.reset(); try { window.fbq && fbq('track', 'Lead'); } catch (_) {} }
+    if (ok) { msg.innerHTML = '<b>תודה!</b> הרשימה תגיע אליכם למייל בקרוב.'; f.reset(); try { window.fbq && fbq('track', 'Lead'); window.gtag && gtag('event', 'generate_lead', { form: f.dataset.topic || 'signup' }); } catch (_) {} }
     else msg.innerHTML = 'השליחה לא הושלמה. אפשר לכתוב לי ישירות <a href="https://wa.me/' + esc(S.whatsapp) + '" target="_blank" rel="noopener">בוואטסאפ</a>.';
     btn.disabled = false; btn.textContent = 'שלחו לי';
   }));

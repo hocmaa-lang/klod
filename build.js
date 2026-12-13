@@ -166,6 +166,7 @@ function layout({ title, description, path: p, body, schema = [], ogType = 'webs
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/site.css?v=${BUILD_ID}">
+${SITE.ga4 ? `<script async src="https://www.googletagmanager.com/gtag/js?id=${SITE.ga4}"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","${SITE.ga4}");</script>` : ""}
 ${ld(schema)}
 </head>
 <body>
