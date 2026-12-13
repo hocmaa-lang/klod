@@ -1,0 +1,365 @@
+{
+ "_readme": "Daily task takes the FIRST item whose slug has no file in content/posts/. Append new topics at the end. keyword must appear in title, opening and an H2.",
+ "topics": [
+  {
+   "slug": "claude-desktop-download",
+   "keyword": "הורדת קלוד למחשב",
+   "category": "התקנה",
+   "angle": "איך מורידים את אפליקציית Claude למחשב ב-Windows וב-Mac, מה ההבדל מהדפדפן"
+  },
+  {
+   "slug": "claude-vs-chatgpt",
+   "keyword": "קלוד או ChatGPT",
+   "category": "השוואה",
+   "angle": "השוואה עניינית לבעל עסק: כתיבה, קבצים, קוד, עברית; מתי כל אחד"
+  },
+  {
+   "slug": "anthropic",
+   "keyword": "אנטרופיק",
+   "category": "רקע",
+   "angle": "מי זו Anthropic, מה היא מפתחת, איך המוצרים שלה בנויים (Claude, Claude Code, API)"
+  },
+  {
+   "slug": "claude-pricing",
+   "keyword": "קלוד מחיר",
+   "category": "מחירים",
+   "angle": "אילו תוכניות יש (חינמי/Pro/Max/Team/Enterprise) ומה כל אחת כוללת — בלי מספרים, קישור לעמוד הרשמי"
+  },
+  {
+   "slug": "claude-skills",
+   "keyword": "claude skills",
+   "category": "יכולות",
+   "angle": "מה זה Skills בקלוד, איך יוצרים skill ראשון, דוגמה לעסק"
+  },
+  {
+   "slug": "claude-cowork",
+   "keyword": "claude cowork",
+   "category": "יכולות",
+   "angle": "מה זה Cowork, למי זה מתאים, משימות משרד שאפשר להעביר לו"
+  },
+  {
+   "slug": "claude-mcp",
+   "keyword": "claude mcp",
+   "category": "יכולות",
+   "angle": "מה זה MCP בשפה פשוטה, איך מחברים כלי לקלוד, דוגמאות לעסק"
+  },
+  {
+   "slug": "claude-hebrew",
+   "keyword": "קלוד בעברית",
+   "category": "יסודות",
+   "angle": "איך קלוד עובד בעברית, טיפים לניסוח, בעיות RTL ופתרונות"
+  },
+  {
+   "slug": "claude-amazon-listing",
+   "keyword": "כתיבת ליסטינג לאמזון עם קלוד",
+   "category": "איקומרס",
+   "angle": "פרומפט מלא לכותרת, בולטים ותיאור; בדיקת מגבלות תווים"
+  },
+  {
+   "slug": "claude-product-reviews-analysis",
+   "keyword": "ניתוח ביקורות עם קלוד",
+   "category": "איקומרס",
+   "angle": "איך להכניס ביקורות מתחרים ולקבל כאבים, יתרונות ורעיונות למוצר"
+  },
+  {
+   "slug": "claude-projects",
+   "keyword": "פרויקטים בקלוד",
+   "category": "יסודות",
+   "angle": "Projects: ידע קבוע, הוראות, קבצים — הקמה לעסק"
+  },
+  {
+   "slug": "claude-artifacts",
+   "keyword": "ארטיפקטים בקלוד",
+   "category": "יכולות",
+   "angle": "מה זה Artifacts ואיך בונים דף, מחשבון או דשבורד בלי קוד"
+  },
+  {
+   "slug": "claude-code-windows",
+   "keyword": "התקנת קלוד קוד ב-Windows",
+   "category": "התקנה",
+   "angle": "צעד אחרי צעד ב-Windows, Git for Windows, תקלות נפוצות"
+  },
+  {
+   "slug": "claude-md",
+   "keyword": "CLAUDE.md",
+   "category": "קלוד קוד",
+   "angle": "מה לשים בקובץ CLAUDE.md לעסק, דוגמה מלאה"
+  },
+  {
+   "slug": "claude-code-vscode",
+   "keyword": "קלוד קוד ב-VS Code",
+   "category": "קלוד קוד",
+   "angle": "התוסף ל-VS Code, למה הוא נוח לעברית, איך מתחילים"
+  },
+  {
+   "slug": "claude-prompts-business",
+   "keyword": "פרומפטים לקלוד לעסקים",
+   "category": "פרומפטים",
+   "angle": "10 פרומפטים מוכנים לבעל עסק עם הסבר מבנה"
+  },
+  {
+   "slug": "claude-excel",
+   "keyword": "קלוד ואקסל",
+   "category": "שימושים",
+   "angle": "ניתוח קבצי Excel/CSV, נוסחאות, דוחות — דוגמאות"
+  },
+  {
+   "slug": "claude-email-marketing",
+   "keyword": "כתיבת מיילים שיווקיים עם קלוד",
+   "category": "שיווק",
+   "angle": "בניית רצף מיילים, נושאים, A/B, שמירה על קול מותג"
+  },
+  {
+   "slug": "claude-ppc-amazon",
+   "keyword": "ניתוח קמפיינים באמזון עם קלוד",
+   "category": "איקומרס",
+   "angle": "איך לנתח Search Term Report עם קלוד ולמצוא מילות הפסד"
+  },
+  {
+   "slug": "claude-models",
+   "keyword": "מודלים של קלוד",
+   "category": "רקע",
+   "angle": "Opus, Sonnet, Haiku — מה ההבדל ומתי לבחור כל אחד"
+  },
+  {
+   "slug": "claude-api",
+   "keyword": "claude api",
+   "category": "מפתחים",
+   "angle": "מה זה ה-API, מתי עסק צריך אותו, איך מקבלים מפתח (בלי מחירים)"
+  },
+  {
+   "slug": "claude-research",
+   "keyword": "מחקר עם קלוד",
+   "category": "שימושים",
+   "angle": "חיפוש באינטרנט ו-Research, איך לבדוק מקורות"
+  },
+  {
+   "slug": "claude-shopify",
+   "keyword": "קלוד ושופיפיי",
+   "category": "איקומרס",
+   "angle": "תיאורי מוצרים, SEO, אוטומציות לחנות Shopify"
+  },
+  {
+   "slug": "claude-meta-ads",
+   "keyword": "מודעות פייסבוק עם קלוד",
+   "category": "שיווק",
+   "angle": "כתיבת קופי וזוויות למודעות Meta, בדיקת וריאציות"
+  },
+  {
+   "slug": "claude-code-automation",
+   "keyword": "אוטומציה עם קלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "סקריפט שרץ כל בוקר: דוח, קבצים, מיילים — דוגמה"
+  },
+  {
+   "slug": "claude-limits",
+   "keyword": "מגבלות שימוש בקלוד",
+   "category": "יסודות",
+   "angle": "מה זה מגבלת שימוש, למה נגמר, איך לעבוד חכם"
+  },
+  {
+   "slug": "claude-files",
+   "keyword": "העלאת קבצים לקלוד",
+   "category": "יסודות",
+   "angle": "PDF, תמונות, טבלאות — מה אפשר להעלות ואיך לנסח"
+  },
+  {
+   "slug": "claude-customer-service",
+   "keyword": "שירות לקוחות עם קלוד",
+   "category": "שימושים",
+   "angle": "תבניות תשובה, ניתוח פניות, מאגר שאלות נפוצות"
+  },
+  {
+   "slug": "claude-content-calendar",
+   "keyword": "לוח תוכן עם קלוד",
+   "category": "שיווק",
+   "angle": "בניית לוח תוכן חודשי לרשתות מתוך נתוני העסק"
+  },
+  {
+   "slug": "claude-chrome",
+   "keyword": "claude in chrome",
+   "category": "יכולות",
+   "angle": "התוסף לכרום: מה הוא עושה, משימות בדפדפן, זהירות"
+  },
+  {
+   "slug": "claude-code-hooks",
+   "keyword": "hooks בקלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "מה זה hooks ודוגמה פשוטה לבעל עסק"
+  },
+  {
+   "slug": "claude-code-subagents",
+   "keyword": "סוכנים בקלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "subagents: לפצל משימה גדולה, דוגמה"
+  },
+  {
+   "slug": "claude-team-plan",
+   "keyword": "קלוד לצוותים",
+   "category": "עסקים",
+   "angle": "Team/Enterprise: שיתוף, פרטיות, מה לבדוק לפני שמכניסים לחברה"
+  },
+  {
+   "slug": "claude-privacy",
+   "keyword": "פרטיות בקלוד",
+   "category": "עסקים",
+   "angle": "מה קורה עם המידע, הגדרות שימוש בנתונים, מה לא להעלות"
+  },
+  {
+   "slug": "claude-mobile-app",
+   "keyword": "אפליקציית קלוד לטלפון",
+   "category": "התקנה",
+   "angle": "האפליקציה ל-iPhone ואנדרואיד, קול, תמונות"
+  },
+  {
+   "slug": "claude-voice",
+   "keyword": "מצב קולי בקלוד",
+   "category": "יכולות",
+   "angle": "שיחה קולית עם קלוד, שימושים בדרך"
+  },
+  {
+   "slug": "claude-competitor-research",
+   "keyword": "מחקר מתחרים עם קלוד",
+   "category": "איקומרס",
+   "angle": "השוואת ליסטינגים ומחירים של מתחרים לטבלה"
+  },
+  {
+   "slug": "claude-supplier-email",
+   "keyword": "מכתבים לספקים בסין עם קלוד",
+   "category": "איקומרס",
+   "angle": "ניסוח פניות, משא ומתן ובדיקת הצעות מחיר"
+  },
+  {
+   "slug": "claude-landing-page",
+   "keyword": "דף נחיתה עם קלוד",
+   "category": "שיווק",
+   "angle": "בניית דף נחיתה מלא עם Artifacts או קלוד קוד"
+  },
+  {
+   "slug": "claude-seo-articles",
+   "keyword": "כתיבת מאמרי SEO עם קלוד",
+   "category": "שיווק",
+   "angle": "מבנה, מילות מפתח, בדיקת עובדות — בלי תוכן גנרי"
+  },
+  {
+   "slug": "claude-data-analysis",
+   "keyword": "ניתוח נתונים עם קלוד",
+   "category": "שימושים",
+   "angle": "מגרף ועד תובנה: שאלות נכונות לנתוני מכירות"
+  },
+  {
+   "slug": "claude-code-git",
+   "keyword": "גיט לקלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "למה צריך Git, ומה קלוד קוד עושה איתו בשבילך"
+  },
+  {
+   "slug": "claude-memory",
+   "keyword": "זיכרון בקלוד",
+   "category": "יכולות",
+   "angle": "איך קלוד זוכר העדפות בין שיחות ואיך לשלוט בזה"
+  },
+  {
+   "slug": "claude-image-analysis",
+   "keyword": "ניתוח תמונות עם קלוד",
+   "category": "שימושים",
+   "angle": "בדיקת תמונות מוצר, צילומי מסך, חשבוניות"
+  },
+  {
+   "slug": "claude-translation",
+   "keyword": "תרגום עם קלוד",
+   "category": "שימושים",
+   "angle": "תרגום ליסטינגים לשווקים באירופה, שמירה על מונחים"
+  },
+  {
+   "slug": "claude-job-description",
+   "keyword": "גיוס עובדים עם קלוד",
+   "category": "עסקים",
+   "angle": "מודעת דרושים, סינון קו״ח, שאלות ראיון"
+  },
+  {
+   "slug": "claude-business-plan",
+   "keyword": "תוכנית עסקית עם קלוד",
+   "category": "עסקים",
+   "angle": "בניית תוכנית ותחזית, ומה חייבים לבדוק לבד"
+  },
+  {
+   "slug": "claude-code-dashboard",
+   "keyword": "דשבורד עם קלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "בניית דשבורד מכירות מקובץ CSV, צעד אחרי צעד"
+  },
+  {
+   "slug": "claude-errors",
+   "keyword": "שגיאות בקלוד",
+   "category": "יסודות",
+   "angle": "הודעות שגיאה נפוצות ומה לעשות"
+  },
+  {
+   "slug": "claude-course",
+   "keyword": "קורס קלוד",
+   "category": "לימוד",
+   "angle": "איך ללמוד קלוד: מסלול מסודר מהבסיס לשימוש עסקי"
+  },
+  {
+   "slug": "claude-gmail",
+   "keyword": "קלוד וג׳ימייל",
+   "category": "יכולות",
+   "angle": "חיבור Gmail ולוח שנה, סיכום מיילים, טיוטות"
+  },
+  {
+   "slug": "claude-google-drive",
+   "keyword": "קלוד וגוגל דרייב",
+   "category": "יכולות",
+   "angle": "חיבור Drive, עבודה עם מסמכים וגיליונות"
+  },
+  {
+   "slug": "claude-presentation",
+   "keyword": "מצגת עם קלוד",
+   "category": "שימושים",
+   "angle": "בניית מצגת מכירה מתוך חומרים קיימים"
+  },
+  {
+   "slug": "claude-product-ideas",
+   "keyword": "מחקר מוצר עם קלוד",
+   "category": "איקומרס",
+   "angle": "רעיונות למוצר חדש מתוך נתוני ביקוש וביקורות"
+  },
+  {
+   "slug": "claude-faq-bot",
+   "keyword": "בוט שאלות נפוצות עם קלוד",
+   "category": "שימושים",
+   "angle": "מאגר ידע ועוזר לשאלות לקוחות"
+  },
+  {
+   "slug": "claude-writing-style",
+   "keyword": "סגנון כתיבה בקלוד",
+   "category": "פרומפטים",
+   "angle": "ללמד את קלוד את הקול של המותג"
+  },
+  {
+   "slug": "claude-code-plan-mode",
+   "keyword": "מצב תכנון בקלוד קוד",
+   "category": "קלוד קוד",
+   "angle": "Plan mode: לתכנן לפני שמשנים קבצים"
+  },
+  {
+   "slug": "claude-invoice-automation",
+   "keyword": "אוטומציה לחשבוניות עם קלוד",
+   "category": "שימושים",
+   "angle": "קריאת חשבוניות, טבלת הוצאות, התאמות"
+  },
+  {
+   "slug": "claude-for-beginners",
+   "keyword": "קלוד למתחילים",
+   "category": "יסודות",
+   "angle": "השיחה הראשונה: הרשמה, ממשק, 5 דברים לנסות היום"
+  },
+  {
+   "slug": "claude-weekly-report",
+   "keyword": "דוח שבועי עם קלוד",
+   "category": "שימושים",
+   "angle": "תבנית דוח שבועי אוטומטי לבעל עסק"
+  }
+ ]
+}
