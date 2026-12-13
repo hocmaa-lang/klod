@@ -2,46 +2,10 @@
  "_readme": "Daily task takes the FIRST item whose slug has no file in content/posts/. Append new topics at the end. keyword must appear in title, opening and an H2.",
  "topics": [
   {
-   "slug": "claude-desktop-download",
-   "keyword": "הורדת קלוד למחשב",
-   "category": "התקנה",
-   "angle": "איך מורידים את אפליקציית Claude למחשב ב-Windows וב-Mac, מה ההבדל מהדפדפן"
-  },
-  {
-   "slug": "claude-vs-chatgpt",
-   "keyword": "קלוד או ChatGPT",
-   "category": "השוואה",
-   "angle": "השוואה עניינית לבעל עסק: כתיבה, קבצים, קוד, עברית; מתי כל אחד"
-  },
-  {
-   "slug": "anthropic",
-   "keyword": "אנטרופיק",
-   "category": "רקע",
-   "angle": "מי זו Anthropic, מה היא מפתחת, איך המוצרים שלה בנויים (Claude, Claude Code, API)"
-  },
-  {
    "slug": "claude-pricing",
    "keyword": "קלוד מחיר",
    "category": "מחירים",
    "angle": "אילו תוכניות יש (חינמי/Pro/Max/Team/Enterprise) ומה כל אחת כוללת — בלי מספרים, קישור לעמוד הרשמי"
-  },
-  {
-   "slug": "claude-skills",
-   "keyword": "claude skills",
-   "category": "יכולות",
-   "angle": "מה זה Skills בקלוד, איך יוצרים skill ראשון, דוגמה לעסק"
-  },
-  {
-   "slug": "claude-cowork",
-   "keyword": "claude cowork",
-   "category": "יכולות",
-   "angle": "מה זה Cowork, למי זה מתאים, משימות משרד שאפשר להעביר לו"
-  },
-  {
-   "slug": "claude-mcp",
-   "keyword": "claude mcp",
-   "category": "יכולות",
-   "angle": "מה זה MCP בשפה פשוטה, איך מחברים כלי לקלוד, דוגמאות לעסק"
   },
   {
    "slug": "claude-hebrew",
@@ -60,18 +24,6 @@
    "keyword": "ניתוח ביקורות עם קלוד",
    "category": "איקומרס",
    "angle": "איך להכניס ביקורות מתחרים ולקבל כאבים, יתרונות ורעיונות למוצר"
-  },
-  {
-   "slug": "claude-projects",
-   "keyword": "פרויקטים בקלוד",
-   "category": "יסודות",
-   "angle": "Projects: ידע קבוע, הוראות, קבצים — הקמה לעסק"
-  },
-  {
-   "slug": "claude-artifacts",
-   "keyword": "ארטיפקטים בקלוד",
-   "category": "יכולות",
-   "angle": "מה זה Artifacts ואיך בונים דף, מחשבון או דשבורד בלי קוד"
   },
   {
    "slug": "claude-code-windows",

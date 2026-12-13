@@ -5,6 +5,14 @@ Read this, `content/facts.md` and `content/queue.json` before writing. One post 
 ## Pick the topic
 Take the FIRST topic in `queue.json` whose `slug` has no file in `content/posts/`. Write `content/posts/<slug>.md`.
 
+## Weekly pillar guide (separate task, once a week)
+Take the FIRST entry in `content/guides-queue.json` whose `slug` has no file in `content/guides/`. Write `content/guides/<slug>.md` with the same front matter as content/guides/claude-code.md: title, seoTitle, cardTitle, label, slug, order (the next number), date, description, keyword, about, faq. A pillar guide is the deepest page on the site for its keyword:
+- at least 2,500 words (aim 3,000–4,000), at least 3 official-source links, and a table of contents made of clear `##` sections
+- a full worked example, a troubleshooting table, a safety/limits section and a first-day checklist
+- 5 FAQ that match real searches
+- link to 2–4 related posts or guides that exist, and add a link to the new guide from 1–2 older posts or guides where it fits naturally (editing content/ only)
+- the homepage "בקרוב" cards update automatically from the queue
+
 ## Facts discipline (most important)
 - Every claim about Claude, Claude Code, Anthropic, plans or features must be checked TODAY against the official docs (code.claude.com/docs, support.claude.com, docs.claude.com, anthropic.com/news). If you can't verify it, don't write it.
 - Never state prices of Claude plans, the API or the course. Prices change. Write "לפי עמוד המחירים הרשמי" and link https://claude.com/pricing.

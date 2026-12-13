@@ -248,6 +248,7 @@ function build() {
   for (const pg of pages) {
     let body = pg.body
       .replace(/\{\{GUIDES\}\}/g, guides.map(card).join('\n'))
+      .replace(/\{\{SOON\}\}/g, soonCards(guides))
       .replace(/\{\{LATEST_POSTS(?::(\d+))?\}\}/g, (m, n) => posts.slice(0, +(n || 3)).map(card).join('\n') || '<p class="muted">הפוסט הראשון בדרך.</p>')
       .replace(/\{\{ALL_POSTS\}\}/g, posts.map(card).join('\n') || '<p class="muted">הפוסט הראשון בדרך.</p>')
       .replace(/\{\{SIGNUP\}\}/g, signup(pg.path))
@@ -274,5 +275,11 @@ function build() {
   console.log(`built ${pages.length} pages + ${guides.length} guides + ${posts.length} posts -> docs/ (${BASE})`);
 }
 
+function soonCards(guides) {
+  const f = path.join(__dirname, 'content', 'guides-queue.json'); if (!fs.existsSync(f)) return '';
+  const have = new Set(guides.map(g => g.slug));
+  return JSON.parse(fs.readFileSync(f, 'utf8')).guides.filter(g => !have.has(g.slug)).slice(0, 4)
+    .map(g => `    <div class="g soon"><span class="k">בקרוב</span><h3>${esc(g.title)}</h3><p>${esc(g.blurb)}</p></div>`).join('\n');
+}
 module.exports = { md, loadGuides, loadPosts, loadPages, SITE };
 if (require.main === module) build();

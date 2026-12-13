@@ -1,0 +1,75 @@
+{
+ "_readme": "Weekly guide task takes the FIRST item whose slug has no file in content/guides/. Pillar guides: >=2500 words. The homepage shows the next 4 as 'בקרוב'. Slugs must not exist in content/posts/.",
+ "guides": [
+  {
+   "slug": "claude-desktop",
+   "keyword": "הורדת קלוד למחשב",
+   "title": "הורדת קלוד למחשב",
+   "blurb": "Claude Desktop ל-Windows ול-Mac, שלב אחרי שלב.",
+   "angle": "download+install Claude desktop app (Win/Mac), first setup, Code tab, connectors, files, shortcuts, troubleshooting; volume: claude desktop 12.1K/mo"
+  },
+  {
+   "slug": "claude",
+   "keyword": "קלוד",
+   "title": "קלוד: המדריך המלא לבעלי עסקים",
+   "blurb": "מה זה Claude, איך מתחילים, ומה הוא עושה לעסק כבר מהיום הראשון.",
+   "angle": "head term (301K/mo IL): what Claude is, apps/surfaces, models, plans (no prices), projects, artifacts, files, Hebrew, first 10 business tasks, limits & privacy"
+  },
+  {
+   "slug": "claude-vs-chatgpt",
+   "keyword": "קלוד או ChatGPT",
+   "title": "קלוד או ChatGPT לעסק?",
+   "blurb": "אותן משימות איקומרס על שני הכלים. מה יצא, ומתי לבחור כל אחד.",
+   "angle": "fair side-by-side on real e-commerce tasks; only verifiable feature facts from both official sites; no prices; when to pick which"
+  },
+  {
+   "slug": "claude-skills",
+   "keyword": "claude skills",
+   "title": "Claude Skills: ללמד את קלוד פעם אחת",
+   "blurb": "לשמור תהליך עבודה קבוע כדי שקלוד יבצע אותו כל פעם אותו דבר.",
+   "angle": "what Skills are, where they work (apps, Claude Code), SKILL.md structure, build a first business skill end to end"
+  },
+  {
+   "slug": "anthropic",
+   "keyword": "אנטרופיק",
+   "title": "מי זו אנטרופיק? החברה שמאחורי קלוד",
+   "blurb": "החברה שמאחורי קלוד, בקצרה ובעברית.",
+   "angle": "facts only from anthropic.com: founding, mission, products (Claude apps, Claude Code, API), safety approach; volume 9.9K/mo"
+  },
+  {
+   "slug": "claude-mcp",
+   "keyword": "claude mcp",
+   "title": "MCP בקלוד: לחבר את קלוד לכלים של העסק",
+   "blurb": "מה זה MCP ואיך מחברים את קלוד לג׳ימייל, לדרייב ולכלים נוספים.",
+   "angle": "plain-language MCP, connectors in apps vs claude mcp add in Claude Code, safety, 3 business setups"
+  },
+  {
+   "slug": "claude-cowork",
+   "keyword": "claude cowork",
+   "title": "Claude Cowork: עוזר משרדי שעובד על הקבצים שלך",
+   "blurb": "מה Cowork עושה, למי הוא מתאים ואילו משימות להעביר אליו.",
+   "angle": "verify current Cowork docs; setup, office tasks, limits"
+  },
+  {
+   "slug": "claude-projects",
+   "keyword": "פרויקטים בקלוד",
+   "title": "פרויקטים בקלוד: ידע קבוע לעסק",
+   "blurb": "להגדיר פעם אחת את המותג, המוצרים והכללים, ולעבוד מהר יותר.",
+   "angle": "Projects: instructions, knowledge files, sharing on Team; brand-voice project for a store, step by step"
+  },
+  {
+   "slug": "claude-artifacts",
+   "keyword": "ארטיפקטים בקלוד",
+   "title": "ארטיפקטים בקלוד: לבנות כלים בלי קוד",
+   "blurb": "מחשבון, דשבורד או דף נחיתה בתוך השיחה, ואיך משתפים אותם.",
+   "angle": "artifacts: what they are, publish/share, examples: margin calculator, PPC dashboard, landing page"
+  },
+  {
+   "slug": "claude-ecommerce",
+   "keyword": "קלוד לאיקומרס",
+   "title": "קלוד לאיקומרס: 15 תהליכי עבודה למוכרים",
+   "blurb": "ליסטינגים, ביקורות, קמפיינים ודוחות: תהליכים מלאים עם הפרומפטים.",
+   "angle": "Dvir's home turf: Amazon/Shopify workflows with exact prompts; facts about Dvir only from facts.md"
+  }
+ ]
+}
