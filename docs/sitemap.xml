@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://klod.ez-commerce.net/about/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-<url><loc>https://klod.ez-commerce.net/blog/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-<url><loc>https://klod.ez-commerce.net/guides/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-<url><loc>https://klod.ez-commerce.net/</loc><lastmod>2026-12-15</lastmod><priority>1.0</priority></url>
-<url><loc>https://klod.ez-commerce.net/accessibility/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
-<url><loc>https://klod.ez-commerce.net/workshops/</loc><lastmod>2026-12-15</lastmod><priority>0.8</priority></url>
+<url><loc>https://klod.ez-commerce.net/about/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://klod.ez-commerce.net/blog/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://klod.ez-commerce.net/guides/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://klod.ez-commerce.net/</loc><lastmod>2026-12-16</lastmod><priority>1.0</priority></url>
+<url><loc>https://klod.ez-commerce.net/accessibility/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+<url><loc>https://klod.ez-commerce.net/workshops/</loc><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
 <url><loc>https://klod.ez-commerce.net/claude-code/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
+<url><loc>https://klod.ez-commerce.net/blog/claude-prompts-business/</loc><lastmod>2026-12-16</lastmod><priority>0.7</priority></url>
 <url><loc>https://klod.ez-commerce.net/blog/claude-code-vscode/</loc><lastmod>2026-12-15</lastmod><priority>0.7</priority></url>
 <url><loc>https://klod.ez-commerce.net/blog/claude-md/</loc><lastmod>2026-12-14</lastmod><priority>0.7</priority></url>
 <url><loc>https://klod.ez-commerce.net/blog/claude-code-windows/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
