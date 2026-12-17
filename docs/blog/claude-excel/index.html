@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין | קלוד בקליק</title>
+<meta name="description" content="קלוד ואקסל בפועל: העלאת קובץ לצ׳אט מול התוסף Claude for Excel, דוגמה מלאה לגיליון רווחיות למוצרים, פרומפטים להעתקה ודרכים לבדוק שהמספרים נכונים.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-excel/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין | קלוד בקליק">
+<meta property="og:description" content="קלוד ואקסל בפועל: העלאת קובץ לצ׳אט מול התוסף Claude for Excel, דוגמה מלאה לגיליון רווחיות למוצרים, פרומפטים להעתקה ודרכים לבדוק שהמספרים נכונים.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-excel/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxr1zqyf">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין","item":"https://klod.ez-commerce.net/blog/claude-excel/"}]},{"@type":"BlogPosting","headline":"קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין","description":"קלוד ואקסל בפועל: העלאת קובץ לצ׳אט מול התוסף Claude for Excel, דוגמה מלאה לגיליון רווחיות למוצרים, פרומפטים להעתקה ודרכים לבדוק שהמספרים נכונים.","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-excel/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"קלוד ואקסל","wordCount":1339,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אפשר להעלות קובץ אקסל לקלוד?","acceptedAnswer":{"@type":"Answer","text":"כן. לפי מרכז העזרה של Claude, אפשר להעלות לשיחה קובצי CSV ו-XLSX, עד 20 קבצים בשיחה. כדי להעלות XLSX צריך שההגדרה Code execution and file creation תהיה פעילה (בממשק המעודכן היא נקראת Create and edit files), תחת Settings ואז Capabilities."}},{"@type":"Question","name":"קלוד יכול ליצור קובץ אקסל עם נוסחאות?","acceptedAnswer":{"@type":"Answer","text":"כן. כשהיכולת ליצירת קבצים פעילה, קלוד יוצר קובצי XLSX להורדה, כולל נוסחאות עובדות, עיצוב וגרפים. כדאי לבקש במפורש נוסחאות ולא ערכים מחושבים, ולבדוק כמה תאים בעצמכם."}},{"@type":"Question","name":"מה זה Claude for Excel ובאילו מנויים הוא זמין?","acceptedAnswer":{"@type":"Answer","text":"זה תוסף שפותח חלונית של קלוד בתוך אקסל עצמו. לפי התיעוד הוא זמין למנויי Pro, Max, Team ו-Enterprise, ועובד באקסל ברשת, באקסל ל-Windows עם מנוי Microsoft 365 ובאקסל ל-Mac. הוא לא עובד באקסל 2016 ו-2019 ברישיון קבוע ולא באייפד."}},{"@type":"Question","name":"קלוד יודע לעבוד עם מאקרו ו-VBA באקסל?","acceptedAnswer":{"@type":"Answer","text":"לא דרך התוסף. התיעוד הרשמי מציין שמאקרו, פעולות VBA וטבלאות נתונים (Data Tables) לא נתמכים ב-Claude for Excel."}},{"@type":"Question","name":"יש דרך לעבוד עם קלוד בתוך Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"כן, בבטא. Claude for Google Workspace מוסיף חלונית של קלוד ל-Google Docs, Sheets ו-Slides. אחרי ההתקנה פותחים גיליון ובוחרים Extensions ואז Claude ואז Open Claude."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין</h1>
+  <p class="lede">קלוד ואקסל בפועל: העלאת קובץ לצ׳אט מול התוסף Claude for Excel, דוגמה מלאה לגיליון רווחיות למוצרים, פרומפטים להעתקה ודרכים לבדוק שהמספרים נכונים.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-17">17 בדצמבר 2026</time> · 7 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">קלוד ואקסל: איזו דרך מתאימה לכם?</a></li><li><a href="#h-2">הדרך הראשונה: להעלות קובץ אקסל לשיחה</a></li><li><a href="#h-3">הדרך השנייה: התוסף Claude for Excel</a></li><li><a href="#h-4">דוגמה מלאה: גיליון רווחיות למוצרים מייצוא מכירות</a></li><li><a href="#h-5">טעויות נפוצות בעבודה עם קלוד ואקסל, ואיך נמנעים מהן</a></li><li><a href="#h-6">מה קלוד לא עושה באקסל, ומתי לבדוק פעמיים</a></li><li><a href="#h-7">לסיכום: מאיפה להתחיל</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>קלוד ואקסל עובדים יחד בשתי דרכים: מעלים קובץ XLSX או CSV לשיחה ב-claude.ai ומקבלים ניתוח או קובץ אקסל חדש עם נוסחאות להורדה, או מתקינים את התוסף Claude for Excel ועובדים עם קלוד בחלונית צד בתוך הגיליון עצמו. הדרך הראשונה מתאימה לניתוח חד-פעמי, השנייה לעבודה שוטפת על קובץ קיים.</p></aside>
+<p>רוב בעלי העסקים פוגשים את השאלה על קלוד ואקסל באותו רגע: יש ייצוא מכירות משופיפיי או מאמזון, יש עמודות שלא ברור מה הן, וצריך תשובה עד הערב. במדריך הזה תבינו מה כל אחת מהדרכים יודעת לעשות, תעברו דוגמה מלאה של גיליון רווחיות למוצרים, ותקבלו את הפרומפטים ואת הבדיקות שמונעות את הטעות הכי יקרה: לסמוך על מספר שאף אחד לא בדק.</p>
+<h2 id="h-1">קלוד ואקסל: איזו דרך מתאימה לכם?</h2>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>העלאת קובץ לשיחה ב-claude.ai</th><th>התוסף Claude for Excel</th></tr></thead><tbody><tr><td data-l="">איפה עובדים</td><td data-l="העלאת קובץ לשיחה ב-claude.ai">בצ׳אט של קלוד, בדפדפן, באפליקציה למחשב או בטלפון</td><td data-l="התוסף Claude for Excel">בחלונית צד בתוך אקסל</td></tr><tr><td data-l="">מה מקבלים</td><td data-l="העלאת קובץ לשיחה ב-claude.ai">ניתוח, טבלאות, גרפים וקובץ XLSX חדש להורדה</td><td data-l="התוסף Claude for Excel">שינויים ישירות בתאים של הקובץ הפתוח</td></tr><tr><td data-l="">מנויים</td><td data-l="העלאת קובץ לשיחה ב-claude.ai">כל המנויים, כולל החינמי</td><td data-l="התוסף Claude for Excel">Pro, Max, Team ו-Enterprise</td></tr><tr><td data-l="">מתאים ל</td><td data-l="העלאת קובץ לשיחה ב-claude.ai">ניתוח ייצוא, ניקוי נתונים, בניית קובץ מאפס</td><td data-l="התוסף Claude for Excel">עדכון מודל קיים, הסבר נוסחאות, תיקון שגיאות</td></tr></tbody></table></div>
+<p>כלל אצבע: אם הקובץ הוא &quot;חומר גלם&quot; שרוצים להבין, העלו אותו לשיחה. אם הקובץ הוא כלי עבודה שאתם פותחים כל שבוע ומעדכנים, התוסף חוסך את ההעתקה הלוך וחזור.</p>
+<h2 id="h-2">הדרך הראשונה: להעלות קובץ אקסל לשיחה</h2>
+<p>לפי מרכז העזרה של Claude, אפשר להעלות לשיחה קבצים מסוגים כמו CSV ו-XLSX, עד 20 קבצים בשיחה אחת (<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">מקור</a>). כדי להעלות XLSX צריך שהיכולת ליצירת קבצים תהיה פעילה:</p>
+<ol><li>נכנסים ל-<strong>Settings</strong> ואז <strong>Capabilities</strong>.</li><li>מוודאים שהמתג <strong>Code execution and file creation</strong> פעיל. בממשק ההגדרות המעודכן הוא נקרא <strong>Create and edit files</strong>.</li><li>בחשבונות Team ו-Enterprise רק בעלי הארגון יכולים לשנות את זה, תחת Organization settings.</li></ol>
+<p>לפי אותו מרכז עזרה, היכולת פעילה כברירת מחדל ברוב המנויים, וכשהיא פעילה קלוד מריץ קוד כדי לנתח את הנתונים, ויכול ליצור קובצי Excel עם נוסחאות עובדות, עיצוב וגרפים (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">מקור</a>). המשמעות המעשית: כשמבקשים ממנו סכום או ממוצע, הוא יכול לחשב בקוד במקום להעריך. שימו לב גם שיצירת קבצים צורכת יותר ממכסת השימוש מאשר שיחה רגילה.</p>
+<h2 id="h-3">הדרך השנייה: התוסף Claude for Excel</h2>
+<p>Claude for Excel הוא תוסף שמוסיף את קלוד כחלונית בתוך אקסל. לפי התיעוד הרשמי, הוא יודע לענות על שאלות על חוברת העבודה הפתוחה עם הפניה לתאים שאפשר ללחוץ עליהם, לשנות הנחות בלי לשבור את הקשרים בין הנוסחאות, למצוא את המקור של שגיאות כמו <code dir="ltr">#REF!</code>, לבנות מודל חדש או למלא תבנית קיימת, וגם למיין, לסנן, לערוך טבלאות ציר ולהוסיף עיצוב מותנה (<a href="https://claude.com/docs/office-agents/excel" target="_blank" rel="noopener">מקור</a>).</p>
+<p><strong>התקנה למשתמש יחיד:</strong></p>
+<ol><li>נכנסים לדף התוסף Claude for Microsoft 365 ב-Microsoft AppSource (הקישור נמצא בעמוד התיעוד).</li><li>לוחצים <strong>Get it now</strong>.</li><li>פותחים אקסל, מפעילים את התוסף ומתחברים עם חשבון Claude. ב-Windows התוסף נמצא תחת <strong>Home</strong> ואז <strong>Add-ins</strong>, וב-Mac תחת <strong>Tools</strong> ואז <strong>Add-ins</strong>.</li></ol>
+<p><strong>גרסאות שנתמכות:</strong> אקסל ברשת, אקסל ל-Windows עם מנוי Microsoft 365, ואקסל ל-Mac מגרסה 16.46 (שצריך גם macOS 13.3 ומעלה). התוסף לא רץ באקסל 2016 ו-2019 ברישיון קבוע ולא באקסל לאייפד.</p>
+<p>שתי הגדרות ששווה להכיר מהיום הראשון:</p>
+<ul><li><strong>Instructions.</strong> בהגדרות החלונית יש שדה להוראות קבועות שחלות על כל שיחה באקסל, למשל &quot;מספרים עם מפריד אלפים, סכומים בשקלים, כותרות עמודה מודגשות&quot;.</li><li><strong>הגנה מדריסה.</strong> לפי התיעוד, קלוד מזהיר לפני שהוא דורס נתונים קיימים. זה לא מחליף עותק גיבוי של הקובץ.</li></ul>
+<p>עובדים ב-Google Sheets? יש תוסף מקביל בבטא, Claude for Google Workspace, שמוסיף חלונית ל-Docs, Sheets ו-Slides. אחרי ההתקנה פותחים גיליון ובוחרים <strong>Extensions</strong> ואז <strong>Claude</strong> ואז <strong>Open Claude</strong> (<a href="https://support.claude.com/en/articles/16951679" target="_blank" rel="noopener">מקור</a>).</p>
+<h2 id="h-4">דוגמה מלאה: גיליון רווחיות למוצרים מייצוא מכירות</h2>
+<p>נניח שאתם מוכרים ארבעה מוצרים ורוצים לדעת איזה מהם באמת מרוויח אחרי עלות המוצר והפרסום. <strong>הנתונים כאן להמחשה בלבד.</strong> בעבודה אמיתית מייצאים את דוח המכירות מהמערכת שלכם ומוסיפים עמודת עלות.</p>
+<p>שומרים קובץ בשם <code dir="ltr">products-nov.csv</code>:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>sku,product,units_sold,price,unit_cost,ad_spend
+MUG-01,Thermal mug black,120,89,31,2100
+MUG-02,Thermal mug white,85,89,31,1900
+BTL-01,Sport bottle,40,119,52,2600
+LID-01,Replacement lid,210,29,6,300</code></pre></div>
+<p>המחירים, העלויות והפרסום בשקלים, לפני מע״מ. עכשיו פותחים שיחה חדשה, מעלים את הקובץ, ומריצים שלושה פרומפטים לפי הסדר.</p>
+<h3>פרומפט 1: לוודא שקלוד הבין את הקובץ</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי קובץ products-nov.csv עם מכירות של חודש נובמבר.
+לפני כל ניתוח: תגיד לי אילו עמודות יש, כמה שורות, ומה לדעתך המשמעות של כל עמודה.
+אל תחשב עדיין כלום.</code></pre></div>
+<p>אם הוא מפרש עמודה לא נכון, למשל חושב ש-price כולל מע״מ, זה הרגע לתקן. טעות בשלב הזה מתגלגלת לכל המספרים שאחריה.</p>
+<h3>פרומפט 2: לבנות את הגיליון עם נוסחאות</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תבנה קובץ אקסל בשם profit-nov.xlsx עם גיליון אחד בעברית, מימין לשמאל.
+עמודות: מק&quot;ט, מוצר, יחידות, הכנסה, עלות מוצרים, פרסום, רווח אחרי פרסום, אחוז רווח.
+חוקים:
+- הכנסה = יחידות כפול מחיר. עלות מוצרים = יחידות כפול עלות ליחידה.
+- רווח אחרי פרסום = הכנסה פחות עלות מוצרים פחות פרסום.
+- כל עמודה מחושבת חייבת להיות נוסחת אקסל ולא מספר מוקלד.
+- שורת סיכום בתחתית עם נוסחאות SUM, ואחוז רווח כולל.
+- עיצוב מותנה: רקע אדום לכל מוצר עם אחוז רווח מתחת ל-15%.
+בסוף תכתוב לי באיזה תא נמצא סך הרווח ומה הערך שלו.</code></pre></div>
+<p>קלוד יריץ קוד, ייצור את הקובץ ויציג קישור להורדה. לפי הנתונים בדוגמה, אם הכול נכון, אלה המספרים שאמורים להופיע:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מק״ט</th><th>הכנסה</th><th>רווח אחרי פרסום</th><th>אחוז רווח</th></tr></thead><tbody><tr><td data-l="מק״ט">MUG-01</td><td data-l="הכנסה">10,680</td><td data-l="רווח אחרי פרסום">4,860</td><td data-l="אחוז רווח">45.5%</td></tr><tr><td data-l="מק״ט">MUG-02</td><td data-l="הכנסה">7,565</td><td data-l="רווח אחרי פרסום">3,030</td><td data-l="אחוז רווח">40.1%</td></tr><tr><td data-l="מק״ט">BTL-01</td><td data-l="הכנסה">4,760</td><td data-l="רווח אחרי פרסום">80</td><td data-l="אחוז רווח">1.7%</td></tr><tr><td data-l="מק״ט">LID-01</td><td data-l="הכנסה">6,090</td><td data-l="רווח אחרי פרסום">4,530</td><td data-l="אחוז רווח">74.4%</td></tr><tr><td data-l="מק״ט">סה״כ</td><td data-l="הכנסה">29,095</td><td data-l="רווח אחרי פרסום">12,500</td><td data-l="אחוז רווח">43.0%</td></tr></tbody></table></div>
+<p>הבקבוק (BTL-01) אמור להיצבע באדום: הוא מכר בכמעט 5,000 שקל והשאיר 80 שקל אחרי פרסום. זו בדיוק התובנה שהגיליון נבנה כדי למצוא.</p>
+<h3>פרומפט 3: מספרים להחלטה</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>על בסיס הגיליון: אם נוריד את תקציב הפרסום של BTL-01 בחצי והמכירות ירדו ב-20%, מה יהיה הרווח שלו?
+תוסיף לגיליון לשונית בשם &quot;תרחישים&quot; עם תאי קלט לשינוי בפרסום ולשינוי במכירות, כך שאוכל לשנות אותם בעצמי.</code></pre></div>
+<p>בתרחיש הזה המכירות יורדות ל-32 יחידות והפרסום ל-1,300 שקל, והרווח אמור לצאת 844 שקל (32 יחידות כפול 67 שקל רווח גולמי ליחידה, פחות 1,300 שקל פרסום). אם קלוד מחזיר מספר אחר, בקשו ממנו להראות את החישוב שורה אחרי שורה.</p>
+<h3>איך בודקים שהקובץ באמת עובד</h3>
+<ol><li><strong>פותחים את הקובץ באקסל ולוחצים על תא רווח.</strong> בשורת הנוסחאות צריכה להופיע נוסחה, לא מספר. אם יש רק מספר, הגיליון לא יתעדכן כשתשנו נתון.</li><li><strong>משנים נתון אחד.</strong> למשל מעלים את הפרסום של MUG-01 ב-100 שקל. הרווח של השורה וסך הרווח צריכים לרדת ב-100 בדיוק.</li><li><strong>משווים לסכום ידני.</strong> את סך ההכנסות מחשבים פעם אחת במחשבון או ב-SUM שאתם כותבים בעצמכם.</li></ol>
+<p>אותה דוגמה עובדת גם בתוך אקסל עם התוסף: פותחים את קובץ ה-CSV, פותחים את חלונית Claude ונותנים את פרומפט 2 בלי השורה על שם הקובץ. היתרון הוא שהנוסחאות נכתבות ישר לגיליון שלכם, ואפשר לשאול &quot;איך מחושב הערך בתא H6?&quot; ולקבל הסבר עם הפניה לתאים.</p>
+<h2 id="h-5">טעויות נפוצות בעבודה עם קלוד ואקסל, ואיך נמנעים מהן</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>הטעות</th><th>מה קורה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="הטעות">ההעלאה של XLSX נכשלת</td><td data-l="מה קורה">היכולת ליצירת קבצים כבויה</td><td data-l="מה עושים">מפעילים את Code execution and file creation תחת Settings ואז Capabilities, או מבקשים מבעל הארגון בחשבון Team</td></tr><tr><td data-l="הטעות">הגיליון מלא מספרים בלי נוסחאות</td><td data-l="מה קורה">קלוד חישב בקוד והדביק תוצאות</td><td data-l="מה עושים">כותבים בפרומפט &quot;כל עמודה מחושבת חייבת להיות נוסחת אקסל&quot; ובודקים תא אחד</td></tr><tr><td data-l="הטעות">עמודה פורשה לא נכון</td><td data-l="מה קורה">שמות עמודות לא ברורים, למשל מחיר עם או בלי מע״מ</td><td data-l="מה עושים">מתחילים תמיד בפרומפט ההיכרות, ומתקנים לפני החישוב</td></tr><tr><td data-l="הטעות">קובץ עם עשרות לשוניות וצבעים</td><td data-l="מה קורה">קלוד מתבלבל בין טבלאות</td><td data-l="מה עושים">מעלים רק את הלשונית הרלוונטית, או שומרים אותה כ-CSV נפרד</td></tr><tr><td data-l="הטעות">התוסף לא מופיע באקסל</td><td data-l="מה קורה">גרסת אקסל לא נתמכת, או שהארגון חוסם תוספים</td><td data-l="מה עושים">בודקים את רשימת הגרסאות הנתמכות, ובחשבון ארגוני פונים למנהל Microsoft 365</td></tr><tr><td data-l="הטעות">היסטוריית השיחות בתוסף נעלמה ב-Windows</td><td data-l="מה קורה">תקלה מוכרת אחרי עדכוני Microsoft 365 מספטמבר ואוקטובר 2026, לפי אזהרה בעמוד התיעוד</td><td data-l="מה עושים">בודקים את ההנחיות בעמוד <a href="https://claude.com/docs/office-agents/data-storage" target="_blank" rel="noopener">אחסון ושמירת נתונים</a>, ושומרים הוראות חשובות בשדה Instructions</td></tr></tbody></table></div>
+<h2 id="h-6">מה קלוד לא עושה באקסל, ומתי לבדוק פעמיים</h2>
+<ul><li><strong>מאקרו ו-VBA.</strong> התיעוד של Claude for Excel מציין שמאקרו, פעולות VBA וטבלאות נתונים (Data Tables) לא נתמכים בתוסף.</li><li><strong>מסמך סופי בלי בדיקה.</strong> התיעוד עצמו ממליץ לא להשתמש בתוסף לתוצרים סופיים ללקוח בלי בדיקה של אדם, ולא לחישובים קריטיים לביקורת בלי אימות. דוח למס, לרואה חשבון או למשקיע עובר עיניים שלכם.</li><li><strong>מידע רגיש.</strong> כשמתחברים עם חשבון Claude, התוסף שולח לאנתרופיק את מה שקלוד קורא מהגיליון. לפני שמעלים קובץ עם שמות, טלפונים או כתובות של לקוחות, מחקו את העמודות שלא נחוצות לניתוח.</li><li><strong>קבצים ממקור לא מוכר.</strong> מרכז העזרה מזהיר שהוראות זדוניות שמוסתרות בקבצים חיצוניים יכולות לגרום לקלוד להריץ קוד או לשלוח מידע החוצה. עבדו עם קבצים שאתם מכירים, ועקבו אחרי מה שהוא עושה.</li><li><strong>היסטוריית שיחות בתוסף.</strong> לפי התיעוד היא נשמרת מקומית בדפדפן ולא מסתנכרנת בין מחשבים.</li></ul>
+<p>ואם אתם מוצאים את עצמכם מריצים את אותו ניתוח על אותו קובץ כל שבוע, זה הזמן לשקול את <a href="/claude-code/">קלוד קוד</a>, שעובד ישירות על קבצים בתיקייה ויכול להכין את הדוח בכל פעם באותה דרך.</p>
+<h2 id="h-7">לסיכום: מאיפה להתחיל</h2>
+<p>התחילו מהדרך הפשוטה: ייצוא אחד, שיחה אחת, שלושת הפרומפטים מהדוגמה. אחרי שראיתם שהמספרים נבדקים ונכונים, נסו את התוסף על קובץ שאתם ממילא פותחים כל שבוע. ואם הניתוח הבא שלכם הוא של טקסט ולא של מספרים, למשל ביקורות של מתחרים, המדריך על <a href="/blog/claude-product-reviews-analysis/">ניתוח ביקורות עם קלוד</a> ממשיך בדיוק מכאן.</p>
+<p>את פרטי המנויים והמחירים העדכניים בודקים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>אפשר להעלות קובץ אקסל לקלוד?</summary><p>כן. לפי מרכז העזרה של Claude, אפשר להעלות לשיחה קובצי CSV ו-XLSX, עד 20 קבצים בשיחה. כדי להעלות XLSX צריך שההגדרה Code execution and file creation תהיה פעילה (בממשק המעודכן היא נקראת Create and edit files), תחת Settings ואז Capabilities.</p></details><details><summary>קלוד יכול ליצור קובץ אקסל עם נוסחאות?</summary><p>כן. כשהיכולת ליצירת קבצים פעילה, קלוד יוצר קובצי XLSX להורדה, כולל נוסחאות עובדות, עיצוב וגרפים. כדאי לבקש במפורש נוסחאות ולא ערכים מחושבים, ולבדוק כמה תאים בעצמכם.</p></details><details><summary>מה זה Claude for Excel ובאילו מנויים הוא זמין?</summary><p>זה תוסף שפותח חלונית של קלוד בתוך אקסל עצמו. לפי התיעוד הוא זמין למנויי Pro, Max, Team ו-Enterprise, ועובד באקסל ברשת, באקסל ל-Windows עם מנוי Microsoft 365 ובאקסל ל-Mac. הוא לא עובד באקסל 2016 ו-2019 ברישיון קבוע ולא באייפד.</p></details><details><summary>קלוד יודע לעבוד עם מאקרו ו-VBA באקסל?</summary><p>לא דרך התוסף. התיעוד הרשמי מציין שמאקרו, פעולות VBA וטבלאות נתונים (Data Tables) לא נתמכים ב-Claude for Excel.</p></details><details><summary>יש דרך לעבוד עם קלוד בתוך Google Sheets?</summary><p>כן, בבטא. Claude for Google Workspace מוסיף חלונית של קלוד ל-Google Docs, Sheets ו-Slides. אחרי ההתקנה פותחים גיליון ובוחרים Extensions ואז Claude ואז Open Claude.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-prompts-business/"><span class="k">פרומפטים</span><h3>פרומפטים לקלוד לעסקים: 10 תבניות מוכנות והמבנה שמאחוריהן</h3><p>10 פרומפטים לקלוד לבעלי עסקים, להעתקה ומילוי: מייל ללקוח, תשובה לביקורת, ניתוח מכירות ועוד. עם המבנה שמאחוריהם ודוגמה מלאה.</p><span class="v"><time datetime="2026-12-16">16 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a><a class="g" href="/blog/claude-code-vscode/"><span class="k">קלוד קוד</span><h3>קלוד קוד ב-VS Code: התקנת התוסף ודוגמה מלאה לעסק</h3><p>איך מתקינים את התוסף של קלוד קוד ב-VS Code, מתחברים, בוחרים מצב הרשאות, בודקים כל שינוי לפני שהוא נשמר ומבטלים טעויות. עם תרגיל מלא לחנות אונליין.</p><span class="v"><time datetime="2026-12-15">15 בדצמבר 2026</time> · 8 דק׳ קריאה</span></a><a class="g" href="/blog/claude-md/"><span class="k">קלוד קוד</span><h3>CLAUDE.md לעסקים: מה לכתוב בקובץ ההוראות של קלוד קוד, עם דוגמה מלאה</h3><p>מה זה קובץ CLAUDE.md, איפה שמים אותו, מה כותבים בו לעסק או לחנות אונליין ומה לא, איך בודקים שקלוד קוד קרא אותו, ודוגמה מלאה להעתקה.</p><span class="v"><time datetime="2026-12-14">14 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="קלוד ואקסל">
+    <label class="vh" for="em-קלוד ואקסל">כתובת מייל</label>
+    <input id="em-קלוד ואקסל" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxr1zqyf" defer></script>
+</body>
+</html>
