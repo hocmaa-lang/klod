@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term | קלוד בקליק</title>
+<meta name="description" content="ניתוח קמפיינים באמזון עם קלוד, צעד אחרי צעד: מעלים דוח Search Term, מגדירים כללים ומקבלים רשימת מילות הפסד, שליליות ומילים להעברה לקמפיין ידני.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-ppc-amazon/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term | קלוד בקליק">
+<meta property="og:description" content="ניתוח קמפיינים באמזון עם קלוד, צעד אחרי צעד: מעלים דוח Search Term, מגדירים כללים ומקבלים רשימת מילות הפסד, שליליות ומילים להעברה לקמפיין ידני.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-ppc-amazon/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxtww3rq">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term","item":"https://klod.ez-commerce.net/blog/claude-ppc-amazon/"}]},{"@type":"BlogPosting","headline":"ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term","description":"ניתוח קמפיינים באמזון עם קלוד, צעד אחרי צעד: מעלים דוח Search Term, מגדירים כללים ומקבלים רשימת מילות הפסד, שליליות ומילים להעברה לקמפיין ידני.","datePublished":"2026-12-19","dateModified":"2026-12-19","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-ppc-amazon/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"ניתוח קמפיינים באמזון עם קלוד","wordCount":1316,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אפשר להעלות לקלוד דוח Search Term מאמזון?","acceptedAnswer":{"@type":"Answer","text":"כן. מייצאים את הדוח מקונסולת הפרסום כ-CSV או XLSX ומעלים לשיחה ב-claude.ai. לפי מרכז העזרה של Claude, אפשר עד 20 קבצים בשיחה, וכדי להעלות XLSX צריך שהיכולת Code execution and file creation תהיה פעילה תחת Settings ואז Capabilities. היא פעילה כברירת מחדל ברוב המנויים."}},{"@type":"Question","name":"קלוד מתחבר לבד לחשבון הפרסום שלי באמזון?","acceptedAnswer":{"@type":"Answer","text":"לא בשיטה שבמדריך. מייצאים את הדוח בעצמכם ומעלים אותו. קלוד רואה רק את מה שהעליתם, ולא משנה שום דבר בקמפיינים. את השליליות ואת שינויי הביד מכניסים ידנית בקונסולה."}},{"@type":"Question","name":"כל מונח חיפוש בלי מכירות צריך להפוך למילה שלילית?","acceptedAnswer":{"@type":"Answer","text":"לא. מונח עם מעט קליקים עוד לא אומר כלום. קובעים סף קליקים לפי שיעור ההמרה הרגיל של המוצר, ובודקים גם רלוונטיות: מונח רלוונטי שלא מכר אולי צריך ביד נמוך יותר או ליסטינג טוב יותר, ולא חסימה."}},{"@type":"Question","name":"מה ההבדל בין Negative Exact ל-Negative Phrase?","acceptedAnswer":{"@type":"Answer","text":"Negative Exact חוסם רק את מונח החיפוש המדויק. Negative Phrase חוסם כל חיפוש שמכיל את רצף המילים, ולכן תופס הרבה יותר. כדאי להתחיל ב-Exact ולהשתמש ב-Phrase רק למילה שחוזרת בכמה מונחים מפסידים."}},{"@type":"Question","name":"האם קלוד יכול לחשב ACoS בלי לטעות?","acceptedAnswer":{"@type":"Answer","text":"כשהיכולת להרצת קוד פעילה, קלוד מחשב בקוד ולא מעריך מהראש, וזה מפחית טעויות. עדיין בודקים: מבקשים ממנו את סך ההוצאה וסך המכירות ומשווים לסיכום בקונסולה של אמזון."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term</h1>
+  <p class="lede">ניתוח קמפיינים באמזון עם קלוד, צעד אחרי צעד: מעלים דוח Search Term, מגדירים כללים ומקבלים רשימת מילות הפסד, שליליות ומילים להעברה לקמפיין ידני.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-19">19 בדצמבר 2026</time> · 7 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">למה דווקא דוח Search Term</a></li><li><a href="#h-2">ניתוח קמפיינים באמזון עם קלוד: מה צריך לפני שמתחילים</a></li><li><a href="#h-3">דוגמה מלאה: בקבוק נירוסטה בקמפיין אוטומטי</a></li><li><a href="#h-4">טעויות נפוצות בניתוח הדוח, ואיך נמנעים מהן</a></li><li><a href="#h-5">מה קלוד לא עושה כאן, ומתי לעצור</a></li><li><a href="#h-6">איך הופכים את זה לשגרה</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>ניתוח קמפיינים באמזון עם קלוד עובד הכי טוב כך: מייצאים את דוח ה-Search Term מקונסולת הפרסום, מעלים אותו לשיחה ב-claude.ai, ונותנים לקלוד את הכללים שלכם (ACoS יעד, סף קליקים, תיאור המוצר). מקבלים טבלה של מונחים שמוציאים כסף בלי מכירות, הצעות למילים שליליות ומונחים מנצחים להעברה לקמפיין ידני. ההחלטה הסופית והביצוע בקונסולה נשארים אצלכם.</p></aside>
+<p>דוח ה-Search Term הוא המקום שבו רואים מה קונים באמת הקלידו לפני שלחצו על המודעה שלכם. הבעיה היא שבחשבון עם כמה קמפיינים יש בו מאות או אלפי שורות, ורוב המוכרים מסתפקים במיון לפי הוצאה ומפספסים את התבניות. ניתוח קמפיינים באמזון עם קלוד לא מחליף את שיקול הדעת שלכם, אבל הוא עושה את המיון, את החישובים ואת חיפוש המילים החוזרות, ומשאיר לכם רק את ההחלטות.</p>
+<p>במדריך תמצאו דוגמה מלאה על דוח קטן, שלושה פרומפטים להעתקה, ואת הבדיקות שמונעות את הטעות היקרה: לחסום מונח שבעצם מביא מכירות.</p>
+<h2 id="h-1">למה דווקא דוח Search Term</h2>
+<p>בקמפיין אוטומטי, ובקמפיין ידני עם התאמה רחבה או התאמת ביטוי, המודעה מוצגת גם על חיפושים שלא בחרתם מראש. ההבדל חשוב: מילת מפתח היא מה שאתם מציעים עליו, ומונח חיפוש הוא מה שהקונה הקליד בפועל. דוח ה-Search Term מחבר בין השניים, ולצד כל מונח מופיעים חשיפות, קליקים, הוצאה, הזמנות ומכירות.</p>
+<p>מהדוח הזה יוצאות שלוש פעולות:</p>
+<ol><li><strong>שליליות.</strong> מונחים לא רלוונטיים, או רלוונטיים שהוציאו הרבה בלי מכירה, נחסמים כמילים שליליות.</li><li><strong>קציר (Harvesting).</strong> מונחים שמוכרים ב-ACoS טוב עוברים לקמפיין ידני בהתאמה מדויקת, שם שולטים בביד.</li><li><strong>התאמת ביד.</strong> מונחים שמוכרים אבל ב-ACoS גבוה מהיעד מקבלים ביד נמוך יותר.</li></ol>
+<p>ACoS הוא הוצאת פרסום חלקי מכירות מפרסום. אם הוצאתם 30 דולר ומכרתם ב-100, ה-ACoS הוא 30%.</p>
+<h2 id="h-2">ניתוח קמפיינים באמזון עם קלוד: מה צריך לפני שמתחילים</h2>
+<ul><li><strong>הדוח עצמו.</strong> בקונסולת הפרסום של אמזון יוצרים דוח מסוג Search term לקמפייני Sponsored Products, על טווח של כמה שבועות, ומורידים אותו. טווח קצר מדי ייתן מעט מדי קליקים לכל מונח.</li><li><strong>חשבון Claude.</strong> מעלים את הקובץ לשיחה ב-claude.ai. לפי <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">מרכז העזרה של Claude</a>, אפשר להעלות עד 20 קבצים בשיחה, וכדי להעלות XLSX צריך שהיכולת ליצירת קבצים והרצת קוד תהיה פעילה. קובץ CSV עולה גם בלי זה.</li><li><strong>היכולת להרצת קוד.</strong> ב-<strong>Settings</strong> ואז <strong>Capabilities</strong> מוודאים שהמתג <strong>Code execution and file creation</strong> פעיל (בממשק המעודכן הוא נקרא <strong>Create and edit files</strong>). לפי <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">עמוד היכולת</a>, היא זמינה בכל המנויים, כולל החינמי, ופעילה כברירת מחדל. ב-Team וב-Enterprise רק בעלי הארגון משנים אותה. כשהיא פעילה, קלוד מחשב סכומים ואחוזים בקוד במקום להעריך, ויכול להחזיר קובץ אקסל עם נוסחאות.</li><li><strong>שלושה מספרים שלכם.</strong> מחיר המוצר, ACoS יעד (למשל לפי הרווח הגולמי), ושיעור ההמרה הרגיל של המוצר. בלי אותם, כל המלצה של קלוד היא ניחוש.</li></ul>
+<p>שימו לב: יצירת קבצים צורכת יותר מהמכסה מאשר שיחה רגילה. את פרטי המנויים בודקים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>.</p>
+<h2 id="h-3">דוגמה מלאה: בקבוק נירוסטה בקמפיין אוטומטי</h2>
+<p><strong>הנתונים כאן להמחשה בלבד.</strong> המוצר: בקבוק נירוסטה מבודד, 750 מ״ל, מכסה הברגה בלי קשית, למבוגרים, במחיר 29.99 דולר. ACoS היעד: 30%. שיעור ההמרה הרגיל: בערך 10%, כלומר הזמנה אחת לכל עשרה קליקים.</p>
+<p>בדוח האמיתי של אמזון שמות העמודות ארוכים יותר, ויש עוד עמודות. כדי שהדוגמה תהיה קריאה, זה הקובץ המקוצר, <code dir="ltr">search-terms.csv</code>:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>campaign,search_term,impressions,clicks,spend,orders,sales
+Auto-Bottle,stainless steel water bottle,5200,84,71.40,9,269.91
+Auto-Bottle,insulated water bottle 750ml,1900,31,24.80,5,149.95
+Auto-Bottle,kids water bottle,2600,38,30.40,0,0
+Auto-Bottle,water bottle for kids school,900,14,11.90,0,0
+Auto-Bottle,glass water bottle,1400,19,15.20,0,0
+Auto-Bottle,gym water bottle,1100,22,19.80,2,59.98
+Auto-Bottle,water bottle with straw,1600,26,23.40,1,29.99
+Auto-Bottle,plastic water bottle,1200,15,12.00,0,0
+Auto-Bottle,thermos,800,6,5.10,0,0
+Auto-Bottle,b0example1,700,12,10.80,1,29.99</code></pre></div>
+<p>פותחים שיחה חדשה, מעלים את הקובץ ומריצים שלושה פרומפטים לפי הסדר.</p>
+<h3>פרומפט 1: לוודא שקלוד הבין את הדוח</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי דוח Search Term של קמפייני Sponsored Products באמזון.
+לפני כל ניתוח: תגיד לי אילו עמודות יש, איזו עמודה היא מונח החיפוש, איזו ההוצאה, איזו ההזמנות ואיזו המכירות.
+תגיד כמה שורות יש, ומה סך ההוצאה וסך המכירות בקובץ. אל תמליץ עדיין על כלום.</code></pre></div>
+<p>בדוח אמיתי זה השלב החשוב ביותר. אם קלוד בחר עמודת מכירות לא נכונה, כל ה-ACoS שאחר כך שגוי. בדוגמה סך ההוצאה צריך לצאת 224.80 דולר וסך המכירות 539.82, כלומר ACoS כולל של 41.6%. בדוח שלכם משווים את שני הסכומים לסיכום שמופיע בקונסולה לאותו טווח תאריכים.</p>
+<h3>פרומפט 2: לסווג לפי הכללים שלכם</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>המוצר: בקבוק נירוסטה מבודד, 750 מ&quot;ל, מכסה הברגה בלי קשית, למבוגרים. מחיר 29.99 דולר.
+ACoS יעד: 30%. שיעור המרה רגיל: בערך 10%.
+
+תסווג כל מונח חיפוש לאחת מהקבוצות, לפי הכללים האלה בלבד:
+1. שלילי: לפחות 10 קליקים ו-0 הזמנות.
+2. קציר: לפחות 2 הזמנות ו-ACoS עד 30%.
+3. הורדת ביד: יש הזמנות אבל ACoS מעל 30%.
+4. מעקב: פחות מ-10 קליקים ו-0 הזמנות.
+אם מונח החיפוש הוא מספר ASIN, תסמן אותו בנפרד, כי שם צריך מיקוד שלילי של מוצר ולא מילה שלילית.
+לכל מונח תציין אם הוא רלוונטי למוצר לפי התיאור, וגם אם הוא לא תואם תיאור, אל תשנה את הקבוצה, רק תסמן.
+תחשב את ה-ACoS בקוד ותציג טבלה אחת ממוינת לפי הוצאה.</code></pre></div>
+<p>לפי הנתונים, זו התוצאה שאמורה לחזור:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>קבוצה</th><th>מונחים</th><th>הוצאה</th></tr></thead><tbody><tr><td data-l="קבוצה">שלילי</td><td data-l="מונחים">kids water bottle, water bottle for kids school, glass water bottle, plastic water bottle</td><td data-l="הוצאה">69.50</td></tr><tr><td data-l="קבוצה">קציר</td><td data-l="מונחים">stainless steel water bottle (26.5%), insulated water bottle 750ml (16.5%)</td><td data-l="הוצאה">96.20</td></tr><tr><td data-l="קבוצה">הורדת ביד</td><td data-l="מונחים">gym water bottle (33.0%), water bottle with straw (78.0%)</td><td data-l="הוצאה">43.20</td></tr><tr><td data-l="קבוצה">מעקב</td><td data-l="מונחים">thermos</td><td data-l="הוצאה">5.10</td></tr><tr><td data-l="קבוצה">ASIN, לבדיקה נפרדת</td><td data-l="מונחים">b0example1 (36.0%)</td><td data-l="הוצאה">10.80</td></tr></tbody></table></div>
+<p>כמה דברים שקלוד אמור לסמן, ושווה לבדוק שהוא אכן סימן: water bottle with straw מכר פעם אחת, אבל המוצר בלי קשית, כך שזה מועמד לשלילי למרות ההזמנה. thermos עם 6 קליקים עוד לא מספיק לשום החלטה. ושורה b0example1 היא ASIN, כלומר המודעה הוצגה בדף של מוצר אחר.</p>
+<h3>פרומפט 3: מילים חוזרות ורשימה מוכנה להעתקה</h3>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>עכשיו תפרק את מונחי הקבוצה &quot;שלילי&quot; למילים בודדות, ותגיד אילו מילים חוזרות ביותר ממונח אחד.
+אחר כך תכין רשימה סופית:
+- Negative Exact לכל מונח שלילי שהמילים שלו לא חוזרות.
+- Negative Phrase רק למילה שחוזרת בכמה מונחים מפסידים, ותסביר אילו חיפושים רלוונטיים היא עלולה לחסום.
+- רשימת מונחי הקציר, להוספה כ-Exact בקמפיין ידני.
+תחשב גם מה היה ה-ACoS הכולל בטווח הזה בלי ההוצאה של מונחי הקבוצה &quot;שלילי&quot;.
+תחזיר הכול כקובץ אקסל עם לשונית לכל פעולה.</code></pre></div>
+<p>התשובה הנכונה כאן: המילה kids חוזרת בשני מונחים, ולכן היא מועמדת ל-Negative Phrase. היא תחסום כל חיפוש עם kids, וזה בסדר רק כי המוצר באמת למבוגרים. glass water bottle ו-plastic water bottle נכנסים כ-Negative Exact. בלי 69.50 הדולר של ההוצאה המבוזבזת, ה-ACoS בטווח הזה יורד מ-41.6% ל-28.8%. זה חישוב בדיעבד: הוא לא מבטיח שזה מה שיקרה בחודש הבא.</p>
+<h3>איך בודקים את התוצאה לפני שנוגעים בקמפיין</h3>
+<ol><li><strong>סכומים.</strong> סך ההוצאה בכל הקבוצות יחד חייב להיות שווה לסך ההוצאה בקובץ. בדוגמה: 69.50 ועוד 96.20 ועוד 43.20 ועוד 5.10 ועוד 10.80 שווה 224.80.</li><li><strong>שורה אחת ביד.</strong> בוחרים מונח אחד ומחשבים ACoS במחשבון. gym water bottle: 19.80 חלקי 59.98 זה 33.0%.</li><li><strong>שלילי שלא מכר באמת.</strong> עוברים על רשימת השליליות ומוודאים שבכל שורה עמודת ההזמנות היא 0.</li><li><strong>רלוונטיות.</strong> קוראים כל מילה שלילית ושואלים: האם קונה שהקליד אותה יכול לרצות את המוצר שלי? אם כן, עדיף להוריד ביד ולא לחסום.</li></ol>
+<h2 id="h-4">טעויות נפוצות בניתוח הדוח, ואיך נמנעים מהן</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>הטעות</th><th>מה קורה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="הטעות">סף קליקים נמוך מדי</td><td data-l="מה קורה">חוסמים מונחים טובים אחרי 3 או 4 קליקים</td><td data-l="מה עושים">קובעים סף לפי שיעור ההמרה: ב-10% המרה, עשרה קליקים בלי הזמנה הם סימן, שלושה הם רעש</td></tr><tr><td data-l="הטעות">לא נותנים לקלוד את תיאור המוצר</td><td data-l="מה קורה">הוא לא יכול לדעת ש-glass לא רלוונטי לבקבוק נירוסטה</td><td data-l="מה עושים">מתחילים כל ניתוח בתיאור קצר: חומר, גודל, למי, מה אין במוצר</td></tr><tr><td data-l="הטעות">Negative Phrase על מילה כללית</td><td data-l="מה קורה">חוסמים חלק גדול מהתנועה הרלוונטית</td><td data-l="מה עושים">מתחילים ב-Exact, ומשתמשים ב-Phrase רק למילה שחוזרת במונחים מפסידים ולא מופיעה במונחים שמוכרים</td></tr><tr><td data-l="הטעות">מתייחסים ל-ASIN כמו למילה</td><td data-l="מה קורה">מילה שלילית לא חוסמת הופעה בדף של מוצר אחר</td><td data-l="מה עושים">ל-ASIN משתמשים במיקוד שלילי של מוצר (negative product targeting)</td></tr><tr><td data-l="הטעות">קלוד בחר עמודה לא נכונה</td><td data-l="מה קורה">כל ה-ACoS יוצא שגוי</td><td data-l="מה עושים">פרומפט 1 תמיד לפני הכול, והשוואת סכומים לקונסולה</td></tr><tr><td data-l="הטעות">קובץ עם כמה מוצרים שונים</td><td data-l="מה קורה">הכללים של מוצר אחד מוחלים על כולם</td><td data-l="מה עושים">מנתחים כל קמפיין או מוצר בנפרד, או נותנים לקלוד ACoS יעד לכל מוצר</td></tr><tr><td data-l="הטעות">ההעלאה של XLSX נכשלת</td><td data-l="מה קורה">היכולת ליצירת קבצים כבויה</td><td data-l="מה עושים">שומרים את הדוח כ-CSV, או מפעילים את המתג ב-Settings ואז Capabilities</td></tr></tbody></table></div>
+<h2 id="h-5">מה קלוד לא עושה כאן, ומתי לעצור</h2>
+<ul><li><strong>הוא לא רואה את החשבון שלכם.</strong> קלוד מנתח רק את הקובץ שהעליתם. הוא לא יודע מה המלאי, אם היה מבצע בטווח הזה, או שמונח מסוים הוא בדיקה מכוונת. את ההקשר הזה אתם מוסיפים בפרומפט.</li><li><strong>הוא לא מבצע שינויים.</strong> את השליליות, הקציר ושינויי הביד מכניסים בקונסולה בעצמכם. כך גם צריך: זו ההזדמנות האחרונה לתפוס טעות.</li><li><strong>מונח בלי מכירות הוא לא תמיד הפסד.</strong> מונח רלוונטי שמקבל קליקים בלי מכירות יכול להצביע על בעיה במחיר, בתמונה או בליסטינג. במקרה כזה, <a href="/blog/claude-amazon-listing/">כתיבת ליסטינג לאמזון עם קלוד</a> תעזור יותר מעוד מילה שלילית.</li><li><strong>נתוני לקוחות וקבצים לא מוכרים.</strong> לפי מרכז העזרה, הוראות זדוניות שמוסתרות בקבצים חיצוניים יכולות לגרום לקלוד לשלוח מידע החוצה. העלו רק דוחות שהורדתם בעצמכם מהקונסולה.</li></ul>
+<p>בעבודה עם GORA Coffee, אחד הממצאים של תוכנית העבודה שבנינו היה מילת מפתח בקמפיין PPC באמזון שהפסידה כסף. זה בדיוק סוג הממצא שהדוח הזה נועד לחשוף, ושהופך לברור כשמסתכלים על הנתונים לפי כללים קבועים ולא לפי תחושה.</p>
+<h2 id="h-6">איך הופכים את זה לשגרה</h2>
+<p>ניתוח כזה שווה הרבה יותר כשהוא חוזר באותה דרך כל פעם. שתי אפשרויות:</p>
+<ol><li><strong>קובץ פרומפטים.</strong> שומרים את שלושת הפרומפטים בקובץ טקסט, עם תיאור המוצר וה-ACoS יעד. בכל פעם מורידים דוח חדש, פותחים שיחה חדשה ומדביקים.</li><li><strong>קלוד קוד.</strong> אם יש לכם כמה מוצרים וכמה דוחות, <a href="/claude-code/">קלוד קוד</a> עובד ישירות על תיקייה במחשב: שמים את הדוחות בתיקייה, כותבים את הכללים בקובץ CLAUDE.md, והוא מכין את אותו דוח החלטות בכל פעם באותה דרך.</li></ol>
+<p>ואם אחרי הניתוח אתם רוצים לבנות גיליון מעקב משלכם, המדריך על <a href="/blog/claude-excel/">קלוד ואקסל</a> מראה איך לבקש קובץ עם נוסחאות אמיתיות ולא מספרים מוקלדים.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>אפשר להעלות לקלוד דוח Search Term מאמזון?</summary><p>כן. מייצאים את הדוח מקונסולת הפרסום כ-CSV או XLSX ומעלים לשיחה ב-claude.ai. לפי מרכז העזרה של Claude, אפשר עד 20 קבצים בשיחה, וכדי להעלות XLSX צריך שהיכולת Code execution and file creation תהיה פעילה תחת Settings ואז Capabilities. היא פעילה כברירת מחדל ברוב המנויים.</p></details><details><summary>קלוד מתחבר לבד לחשבון הפרסום שלי באמזון?</summary><p>לא בשיטה שבמדריך. מייצאים את הדוח בעצמכם ומעלים אותו. קלוד רואה רק את מה שהעליתם, ולא משנה שום דבר בקמפיינים. את השליליות ואת שינויי הביד מכניסים ידנית בקונסולה.</p></details><details><summary>כל מונח חיפוש בלי מכירות צריך להפוך למילה שלילית?</summary><p>לא. מונח עם מעט קליקים עוד לא אומר כלום. קובעים סף קליקים לפי שיעור ההמרה הרגיל של המוצר, ובודקים גם רלוונטיות: מונח רלוונטי שלא מכר אולי צריך ביד נמוך יותר או ליסטינג טוב יותר, ולא חסימה.</p></details><details><summary>מה ההבדל בין Negative Exact ל-Negative Phrase?</summary><p>Negative Exact חוסם רק את מונח החיפוש המדויק. Negative Phrase חוסם כל חיפוש שמכיל את רצף המילים, ולכן תופס הרבה יותר. כדאי להתחיל ב-Exact ולהשתמש ב-Phrase רק למילה שחוזרת בכמה מונחים מפסידים.</p></details><details><summary>האם קלוד יכול לחשב ACoS בלי לטעות?</summary><p>כשהיכולת להרצת קוד פעילה, קלוד מחשב בקוד ולא מעריך מהראש, וזה מפחית טעויות. עדיין בודקים: מבקשים ממנו את סך ההוצאה וסך המכירות ומשווים לסיכום בקונסולה של אמזון.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-email-marketing/"><span class="k">שיווק</span><h3>כתיבת מיילים שיווקיים עם קלוד: רצף מיילים, שורות נושא וקול מותג</h3><p>כתיבת מיילים שיווקיים עם קלוד בפועל: פרויקט עם קובץ מותג, בריף שמייצר רצף ברוכים הבאים, שורות נושא לבדיקת A/B ובדיקה שאין במייל טענה שלא אישרתם.</p><span class="v"><time datetime="2026-12-18">18 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-excel/"><span class="k">שימושים</span><h3>קלוד ואקסל: שתי דרכים לעבוד עם גיליונות, ודוגמה מלאה לחנות אונליין</h3><p>קלוד ואקסל בפועל: העלאת קובץ לצ׳אט מול התוסף Claude for Excel, דוגמה מלאה לגיליון רווחיות למוצרים, פרומפטים להעתקה ודרכים לבדוק שהמספרים נכונים.</p><span class="v"><time datetime="2026-12-17">17 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-prompts-business/"><span class="k">פרומפטים</span><h3>פרומפטים לקלוד לעסקים: 10 תבניות מוכנות והמבנה שמאחוריהן</h3><p>10 פרומפטים לקלוד לבעלי עסקים, להעתקה ומילוי: מייל ללקוח, תשובה לביקורת, ניתוח מכירות ועוד. עם המבנה שמאחוריהם ודוגמה מלאה.</p><span class="v"><time datetime="2026-12-16">16 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="ניתוח קמפיינים באמזון עם קלוד">
+    <label class="vh" for="em-ניתוח קמפיינים באמזון עם קלוד">כתובת מייל</label>
+    <input id="em-ניתוח קמפיינים באמזון עם קלוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxtww3rq" defer></script>
+</body>
+</html>
