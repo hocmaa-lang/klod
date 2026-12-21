@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>claude api לעסקים: מה זה, מתי צריך אותו ואיך מקבלים מפתח | קלוד בקליק</title>
+<meta name="description" content="claude api בעברית: מה ההבדל בין ה-API למנוי של קלוד, מתי עסק באמת צריך אותו, איך פותחים חשבון Console, יוצרים מפתח ושולחים בקשה ראשונה.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-api/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="claude api לעסקים: מה זה, מתי צריך אותו ואיך מקבלים מפתח | קלוד בקליק">
+<meta property="og:description" content="claude api בעברית: מה ההבדל בין ה-API למנוי של קלוד, מתי עסק באמת צריך אותו, איך פותחים חשבון Console, יוצרים מפתח ושולחים בקשה ראשונה.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-api/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mxwrr5rx">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"claude api לעסקים: מה זה, מתי צריך אותו ואיך מקבלים מפתח","item":"https://klod.ez-commerce.net/blog/claude-api/"}]},{"@type":"BlogPosting","headline":"claude api לעסקים: מה זה, מתי צריך אותו ואיך מקבלים מפתח","description":"claude api בעברית: מה ההבדל בין ה-API למנוי של קלוד, מתי עסק באמת צריך אותו, איך פותחים חשבון Console, יוצרים מפתח ושולחים בקשה ראשונה.","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-api/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"claude api","wordCount":1215,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"האם המנוי Pro של קלוד כולל גישה ל-API?","acceptedAnswer":{"@type":"Answer","text":"לא. לפי מרכז העזרה, המנוי בתשלום והחשבון ב-Claude Console הם שני מוצרים נפרדים, והשימוש ב-API מחויב בנפרד. תוכניות Max, Ultra ו-Team כוללות קרדיטים חודשיים ל-API, ומקבלים אותם אחרי שמקשרים ארגון Console לתוכנית."}},{"@type":"Question","name":"איפה יוצרים מפתח API של קלוד?","acceptedAnswer":{"@type":"Answer","text":"נכנסים ל-Claude Console בכתובת platform.claude.com, פותחים את עמוד API keys ולוחצים Create key. בוחרים שם, תוקף והיקף, ומעתיקים את המפתח מיד: לפי התיעוד, המפתח המלא מוצג פעם אחת בלבד."}},{"@type":"Question","name":"צריך לדעת לתכנת כדי להשתמש ב-API?","acceptedAnswer":{"@type":"Answer","text":"כדי לנסות, לא. ה-Playground ב-Console מאפשר לשלוח בקשות מהדפדפן ולראות בדיוק מה חוזר. כדי לחבר את ה-API לחנות, לגיליון או למערכת, צריך קוד. אפשר לכתוב אותו בעזרת קלוד קוד, אבל מישהו צריך להבין מה הקוד עושה."}},{"@type":"Question","name":"כמה עולה ה-API של קלוד?","acceptedAnswer":{"@type":"Answer","text":"התשלום הוא לפי שימוש, דרך קרדיטים שקונים מראש ב-Console, והמחיר שונה בין המודלים. המחירים משתנים, ולכן בודקים אותם בעמוד המחירים הרשמי. לפי מרכז העזרה, בקשות שנכשלו לא מחויבות."}},{"@type":"Question","name":"מה עושים אם המפתח דלף?","acceptedAnswer":{"@type":"Answer","text":"נכנסים לעמוד API keys ב-Console ולוחצים Disable (אפשר לבטל) או Delete (סופי), ויוצרים מפתח חדש. כדי לצמצם נזק מראש, התיעוד ממליץ לקבוע תוקף למפתח כבר ביצירה."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>claude api לעסקים: מה זה, מתי צריך אותו ואיך מקבלים מפתח</h1>
+  <p class="lede">claude api בעברית: מה ההבדל בין ה-API למנוי של קלוד, מתי עסק באמת צריך אותו, איך פותחים חשבון Console, יוצרים מפתח ושולחים בקשה ראשונה.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-21">21 בדצמבר 2026</time> · 6 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">claude api מול מנוי claude.ai: שני מוצרים נפרדים</a></li><li><a href="#h-2">מתי עסק באמת צריך את ה-API</a></li><li><a href="#h-3">איך מקבלים מפתח API של קלוד, צעד אחרי צעד</a></li><li><a href="#h-4">דוגמה מלאה: תיאור מוצר בעברית דרך ה-API</a></li><li><a href="#h-5">שגיאות נפוצות ב-claude api ואיך פותרים</a></li><li><a href="#h-6">אבטחה ומגבלות: מה לדעת לפני שמחברים לחנות</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>claude api הוא הדרך לחבר את המודלים של קלוד לתוכנה שלכם: הקוד שולח בקשה לכתובת <code dir="ltr">api.anthropic.com</code> ומקבל תשובה בלי שאף אחד פותח צ׳אט. הוא נפרד מהמנוי של claude.ai, משלמים עליו לפי שימוש דרך חשבון Claude Console, ועסק צריך אותו רק כשרוצים שמערכת תפעיל את קלוד לבד, למשל על מאות מוצרים או על כל פנייה שנכנסת.</p></aside>
+<p>הרבה בעלי עסקים מחפשים claude api כי שמעו שזו הדרך &quot;האמיתית&quot; לעבוד עם קלוד (Claude). בפועל, רוב העבודה היומיומית לא צריכה API בכלל. במדריך הזה תבינו מה ההבדל, תחליטו אם אתם צריכים אותו, ואם כן, תפתחו חשבון, תיצרו מפתח ותשלחו בקשה ראשונה בעברית. כל הפרטים נבדקו ב-21 בדצמבר 2026 מול <a href="https://platform.claude.com/docs/en/api/overview" target="_blank" rel="noopener">התיעוד הרשמי של ה-API</a> ומרכז העזרה של Claude. האתר הזה עצמאי ולא קשור ל-Anthropic.</p>
+<h2 id="h-1">claude api מול מנוי claude.ai: שני מוצרים נפרדים</h2>
+<p>זו נקודת הבלבול הכי נפוצה. לפי <a href="https://support.claude.com/en/articles/9876003-why-is-claude-api-usage-billed-separately-from-my-paid-claude-plan" target="_blank" rel="noopener">מרכז העזרה</a>, המנוי בתשלום והחשבון ב-Claude Console הם מוצרים נפרדים לגמרי:</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>מנוי claude.ai</th><th>Claude API</th></tr></thead><tbody><tr><td data-l="">למי</td><td data-l="מנוי claude.ai">אדם שעובד מול הצ׳אט</td><td data-l="Claude API">קוד שפונה לקלוד בלי אדם</td></tr><tr><td data-l="">איפה נכנסים</td><td data-l="מנוי claude.ai">claude.ai, האפליקציה למחשב ולטלפון</td><td data-l="Claude API">Claude Console בכתובת platform.claude.com</td></tr><tr><td data-l="">איך משלמים</td><td data-l="מנוי claude.ai">מנוי קבוע</td><td data-l="Claude API">קרדיטים שקונים מראש ומתקזזים לפי שימוש</td></tr><tr><td data-l="">מה מקבלים</td><td data-l="מנוי claude.ai">צ׳אט, פרויקטים, ארטיפקטים</td><td data-l="Claude API">מפתח API, Playground וגישה ישירה למודלים</td></tr></tbody></table></div>
+<p>שני פרטים שחשוב לדעת. הראשון: לפי <a href="https://support.claude.com/en/articles/8977456-how-do-i-pay-for-my-claude-api-usage" target="_blank" rel="noopener">עמוד התשלום על ה-API</a>, תוכניות Max, Ultra ו-Team כוללות קרדיטים חודשיים ל-API. כדי לקבל אותם, מקשרים ארגון Console לתוכנית. הקרדיטים האלה לא עוברים לחודש הבא, ואי אפשר להשתמש בהם בקלוד קוד או באפליקציות של Claude. השני: קרדיטים שקונים ב-Console כן מכסים גם את קלוד קוד, למי שמתחבר אליו עם חשבון Console במקום מנוי.</p>
+<p>את המחירים העדכניים בודקים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>. על התוכניות עצמן כתבנו ב<a href="/blog/claude-pricing/">מדריך על התוכניות של קלוד</a>.</p>
+<h2 id="h-2">מתי עסק באמת צריך את ה-API</h2>
+<p>כלל פשוט: אם אדם יושב מול המסך ושולח כל בקשה בעצמו, הצ׳אט או <a href="/claude-code/">קלוד קוד</a> מספיקים. ה-API נכנס לתמונה כשקלוד צריך לעבוד בתוך מערכת, בלי שמישהו לוחץ &quot;שלח&quot;.</p>
+<p><strong>מתי כן:</strong></p>
+<ul><li><strong>תוכן בכמויות.</strong> תיאורי מוצר ל-400 מק״טים מתוך קובץ ספקים, באותו מבנה ובאותו טון.</li><li><strong>אוטומציה שרצה לבד.</strong> כל פנייה חדשה מהאתר מסווגת לפי נושא ודחיפות ונשלחת לאדם הנכון.</li><li><strong>פיצ׳ר באתר או באפליקציה.</strong> עוזר שעונה ללקוחות על שאלות לפי מדיניות ההחזרות שלכם.</li><li><strong>חיבור לכלי אוטומציה.</strong> הרבה כלים מבקשים &quot;מפתח API של Anthropic&quot; כדי להפעיל את קלוד בתוכם.</li></ul>
+<p><strong>מתי לא:</strong></p>
+<ul><li>ניסוח מייל, סיעור מוחות או ניתוח קובץ אחד: הצ׳אט מהיר יותר.</li><li>דוח שבועי מקובץ מכירות שבמחשב: קלוד קוד עושה את זה בלי לכתוב שורת אינטגרציה.</li><li>כשאין מי שיתחזק את הקוד. API שמחובר לחנות הוא מערכת לכל דבר, והיא צריכה בעלים.</li></ul>
+<p>לעבודה בכמויות גדולות שלא דחופה יש אפשרות שכדאי להכיר: לפי <a href="https://platform.claude.com/docs/en/api/overview" target="_blank" rel="noopener">סקירת ה-API</a>, ה-Message Batches API מעבד הרבה בקשות ברקע בעלות נמוכה ב-50 אחוז.</p>
+<h2 id="h-3">איך מקבלים מפתח API של קלוד, צעד אחרי צעד</h2>
+<p>לפי <a href="https://platform.claude.com/docs/en/get-api-key" target="_blank" rel="noopener">המדריך הרשמי ליצירת מפתח</a>:</p>
+<ol><li><strong>פותחים חשבון Console.</strong> נכנסים ל-platform.claude.com ונרשמים. זה חשבון נפרד מהשימוש בצ׳אט.</li><li><strong>ממלאים פרטים וטוענים קרדיטים.</strong> לפי מרכז העזרה, ממלאים פרטים על הארגון ועל השימוש המתוכנן, מזינים אמצעי תשלום וקונים קרדיטים בעמוד Billing. אם יש לכם Max, Ultra או Team, אפשר לקשר את הארגון לתוכנית ולקבל את הקרדיטים החודשיים בלי אמצעי תשלום.</li><li><strong>פותחים את עמוד המפתחות.</strong> בכתובת <code dir="ltr">platform.claude.com/keys/api-keys</code>.</li><li><strong>לוחצים Create key.</strong> אם נפתח חלון עם דרכי חיבור אחרות, לוחצים <strong>Somewhere else</strong>. נותנים למפתח שם (למשל <code dir="ltr">shop-descriptions</code>), בוחרים <strong>Expires</strong> (תוקף, ואי אפשר לשנות אותו אחר כך), ב-<strong>Linked account</strong> בוחרים את השם שלכם, וב-<strong>Scope</strong> את סביבת העבודה (workspace).</li><li><strong>מעתיקים מיד.</strong> המפתח המלא, שמתחיל ב-<code dir="ltr">sk-ant-</code>, מוצג פעם אחת בלבד. שומרים אותו במנהל סיסמאות. מי שאיבד אותו יוצר מפתח חדש.</li></ol>
+<p>אם הכפתור Create key לא מופיע או אפור, כנראה שהתפקיד שלכם בארגון לא מאפשר ליצור מפתחות, ומנהל הארגון צריך לתת הרשאה או ליצור את המפתח.</p>
+<h2 id="h-4">דוגמה מלאה: תיאור מוצר בעברית דרך ה-API</h2>
+<p>המשימה: מוכרים קרש חיתוך מעץ זית ורוצים תיאור מוצר קצר, באותו מבנה שאחר כך יופעל על כל הקטלוג. נתחיל בלי קוד, ונגיע לבקשת API אמיתית.</p>
+<p><strong>שלב 1: בודקים ב-Playground.</strong> לפי <a href="https://support.claude.com/en/articles/8606378-how-do-i-use-the-playground" target="_blank" rel="noopener">מרכז העזרה</a>, ה-Playground ב-Console (<code dir="ltr">platform.claude.com/playground</code>) בנוי על אותו Messages API שהקוד שלכם ישתמש בו. בשדה הוראות המערכת (system prompt) כותבים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>אתה כותב תיאורי מוצר לחנות אונליין ישראלית.
+כתוב בעברית, בגוף שני רבים, בלי סימני קריאה.
+מבנה: משפט פתיחה אחד, ואחריו 3 שורות שכל אחת מתחילה ב&quot;•&quot;.
+השתמש רק בעובדות שקיבלת. אל תוסיף טענות על בריאות, עמידות או איכות שלא נמסרו לך.</code></pre></div>
+<p>ובהודעת המשתמש:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>מוצר: קרש חיתוך מעץ זית
+עובדות: מידות 40 על 25 ס״מ, עובי 2 ס״מ, מגיע עם חור לתלייה, שטיפה ביד בלבד.</code></pre></div>
+<p>לוחצים <strong>Run</strong>. בודקים: האם כל עובדה בתשובה מופיעה ברשימה? האם יש בדיוק 3 שורות עם &quot;•&quot;? אם קלוד הוסיף משהו כמו &quot;עמיד לשנים&quot;, מחזקים את הוראות המערכת ומריצים שוב. ה-Playground מציג גם כמה טוקנים נוצלו בכל ריצה. כשהתוצאה טובה, הלחצן <strong>code</strong> מייצא את הבקשה בדיוק כפי שנבדקה.</p>
+<p><strong>שלב 2: אותה בקשה מהטרמינל.</strong> ב-Mac פותחים Terminal ושומרים את המפתח לחלון הנוכחי בלבד (מחליפים את <code dir="ltr">sk-ant-...</code> במפתח שלכם):</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>export ANTHROPIC_API_KEY=&quot;sk-ant-...&quot;</code></pre></div>
+<p>ואז שולחים בקשה ל-Messages API. מבנה הבקשה והכותרות לקוחים מ<a href="https://platform.claude.com/docs/en/get-started" target="_blank" rel="noopener">מדריך ההתחלה הרשמי</a>:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>curl https://api.anthropic.com/v1/messages \
+  -H &quot;content-type: application/json&quot; \
+  -H &quot;x-api-key: $ANTHROPIC_API_KEY&quot; \
+  -H &quot;anthropic-version: 2026-10-21&quot; \
+  -d '{
+    &quot;model&quot;: &quot;claude-sonnet-5-5&quot;,
+    &quot;max_tokens&quot;: 600,
+    &quot;system&quot;: &quot;אתה כותב תיאורי מוצר לחנות אונליין ישראלית. כתוב בעברית, בגוף שני רבים, בלי סימני קריאה. מבנה: משפט פתיחה אחד ואחריו 3 שורות שכל אחת מתחילה ב-•. השתמש רק בעובדות שקיבלת.&quot;,
+    &quot;messages&quot;: [
+      {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;מוצר: קרש חיתוך מעץ זית. עובדות: מידות 40 על 25 ס״מ, עובי 2 ס״מ, מגיע עם חור לתלייה, שטיפה ביד בלבד.&quot;}
+    ]
+  }'</code></pre></div>
+<p><strong>שלב 3: קוראים את התשובה.</strong> חוזר JSON. התיאור נמצא בשדה <code dir="ltr">text</code> שבתוך <code dir="ltr">content</code>. השדה <code dir="ltr">usage</code> מראה כמה טוקנים נכנסו (<code dir="ltr">input_tokens</code>) וכמה יצאו (<code dir="ltr">output_tokens</code>), ולפיהם מחושב החיוב. אם <code dir="ltr">stop_reason</code> הוא <code dir="ltr">max_tokens</code> ולא <code dir="ltr">end_turn</code>, התשובה נקטעה, וצריך להעלות את <code dir="ltr">max_tokens</code>.</p>
+<p><strong>שלב 4: מכאן לקטלוג.</strong> מה שנשאר הוא להריץ את אותה בקשה בלולאה על כל שורה בקובץ המוצרים ולשמור את התוצאות. את הקוד הזה אפשר לבקש מקלוד קוד: &quot;תכתוב סקריפט שקורא את products.csv, שולח כל מוצר ל-Messages API עם הוראות המערכת האלה, ושומר את התיאור בעמודה חדשה. תתחיל מ-3 מוצרים בלבד ותראה לי את התוצאה&quot;. שלושה מוצרים קודם, ורק אחר כך כל הקובץ.</p>
+<p>ב-Windows, הפקודה <code dir="ltr">export</code> לא עובדת ב-PowerShell. הכי פשוט להישאר ב-Playground, או לבקש מקלוד קוד לכתוב את הבקשה בשבילכם.</p>
+<h2 id="h-5">שגיאות נפוצות ב-claude api ואיך פותרים</h2>
+<p>לפי <a href="https://platform.claude.com/docs/en/api/errors" target="_blank" rel="noopener">עמוד השגיאות בתיעוד</a> ומרכז העזרה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מה חוזר</th><th>מה זה אומר</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה חוזר"><code dir="ltr">401 authentication_error</code></td><td data-l="מה זה אומר">המפתח שגוי, בוטל או שפג תוקפו</td><td data-l="מה עושים">בודקים שהועתק במלואו. מפתח שפג תוקפו אי אפשר להחזיר, יוצרים חדש</td></tr><tr><td data-l="מה חוזר"><code dir="ltr">400 invalid_request_error</code></td><td data-l="מה זה אומר">בעיה במבנה הבקשה, או שהגעתם למגבלת הוצאה שקבעתם</td><td data-l="מה עושים">קוראים את ההודעה: היא אומרת מה חסר או שגוי</td></tr><tr><td data-l="מה חוזר"><code dir="ltr">402 billing_error</code></td><td data-l="מה זה אומר">בעיה בפרטי התשלום</td><td data-l="מה עושים">בודקים את עמוד Billing ב-Console</td></tr><tr><td data-l="מה חוזר"><code dir="ltr">403 permission_error</code></td><td data-l="מה זה אומר">למפתח אין הרשאה למשאב</td><td data-l="מה עושים">בודקים את ההרשאות ואת סביבת העבודה ב-Console</td></tr><tr><td data-l="מה חוזר"><code dir="ltr">429 rate_limit_error</code></td><td data-l="מה זה אומר">חרגתם ממגבלת קצב או מתקרת הוצאה</td><td data-l="מה עושים">מאטים את קצב הבקשות. קפיצה חדה בשימוש יכולה לגרום לזה גם מתחת למגבלה</td></tr><tr><td data-l="מה חוזר"><code dir="ltr">529 overloaded_error</code></td><td data-l="מה זה אומר">עומס זמני על ה-API</td><td data-l="מה עושים">מחכים ומנסים שוב. ה-SDK הרשמי מנסה שוב עד פעמיים כברירת מחדל</td></tr><tr><td data-l="מה חוזר">שגיאה אחרי שהקרדיטים נגמרו</td><td data-l="מה זה אומר">לפי מרכז העזרה, בלי קרדיטים אי אפשר לקרוא ל-API</td><td data-l="מה עושים">קונים קרדיטים, או מגדירים auto-reload בעמוד Billing</td></tr></tbody></table></div>
+<h2 id="h-6">אבטחה ומגבלות: מה לדעת לפני שמחברים לחנות</h2>
+<ul><li><strong>המפתח הוא כסף.</strong> כל מי שמחזיק בו יכול לקרוא ל-API על חשבונכם. לא שולחים אותו בווטסאפ, לא מדביקים בצ׳אט ולא שומרים בקובץ שעולה לאתר או ל-GitHub.</li><li><strong>קובעים תוקף.</strong> התיעוד ממליץ לקבוע תוקף כבר ביצירה. לפי התיעוד, למפתח שתוקפו לפחות 3 ימים, היוצר מקבל מייל לפני שהתוקף פג.</li><li><strong>אם דלף:</strong> בעמוד API keys לוחצים <strong>Disable</strong> (אפשר להפעיל מחדש) או <strong>Delete</strong> (סופי).</li><li><strong>לא מהדפדפן.</strong> לפי התיעוד, בקשות API שולחים מהשרת שלכם, לא מקוד שרץ בדפדפן של הלקוח, כי שם כל אחד יכול לקרוא את המפתח.</li><li><strong>ה-API לא זוכר.</strong> לפי התיעוד, כברירת מחדל כל בקשה עומדת בפני עצמה. כדי שקלוד &quot;יזכור&quot; שיחה, הקוד שולח בכל פעם את כל ההודעות הקודמות.</li><li><strong>הוא לא בודק עובדות בשבילכם.</strong> תיאור מוצר שנוצר אוטומטית יכול לכלול טענה שלא נתתם. מה שעולה לאוויר ללקוחות, אדם קורא לפחות במדגם.</li></ul>
+<p>ואם לא ברור איזה מודל לשים בשדה <code dir="ltr">model</code>, ב<a href="/blog/claude-models/">מדריך על המודלים של קלוד</a> יש השוואה ודרך לבדוק על החומר שלכם. לרוב משימות התוכן בכמויות, כדאי להתחיל מ-Sonnet או Haiku ולבדוק אם האיכות מספיקה.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>האם המנוי Pro של קלוד כולל גישה ל-API?</summary><p>לא. לפי מרכז העזרה, המנוי בתשלום והחשבון ב-Claude Console הם שני מוצרים נפרדים, והשימוש ב-API מחויב בנפרד. תוכניות Max, Ultra ו-Team כוללות קרדיטים חודשיים ל-API, ומקבלים אותם אחרי שמקשרים ארגון Console לתוכנית.</p></details><details><summary>איפה יוצרים מפתח API של קלוד?</summary><p>נכנסים ל-Claude Console בכתובת platform.claude.com, פותחים את עמוד API keys ולוחצים Create key. בוחרים שם, תוקף והיקף, ומעתיקים את המפתח מיד: לפי התיעוד, המפתח המלא מוצג פעם אחת בלבד.</p></details><details><summary>צריך לדעת לתכנת כדי להשתמש ב-API?</summary><p>כדי לנסות, לא. ה-Playground ב-Console מאפשר לשלוח בקשות מהדפדפן ולראות בדיוק מה חוזר. כדי לחבר את ה-API לחנות, לגיליון או למערכת, צריך קוד. אפשר לכתוב אותו בעזרת קלוד קוד, אבל מישהו צריך להבין מה הקוד עושה.</p></details><details><summary>כמה עולה ה-API של קלוד?</summary><p>התשלום הוא לפי שימוש, דרך קרדיטים שקונים מראש ב-Console, והמחיר שונה בין המודלים. המחירים משתנים, ולכן בודקים אותם בעמוד המחירים הרשמי. לפי מרכז העזרה, בקשות שנכשלו לא מחויבות.</p></details><details><summary>מה עושים אם המפתח דלף?</summary><p>נכנסים לעמוד API keys ב-Console ולוחצים Disable (אפשר לבטל) או Delete (סופי), ויוצרים מפתח חדש. כדי לצמצם נזק מראש, התיעוד ממליץ לקבוע תוקף למפתח כבר ביצירה.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-models/"><span class="k">רקע</span><h3>מודלים של קלוד: Fable, Opus, Sonnet ו-Haiku ומתי לבחור כל אחד</h3><p>מודלים של קלוד בעברית: מה ההבדל בין Fable, Opus, Sonnet ו-Haiku, איזה מודל יש בכל תוכנית, איך מחליפים מודל בצ׳אט ובקלוד קוד ואיך בוחרים לעסק.</p><span class="v"><time datetime="2026-12-20">20 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-ppc-amazon/"><span class="k">איקומרס</span><h3>ניתוח קמפיינים באמזון עם קלוד: מילות הפסד בדוח Search Term</h3><p>ניתוח קמפיינים באמזון עם קלוד, צעד אחרי צעד: מעלים דוח Search Term, מגדירים כללים ומקבלים רשימת מילות הפסד, שליליות ומילים להעברה לקמפיין ידני.</p><span class="v"><time datetime="2026-12-19">19 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-email-marketing/"><span class="k">שיווק</span><h3>כתיבת מיילים שיווקיים עם קלוד: רצף מיילים, שורות נושא וקול מותג</h3><p>כתיבת מיילים שיווקיים עם קלוד בפועל: פרויקט עם קובץ מותג, בריף שמייצר רצף ברוכים הבאים, שורות נושא לבדיקת A/B ובדיקה שאין במייל טענה שלא אישרתם.</p><span class="v"><time datetime="2026-12-18">18 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="claude api">
+    <label class="vh" for="em-claude api">כתובת מייל</label>
+    <input id="em-claude api" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mxwrr5rx" defer></script>
+</body>
+</html>
