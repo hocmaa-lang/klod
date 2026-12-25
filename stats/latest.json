@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T09:14:01.961Z",
+ "generatedAt": "2026-12-25T09:25:21.541Z",
  "property": "569472650",
  "gaError": "{\"code\":403,\"message\":\"User does not have sufficient permissions for this property. To learn more about Property ID, see https://developers.google.com/analytics/devguides/reporting/data/v1/property-id.\",\"status\":\"PERMISSION_DENIED\"}",
  "organicError": "{\"code\":403,\"message\":\"User does not have sufficient permission for site 'https://klod.ez-commerce.net/'. See also: https://support.google.com/webmasters/answer/2451999.\",\"errors\":[{\"message\":\"User does not have sufficient permission for site 'https://klod.ez-commerce.net/'. See also: https://support.google.com/webmasters/answer/2451999.\",\"domain\":\"global\",\"reason\":\"forbidden\"}]}"
