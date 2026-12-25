@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד | קלוד בקליק</title>
+<meta name="description" content="איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-code-automation/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד | קלוד בקליק">
+<meta property="og:description" content="איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-code-automation/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=my2hk1bs">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד","item":"https://klod.ez-commerce.net/blog/claude-code-automation/"}]},{"@type":"BlogPosting","headline":"אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד","description":"איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.","datePublished":"2026-12-25","dateModified":"2026-12-25","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-code-automation/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"אוטומציה עם קלוד קוד","wordCount":1531,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"צריך להשאיר את המחשב דלוק כדי שהאוטומציה תרוץ?","acceptedAnswer":{"@type":"Answer","text":"תלוי בסוג המשימה. משימה מתוזמנת מקומית באפליקציית Claude למחשב רצה רק כשהאפליקציה פתוחה והמחשב ער, וכך גם סקריפט עם claude -p שמתוזמן במחשב. משימה מתוזמנת בענן רצה גם כשהמחשב כבוי, אבל היא עובדת על מאגר GitHub ולא על הקבצים שבמחשב."}},{"@type":"Question","name":"מה זה claude -p?","acceptedAnswer":{"@type":"Answer","text":"זו הפעלה של קלוד קוד בלי שיחה: מעבירים לו בקשה בשורת הפקודה, הוא מבצע, מדפיס את התשובה ויוצא. משתמשים בזה בסקריפטים. כברירת מחדל ריצה כזו מתחילה במצב ידני, ופעולה שדורשת אישור נדחית, ולכן צריך לקבוע הרשאות מראש עם --permission-mode או --allowedTools."}},{"@type":"Question","name":"האם אוטומציה עם קלוד קוד עולה כסף נוסף?","acceptedAnswer":{"@type":"Answer","text":"לפי התיעוד, משימות מתוזמנות צורכות מהמכסה של המנוי בדיוק כמו עבודה רגילה. אין מחיר נפרד לתזמון, אבל ריצה יומית נספרת במכסה. את המחירים העדכניים של המנויים בודקים בעמוד המחירים הרשמי."}},{"@type":"Question","name":"קלוד קוד יכול לשלוח מיילים לבד?","acceptedAnswer":{"@type":"Answer","text":"רק אם מחברים אליו כלי שיודע לשלוח מייל, למשל מחבר (connector) של שירות המייל. כל פעולה שמשימה מתוזמנת עושה דרך מחבר מופיעה בשם החשבון שלכם. למתחילים עדיף לבקש ממנו להכין טיוטה או קובץ, ולשלוח אחרי שבדקתם."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד</h1>
+  <p class="lede">איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-25">25 בדצמבר 2026</time> · 8 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">שלוש הדרכים לאוטומציה עם קלוד קוד</a></li><li><a href="#h-2">לפני שמתחילים: מה כדאי להפוך לאוטומציה</a></li><li><a href="#h-3">דוגמה מלאה: דוח מכירות שמוכן כל בוקר</a></li><li><a href="#h-4">אוטומציה עם קלוד קוד מהטרמינל: claude -p</a></li><li><a href="#h-5">משימה בענן: כשהמחשב כבוי</a></li><li><a href="#h-6">טעויות נפוצות ואיך פותרים אותן</a></li><li><a href="#h-7">מה אוטומציה עם קלוד קוד לא עושה טוב</a></li><li><a href="#h-8">צ׳קליסט לאוטומציה הראשונה</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>אוטומציה עם קלוד קוד (Claude Code) היא משימה שנשמרת פעם אחת ורצה לבד לפי לוח זמנים, למשל דוח מכירות שמוכן כל בוקר בשבע. יש שלוש דרכים: משימה מתוזמנת באפליקציית Claude למחשב (על הקבצים שבמחשב), משימה מתוזמנת בענן (רצה גם כשהמחשב כבוי, על מאגר GitHub), או הפקודה <code dir="ltr">claude -p</code> בתוך סקריפט. למי שלא מתכנת, הדרך הראשונה היא נקודת ההתחלה.</p></aside>
+<p>רוב מה שעושים עם קלוד קוד הוא עבודה בשיחה: מבקשים, מאשרים, בודקים. אוטומציה עם קלוד קוד מוציאה אתכם מהשיחה. כותבים את ההוראות פעם אחת, קובעים מתי הן ירוצו, ובבוקר מחכה לכם קובץ מוכן. במדריך הזה נבנה דוח מכירות יומי מקובץ CSV, נקבע לו הרשאות שלא יתקע באמצע, ונעבור על הטעויות שגורמות למשימה &quot;לא לרוץ&quot; בלי להסביר למה.</p>
+<p>אם עוד לא התקנתם את הכלי, התחילו מ<a href="/claude-code/">המדריך המרכזי לקלוד קוד</a>. כל העובדות כאן נבדקו היום מול התיעוד הרשמי, ובראשו העמוד <a href="https://code.claude.com/docs/en/desktop-scheduled-tasks" target="_blank" rel="noopener">משימות מתוזמנות באפליקציה למחשב</a>.</p>
+<h2 id="h-1">שלוש הדרכים לאוטומציה עם קלוד קוד</h2>
+<p>התיעוד מציע שלוש דרכים לתזמן עבודה, ולכל אחת מקום אחר:</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>משימה מקומית באפליקציה</th><th>משימה בענן</th><th><code dir="ltr">claude -p</code> בסקריפט</th></tr></thead><tbody><tr><td data-l="">איפה רצה</td><td data-l="משימה מקומית באפליקציה">במחשב שלכם</td><td data-l="משימה בענן">בענן</td><td data-l="`claude -p` בסקריפט">במחשב או בשרת שלכם</td></tr><tr><td data-l="">המחשב חייב להיות דלוק</td><td data-l="משימה מקומית באפליקציה">כן, והאפליקציה פתוחה</td><td data-l="משימה בענן">לא</td><td data-l="`claude -p` בסקריפט">כן</td></tr><tr><td data-l="">גישה לקבצים במחשב</td><td data-l="משימה מקומית באפליקציה">כן</td><td data-l="משימה בענן">לא, עובדת על עותק חדש של מאגר GitHub</td><td data-l="`claude -p` בסקריפט">כן</td></tr><tr><td data-l="">איך מתזמנים</td><td data-l="משימה מקומית באפליקציה">טופס באפליקציה</td><td data-l="משימה בענן">claude.ai/code/routines או <code dir="ltr">/schedule</code></td><td data-l="`claude -p` בסקריפט">מתזמן של מערכת ההפעלה (cron ב-Mac)</td></tr><tr><td data-l="">מתאים ל</td><td data-l="משימה מקומית באפליקציה">בעלי עסקים בלי טרמינל</td><td data-l="משימה בענן">משימות שחייבות לרוץ גם כשהמחשב כבוי</td><td data-l="`claude -p` בסקריפט">מי שנוח לו בטרמינל</td></tr></tbody></table></div>
+<p>יש גם <code dir="ltr">/loop</code>, שמריץ בקשה שוב ושוב בתוך שיחה פתוחה, למשל &quot;תבדוק כל 5 דקות אם הקובץ הגיע&quot;. הוא נעצר כשהשיחה נסגרת, ולכן הוא לא מתאים לדוח יומי.</p>
+<h2 id="h-2">לפני שמתחילים: מה כדאי להפוך לאוטומציה</h2>
+<p>משימה טובה לאוטומציה חוזרת על עצמה, הקלט שלה מגיע למקום קבוע, ויש לה תוצר שקל לבדוק. דוגמאות מעולם המסחר האונליין:</p>
+<ul><li>דוח מכירות יומי מקובץ שמורידים כל ערב מאמזון או משופיפיי.</li><li>סיכום שבועי של ביקורות חדשות, עם התלונות שחוזרות.</li><li>בדיקה כל בוקר של תיקיית תמונות מוצר: מה חסר, מה לא בגודל הנכון.</li></ul>
+<p>משימות שלא כדאי להפוך לאוטומציה: כל דבר שמשנה מחירים, תקציבי פרסום או מלאי בלי שאדם מאשר. אוטומציה צריכה להכין לכם את ההחלטה, לא לקבל אותה.</p>
+<p>עוד לפני התזמון, כדאי שבתיקייה יהיה קובץ <a href="/blog/claude-md/">CLAUDE.md</a> עם כללי הקבע של העסק. משימה מתוזמנת פותחת סשן חדש בכל ריצה, והקובץ הוא הדרך שלה לדעת את הכללים שלכם.</p>
+<h2 id="h-3">דוגמה מלאה: דוח מכירות שמוכן כל בוקר</h2>
+<p>נבנה משימה שרצה בימים ראשון עד חמישי בשבע בבוקר, קוראת את קובץ המכירות האחרון ושומרת דוח קצר. הדרך: משימה מקומית באפליקציית Claude למחשב. לפי התיעוד, צריך גרסה 1.1.5368 ומעלה של האפליקציה.</p>
+<p><strong>שלב 1: מבנה התיקייה.</strong> יוצרים תיקייה בשם <code dir="ltr">doch-boker</code>, ובתוכה שתי תיקיות: <code dir="ltr">data</code> (לשם שומרים כל יום את קובץ ה-CSV מהמערכת) ו-<code dir="ltr">reports</code> (לשם קלוד ישמור את הדוחות). שמים ב-<code dir="ltr">data</code> קובץ מכירות אמיתי אחד לניסיון.</p>
+<p><strong>שלב 2: ניסיון ידני לפני שמתזמנים.</strong> פותחים את האפליקציה, לשונית Code, בוחרים את התיקייה ושולחים את הבקשה שתהפוך אחר כך למשימה:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>משימת בוקר: דוח מכירות יומי.
+1. תמצא בתיקייה data את קובץ ה-CSV עם תאריך השינוי החדש ביותר.
+2. אם הקובץ ישן מ-24 שעות, תשמור בתיקייה reports קובץ בשם התאריך של היום עם הסיומת -missing.md, תכתוב בו &quot;לא הגיע קובץ מכירות חדש&quot; ותסיים.
+3. אחרת, תשמור בתיקייה reports קובץ בשם התאריך של היום עם הסיומת .md, ובו: סך המכירות של היום האחרון בקובץ, 5 המוצרים המובילים, וכל מוצר שהמכירות שלו ירדו ביותר מ-20% לעומת אותו יום בשבוע הקודם.
+4. בסוף הדוח תכתוב את סך המכירות שחישבת ואת הסכום של עמודת המכירות בקובץ המקורי, כדי שאוכל לוודא שהם זהים.
+5. אם השעה כרגע אחרי 12:00, תכתוב בשורה הראשונה של הדוח: &quot;הרצה מאוחרת&quot;.
+אל תשנה ואל תמחק שום קובץ בתיקייה data.</code></pre></div>
+<p>בודקים את התוצאה: שני הסכומים בסוף הדוח זהים? 5 המוצרים נכונים? אם משהו לא מדויק, למשל קלוד בחר עמודה לא נכונה, מוסיפים את התיקון לבקשה או ל-CLAUDE.md ומריצים שוב. מתזמנים רק בקשה שעבדה טוב לפחות פעם אחת.</p>
+<p>סעיף 5 קיים בגלל התנהגות שמתועדת: אם המחשב ישן בשעה שנקבעה, האפליקציה מריצה כשהוא מתעורר הרצת השלמה אחת בלבד, על המועד האחרון שהוחמץ. דוח של שבע בבוקר יכול לרוץ בשמונה בערב, וכדאי שהדוח עצמו יגיד את זה.</p>
+<p><strong>שלב 3: יצירת המשימה.</strong> בלשונית Code לוחצים על <strong>Scheduled</strong> בסרגל הצד, ואז <strong>New task</strong>. אם מופיע תפריט, בוחרים <strong>Set up manually</strong>. ממלאים:</p>
+<ol><li><strong>Name</strong>: למשל <code dir="ltr">doch-boker</code>.</li><li>בתיבה שמתחת לשם מדביקים את הבקשה משלב 2.</li><li>פותחים <strong>Advanced settings</strong> ומפעילים <strong>Only on this computer</strong>.</li><li>בשורה <strong>Local folder</strong> בוחרים את התיקייה <code dir="ltr">doch-boker</code>.</li><li>בכרטיס <strong>Trigger</strong> בוחרים <strong>Daily</strong> ושעה. בגרסאות שבהן השם הישן עדיין מופיע, הכפתור נקרא <strong>Routines</strong> ולא <strong>Scheduled</strong>.</li><li>בסרגל של תיבת ההוראות בוחרים מצב הרשאות <strong>Accept edits</strong>, ולוחצים <strong>Create</strong>.</li></ol>
+<p>כדי שהמשימה תרוץ רק בימים ראשון עד חמישי, פותחים אחרי היצירה את טופס העריכה (סמל העיפרון), בוחרים <strong>Custom</strong> וכותבים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>0 7 * * 0-4</code></pre></div>
+<p>הביטוי נקרא בשעון המקומי של המחשב: דקה 0, שעה 7, כל יום בחודש, כל חודש, בימים 0 עד 4. לפי התיעוד, יום ראשון הוא 0 ולא 7, ושמות של ימים לא מתקבלים, רק מספרים.</p>
+<p><strong>שלב 4: הרצה ראשונה בנוכחותכם.</strong> בעמוד המשימה לוחצים <strong>Run now</strong>. אם קלוד מבקש אישור לפקודה, למשל כדי להריץ חישוב, בוחרים &quot;always allow&quot;. זו ההמלצה בתיעוד: ריצה מתוזמנת שנתקעת על בקשת אישור מחכה עד שמישהו יענה, וההרצה הראשונה היא ההזדמנות לאשר מראש. את האישורים השמורים אפשר לראות ולבטל בחלונית <strong>Always allowed</strong> בעמוד המשימה.</p>
+<p><strong>שלב 5: בדיקה בבוקר שאחרי.</strong> פותחים את <code dir="ltr">reports</code> ובודקים שהדוח נוצר. ברשימה <strong>History</strong> בעמוד המשימה רואים כל ריצה, כולל ריצות שדולגו. מעבר עם העכבר על ריצה שדולגה מראה למה: המחשב ישן, הריצה הקודמת עוד רצה, או שמשימות אחרות כבר רצו.</p>
+<h2 id="h-4">אוטומציה עם קלוד קוד מהטרמינל: claude -p</h2>
+<p>מי שנוח לו בטרמינל יכול להריץ את אותה בקשה בלי האפליקציה. הדגל <code dir="ltr">-p</code> מריץ את קלוד קוד בלי שיחה: הוא מבצע, מדפיס תשובה ויוצא. שומרים את הבקשה משלב 2 בקובץ <code dir="ltr">prompt.txt</code> בתיקייה, ויוצרים לידו סקריפט <code dir="ltr">run.sh</code>:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>#!/bin/bash
+cd &quot;$HOME/doch-boker&quot; || exit 1
+&quot;$HOME/.local/bin/claude&quot; -p &quot;$(cat prompt.txt)&quot; \
+  --permission-mode acceptEdits \
+  --permission-prompts none \
+  --max-turns 20</code></pre></div>
+<p>מה כל דגל עושה, לפי <a href="https://code.claude.com/docs/en/headless" target="_blank" rel="noopener">עמוד ההרצה הלא-אינטראקטיבית בתיעוד</a>:</p>
+<ul><li><strong><code dir="ltr">--permission-mode acceptEdits</code></strong>: מאפשר לכתוב קבצים בלי לשאול. בלי מצב הרשאות, ריצת <code dir="ltr">-p</code> מתחילה במצב ידני (מגרסה v2.1.302), ופעולה שדורשת אישור פשוט נדחית. במצב הזה פקודות טרמינל שאינן לקריאה בלבד עדיין צריכות היתר נפרד, למשל <code dir="ltr">--allowedTools &quot;Bash(python3 *)&quot;</code> אם הבקשה מריצה סקריפט Python.</li><li><strong><code dir="ltr">--permission-prompts none</code></strong>: מבהיר שאין מי שיענה, ולכן כל מה שהיה מחכה לאישור נדחה במקום לחכות. הדגל דורש גרסה v2.1.259 ומעלה.</li><li><strong><code dir="ltr">--max-turns 20</code></strong>: מגביל את מספר הצעדים, כדי שריצה שהשתבשה לא תמשיך בלי סוף.</li></ul>
+<p>הריצה מחזירה קוד יציאה 0 כשהיא מצליחה וקוד אחר כשהיא נכשלת. חלק מהכשלים, למשל חוסר התחברות, מודפסים כתשובה רגילה, ולכן כדאי לשמור את הפלט לקובץ לוג.</p>
+<p>כדי לתזמן ב-Mac, מריצים <code dir="ltr">crontab -e</code> ומוסיפים שורה (מחליפים את <code dir="ltr">YOUR_USER</code> בשם המשתמש שלכם):</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>0 7 * * 0-4 /Users/YOUR_USER/doch-boker/run.sh &gt;&gt; /Users/YOUR_USER/doch-boker/log.txt 2&gt;&amp;1</code></pre></div>
+<p>אל תוסיפו לסקריפט את הדגל <code dir="ltr">--bare</code>, גם אם הוא מופיע בדוגמאות. לפי התיעוד, במצב הזה קלוד קוד לא משתמש בהתחברות של המנוי שלכם ודורש מפתח API. ואם cron לא מצליח להתחבר לחשבון, התיעוד מציע לייצר טוקן לשנה עם <code dir="ltr">claude setup-token</code> ולהגדיר אותו במשתנה הסביבה <code dir="ltr">CLAUDE_CODE_OAUTH_TOKEN</code>. מתייחסים לטוקן כמו לסיסמה, ולא שומרים אותו בתיקייה שקלוד עובד עליה.</p>
+<h2 id="h-5">משימה בענן: כשהמחשב כבוי</h2>
+<p>משימה מתוזמנת בענן רצה על התשתית של Anthropic, ולכן היא לא תלויה במחשב שלכם. לפי <a href="https://code.claude.com/docs/en/routines" target="_blank" rel="noopener">עמוד המשימות בענן</a>, היא זמינה במנויי Pro, Max, Ultra, Team ו-Enterprise, ויוצרים אותה ב-claude.ai/code/routines או בפקודה <code dir="ltr">/schedule</code> מתוך קלוד קוד, למשל:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>/schedule every weekday at 7am, summarize yesterday's sales file in data/ into reports/</code></pre></div>
+<p>מה שחשוב לדעת לפני שבוחרים בה:</p>
+<ul><li><strong>אין לה גישה לקבצים במחשב.</strong> כל ריצה מתחילה מעותק חדש של מאגר GitHub. קובץ המכירות צריך להגיע למאגר, או דרך מחבר (connector).</li><li><strong>כל המחברים שלכם נכללים כברירת מחדל.</strong> מסירים בטופס את מה שלא נחוץ. כל פעולה שהמשימה עושה דרך מחבר מופיעה בשם שלכם.</li><li><strong>היא רצה במצב אוטומטי כברירת מחדל.</strong> מסווג בודק את הפעולות במקומכם.</li><li><strong>המרווח המינימלי הוא שעה.</strong> ובביטוי cron של חמישה שדות, השעות נכתבות ב-UTC ולא בשעון ישראל.</li><li><strong>היא עדיין בתצוגה מקדימה (research preview).</strong> ההתנהגות והמגבלות עשויות להשתנות.</li></ul>
+<h2 id="h-6">טעויות נפוצות ואיך פותרים אותן</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>מה קורה</th><th>הסיבה</th><th>הפתרון</th></tr></thead><tbody><tr><td data-l="מה קורה">המשימה לא רצה בבוקר</td><td data-l="הסיבה">המחשב ישן או שהאפליקציה סגורה</td><td data-l="הפתרון">מפעילים <strong>Keep computer awake</strong> בהגדרות האפליקציה. סגירת המכסה של הלפטופ עדיין מרדימה אותו</td></tr><tr><td data-l="מה קורה">המשימה &quot;רצה&quot; אבל אין דוח</td><td data-l="הסיבה">היא תקועה על בקשת אישור</td><td data-l="הפתרון">פותחים את הריצה מ-<strong>History</strong> ועונים. בפעם הבאה מאשרים מראש ב-<strong>Run now</strong></td></tr><tr><td data-l="מה קורה">הדוח נוצר בשעה מוזרה</td><td data-l="הסיבה">הרצת השלמה אחרי שהמחשב התעורר</td><td data-l="הפתרון">זה צפוי. הסעיף &quot;הרצה מאוחרת&quot; בבקשה מסמן את זה</td></tr><tr><td data-l="מה קורה"><code dir="ltr">claude -p</code> מסתיים בלי לכתוב קובץ</td><td data-l="הסיבה">ריצה במצב ידני דוחה עריכות</td><td data-l="הפתרון">מוסיפים <code dir="ltr">--permission-mode acceptEdits</code></td></tr><tr><td data-l="מה קורה">cron כותב בלוג <code dir="ltr">command not found</code></td><td data-l="הסיבה">cron לא טוען את ה-PATH שלכם</td><td data-l="הפתרון">כותבים נתיב מלא ל-<code dir="ltr">claude</code>, כמו בסקריפט למעלה</td></tr><tr><td data-l="מה קורה">משימה בענן לא מוצאת את הקובץ</td><td data-l="הסיבה">היא לא רואה את המחשב שלכם</td><td data-l="הפתרון">מעבירים את הקובץ למאגר GitHub, או עוברים למשימה מקומית</td></tr></tbody></table></div>
+<p>את הבקשה של משימה מקומית אפשר לערוך גם ישירות בקובץ <code dir="ltr">~/.claude/scheduled-tasks/doch-boker/SKILL.md</code> (שם התיקייה הוא שם המשימה). השינוי חל מהריצה הבאה. את לוח הזמנים והתיקייה משנים רק בטופס העריכה.</p>
+<h2 id="h-7">מה אוטומציה עם קלוד קוד לא עושה טוב</h2>
+<ul><li><strong>היא לא מחליפה בדיקה.</strong> קלוד יכול לטעות בעמודה או בפורמט תאריך. לכן הדוח בדוגמה מציג את הסכום המקורי לצד הסכום המחושב. אם הם לא זהים, לא סומכים על הדוח.</li><li><strong>היא לא מדויקת בשנייה.</strong> לפי התיעוד, כל משימה מקומית מתחילה באיחור קבוע של כמה דקות אחרי השעה שנקבעה.</li><li><strong>היא צורכת מהמכסה.</strong> משימה מתוזמנת נספרת במכסת המנוי כמו כל עבודה אחרת. את התנאים העדכניים בודקים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>.</li><li><strong>היא לא המקום להחלטות כספיות.</strong> תנו לה להכין טבלה של &quot;מילות מפתח שהוציאו כסף בלי מכירות&quot;, ואת ההחלטה מה לעצור תקבלו אתם.</li></ul>
+<p>אם המשימה פשוטה מאוד וקבועה, למשל העתקת קובץ מתיקייה לתיקייה, סקריפט רגיל בלי קלוד יהיה מהיר וזול יותר. קלוד קוד שווה את זה כשהמשימה דורשת קריאה, השוואה או ניסוח.</p>
+<h2 id="h-8">צ׳קליסט לאוטומציה הראשונה</h2>
+<ol><li>תיקייה ייעודית עם <code dir="ltr">data</code>, <code dir="ltr">reports</code> ו-CLAUDE.md.</li><li>בקשה שנבדקה ידנית לפחות פעם אחת, עם שורת בדיקה בסוף.</li><li>משימה מקומית במצב <strong>Accept edits</strong>, עם <strong>Run now</strong> ראשון בנוכחותכם.</li><li>בדיקה של <strong>History</strong> אחרי הבוקר הראשון.</li><li>רק אחרי שבוע של דוחות תקינים: לחשוב על משימה בענן או על <code dir="ltr">claude -p</code>.</li></ol>
+<p>רוצים עוד רעיונות למשימות? ב<a href="/blog/claude-product-reviews-analysis/">מדריך לניתוח ביקורות מוצר</a> יש בקשה שמתאימה בדיוק לריצה שבועית.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>צריך להשאיר את המחשב דלוק כדי שהאוטומציה תרוץ?</summary><p>תלוי בסוג המשימה. משימה מתוזמנת מקומית באפליקציית Claude למחשב רצה רק כשהאפליקציה פתוחה והמחשב ער, וכך גם סקריפט עם claude -p שמתוזמן במחשב. משימה מתוזמנת בענן רצה גם כשהמחשב כבוי, אבל היא עובדת על מאגר GitHub ולא על הקבצים שבמחשב.</p></details><details><summary>מה זה claude -p?</summary><p>זו הפעלה של קלוד קוד בלי שיחה: מעבירים לו בקשה בשורת הפקודה, הוא מבצע, מדפיס את התשובה ויוצא. משתמשים בזה בסקריפטים. כברירת מחדל ריצה כזו מתחילה במצב ידני, ופעולה שדורשת אישור נדחית, ולכן צריך לקבוע הרשאות מראש עם --permission-mode או --allowedTools.</p></details><details><summary>האם אוטומציה עם קלוד קוד עולה כסף נוסף?</summary><p>לפי התיעוד, משימות מתוזמנות צורכות מהמכסה של המנוי בדיוק כמו עבודה רגילה. אין מחיר נפרד לתזמון, אבל ריצה יומית נספרת במכסה. את המחירים העדכניים של המנויים בודקים בעמוד המחירים הרשמי.</p></details><details><summary>קלוד קוד יכול לשלוח מיילים לבד?</summary><p>רק אם מחברים אליו כלי שיודע לשלוח מייל, למשל מחבר (connector) של שירות המייל. כל פעולה שמשימה מתוזמנת עושה דרך מחבר מופיעה בשם החשבון שלכם. למתחילים עדיף לבקש ממנו להכין טיוטה או קובץ, ולשלוח אחרי שבדקתם.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-meta-ads/"><span class="k">שיווק</span><h3>מודעות פייסבוק עם קלוד: זוויות, קופי ווריאציות לבדיקה</h3><p>איך כותבים מודעות פייסבוק עם קלוד: קובץ עובדות בפרויקט, זוויות מתוך שפת הלקוחות, קופי לכל שדה במודעה ווריאציות שמשנות רכיב אחד בכל פעם.</p><span class="v"><time datetime="2026-12-24">24 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a><a class="g" href="/blog/claude-shopify/"><span class="k">איקומרס</span><h3>קלוד ושופיפיי: חיבור החנות, תיאורי מוצרים ו-SEO בשיחה אחת</h3><p>איך מחברים את קלוד לחנות Shopify דרך המחבר של Shopify, כותבים תיאורי מוצרים ו-SEO, מושכים נתוני מכירות ובודקים כל שינוי לפני שהוא עולה לאתר.</p><span class="v"><time datetime="2026-12-23">23 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-research/"><span class="k">שימושים</span><h3>מחקר עם קלוד: חיפוש באינטרנט, Research ואיך בודקים מקורות</h3><p>מחקר עם קלוד צעד אחרי צעד: מתי להפעיל חיפוש באינטרנט ומתי Research, פרומפט מלא למחקר מתחרים, ואיך בודקים שהמקורות באמת אומרים מה שקלוד כתב.</p><span class="v"><time datetime="2026-12-22">22 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="אוטומציה עם קלוד קוד">
+    <label class="vh" for="em-אוטומציה עם קלוד קוד">כתובת מייל</label>
+    <input id="em-אוטומציה עם קלוד קוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=my2hk1bs" defer></script>
+</body>
+</html>
