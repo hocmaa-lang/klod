@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה | קלוד בקליק</title>
+<meta name="description" content="העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-files/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה | קלוד בקליק">
+<meta property="og:description" content="העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-files/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=my5cdw0f">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה","item":"https://klod.ez-commerce.net/blog/claude-files/"}]},{"@type":"BlogPosting","headline":"העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה","description":"העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-files/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"העלאת קבצים לקלוד","wordCount":1261,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"אילו קבצים אפשר להעלות לקלוד?","acceptedAnswer":{"@type":"Answer","text":"לפי מרכז העזרה של Claude: מסמכים מסוג PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON ו-XLSX, ותמונות מסוג JPEG, PNG, GIF ו-WebP. כדי להעלות XLSX צריך שההגדרה Code execution and file creation תהיה פעילה תחת Settings ואז Capabilities."}},{"@type":"Question","name":"כמה קבצים אפשר להעלות לשיחה אחת?","acceptedAnswer":{"@type":"Answer","text":"עד 20 קבצים בשיחה. PDF מוגבל ל-1000 עמודים, ותמונה עד 8000 על 8000 פיקסלים. בארגוני Enterprise שבודקים העלאות, מגבלת הגודל לקובץ יכולה להיות נמוכה יותר."}},{"@type":"Question","name":"קלוד רואה את הגרפים והתמונות שבתוך PDF?","acceptedAnswer":{"@type":"Answer","text":"כן, ב-PDF של עד 100 עמודים קלוד מנתח גם טקסט וגם אלמנטים חזותיים כמו גרפים ותמונות. ב-PDF של בין 101 ל-1000 עמודים הוא קורא רק את הטקסט. בקובצי Word ובמסמכים אחרים שאינם PDF הוא קורא רק טקסט, ולא את התמונות שבתוכם."}},{"@type":"Question","name":"למה ההעלאה של קובץ אקסל נכשלת?","acceptedAnswer":{"@type":"Answer","text":"ברוב המקרים כי היכולת ליצירת קבצים כבויה. מפעילים את Code execution and file creation (בממשק המעודכן: Create and edit files) תחת Settings ואז Capabilities. בחשבונות Team ו-Enterprise רק בעל הארגון יכול לשנות את זה."}},{"@type":"Question","name":"מה ההבדל בין העלאה לשיחה להעלאה לפרויקט?","acceptedAnswer":{"@type":"Answer","text":"קובץ שמעלים לשיחה זמין רק בשיחה הזו. קובץ שמעלים לאזור Files של פרויקט זמין בכל השיחות בפרויקט. בפרויקטים בגרסה הקלאסית המגבלה היא 30MB לקובץ, וגם לפרויקט כולו יש מגבלת תוכן שמוצגת בפס הקיבולת."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה</h1>
+  <p class="lede">העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-27">27 בדצמבר 2026</time> · 6 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">העלאת קבצים לקלוד: אילו סוגי קבצים נתמכים</a></li><li><a href="#h-2">מגבלות גודל, כמות ועמודים</a></li><li><a href="#h-3">מה קלוד באמת רואה בכל קובץ</a></li><li><a href="#h-4">איך מנסחים בקשה לקובץ שהעליתם</a></li><li><a href="#h-5">דוגמה מלאה: בדיקת חשבונית ספק מול ההזמנה</a></li><li><a href="#h-6">טעויות נפוצות בהעלאת קבצים, ואיך מתקנים</a></li><li><a href="#h-7">מה חשוב לדעת על בטיחות ומגבלות</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>העלאת קבצים לקלוד נעשית בלחיצה על כפתור ה-+ בתיבת ההודעה ובחירה ב-Add files or photos, או בגרירת הקובץ לחלון השיחה. אפשר להעלות עד 20 קבצים בשיחה: PDF, Word, CSV, אקסל, טקסט ותמונות. ההבדל בין תשובה טובה לגרועה הוא בעיקר בניסוח: להגיד לקלוד מה כל קובץ, מה לחפש בו ואיך להחזיר את התשובה.</p></aside>
+<p>רוב האנשים מגיעים להעלאת קבצים לקלוד (Claude) ברגע של לחץ: חשבונית ספק שצריך לבדוק, PDF של חוזה שאין זמן לקרוא, או צילום מסך של דוח פרסום. מעלים, כותבים &quot;תסכם&quot;, ומקבלים סיכום כללי שלא עוזר. במדריך הזה תלמדו מה קלוד באמת רואה בכל סוג קובץ, מה המגבלות לפי מרכז העזרה הרשמי, ואיך לנסח בקשה שמחזירה תשובה שאפשר לעבוד איתה. בסוף יש דוגמה מלאה: בדיקה של חשבונית ספק מול קובץ ההזמנה.</p>
+<h2 id="h-1">העלאת קבצים לקלוד: אילו סוגי קבצים נתמכים</h2>
+<p>לפי <a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">מרכז העזרה של Claude</a>, אלה הקבצים שאפשר להעלות לשיחה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>סוג</th><th>פורמטים</th><th>הערה</th></tr></thead><tbody><tr><td data-l="סוג">מסמכים</td><td data-l="פורמטים">PDF, DOCX, TXT, RTF, ODT, HTML, EPUB</td><td data-l="הערה">ב-PDF קלוד יכול לראות גם גרפים ותמונות, בשאר רק טקסט</td></tr><tr><td data-l="סוג">נתונים</td><td data-l="פורמטים">CSV, XLSX, JSON</td><td data-l="הערה">XLSX דורש שהיכולת ליצירת קבצים תהיה פעילה</td></tr><tr><td data-l="סוג">תמונות</td><td data-l="פורמטים">JPEG, PNG, GIF, WebP</td><td data-l="הערה">צילומי מסך, תמונות מוצר, צילום של מסמך מודפס</td></tr></tbody></table></div>
+<p><strong>איך מעלים.</strong> במחשב ובדפדפן: לוחצים על <strong>+</strong> בפינה של תיבת ההודעה, בוחרים <strong>Add files or photos</strong> ובוחרים קבצים. אפשר גם לגרור קבצים לחלון, או להדביק תמונה שהעתקתם (למשל צילום מסך). באפליקציה ל-iOS ול-Android לוחצים על <strong>+</strong> ובוחרים <strong>Camera</strong>, <strong>Photos</strong> או <strong>Files</strong>.</p>
+<p><strong>אקסל דורש הגדרה אחת.</strong> כדי להעלות XLSX צריך שהמתג <strong>Code execution and file creation</strong> יהיה פעיל, תחת <strong>Settings</strong> ואז <strong>Capabilities</strong>. בממשק ההגדרות המעודכן הוא נקרא <strong>Create and edit files</strong>. לפי <a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">המאמר על יצירת קבצים</a>, במנויים Free, Pro, Max ו-Ultra היכולת פעילה כברירת מחדל, ובחשבונות Team ו-Enterprise רק בעל הארגון יכול לכבות או להדליק אותה. על עבודה עם גיליונות יש מדריך נפרד: <a href="/blog/claude-excel/">קלוד ואקסל</a>.</p>
+<h2 id="h-2">מגבלות גודל, כמות ועמודים</h2>
+<p>אלה המגבלות שמופיעות היום במרכז העזרה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מה</th><th>מגבלה בשיחה</th></tr></thead><tbody><tr><td data-l="מה">מספר קבצים</td><td data-l="מגבלה בשיחה">עד 20 בשיחה אחת</td></tr><tr><td data-l="מה">גודל קובץ</td><td data-l="מגבלה בשיחה">500MB לקובץ. בארגון Enterprise שבודק העלאות, 30MB או פחות</td></tr><tr><td data-l="מה">תמונה</td><td data-l="מגבלה בשיחה">עד 8000 על 8000 פיקסלים</td></tr><tr><td data-l="מה">PDF</td><td data-l="מגבלה בשיחה">עד 1000 עמודים. קובץ גדול יותר מחזיר את השגיאה Uploaded file is too large</td></tr></tbody></table></div>
+<p>שימו לב לסתירה אחת בתיעוד עצמו: המאמר על יצירת קבצים מציין מגבלה של 30MB לקובץ, בהעלאה ובהורדה, בסביבת הקוד שבה קלוד מריץ ניתוחים. אם קובץ גדול נתקע, זה המספר שכדאי לזכור. הפתרון הפשוט הוא לפצל אותו או לשמור רק את הלשונית או העמודים הרלוונטיים. גם מרכז העזרה ממליץ לחלק מסמכים גדולים לחלקים.</p>
+<p><strong>בפרויקטים המגבלות שונות.</strong> בפרויקט בגרסה הקלאסית המגבלה היא 30MB לקובץ, עד 2000 קבצים בפורמט המקורי ועד 10GB לפרויקט. בנוסף יש לכל פרויקט מגבלת תוכן שמוצגת בפס הקיבולת, ולרוב מגיעים אליה ראשונה. לגרסה החדשה של הפרויקטים, שנמצאת בבטא, יש מגבלות אחרות.</p>
+<h2 id="h-3">מה קלוד באמת רואה בכל קובץ</h2>
+<p>זה החלק שרוב המדריכים מדלגים עליו, והוא מסביר את רוב התשובות המאכזבות.</p>
+<ul><li><strong>PDF של עד 100 עמודים:</strong> קלוד מנתח גם את הטקסט וגם גרפים, תמונות וטבלאות שמוצגות כתמונה.</li><li><strong>PDF של בין 101 ל-1000 עמודים:</strong> רק טקסט. גרף בעמוד 140 לא ייקרא. אם הוא חשוב, שמרו את העמודים הרלוונטיים כ-PDF נפרד.</li><li><strong>Word ושאר המסמכים שאינם PDF:</strong> רק טקסט. תמונה או צילום מסך שהדבקתם בתוך קובץ DOCX לא ייראו. אם התמונה חשובה, ייצאו את המסמך ל-PDF או העלו את התמונה בנפרד.</li><li><strong>תמונות:</strong> מרכז העזרה ממליץ על תמונות של 1000 על 1000 פיקסלים ומעלה. צילום מסך קטן ומטושטש של טבלה יחזיר מספרים שגויים.</li><li><strong>מספרי עמודים:</strong> כשמפנים לעמוד מסוים ב-PDF, השתמשו במספר שמוצג בתוכנת הצפייה, לא במספר שמודפס על הדף. בקטלוג ספק עם שער ותוכן עניינים, ההבדל יכול להיות כמה עמודים.</li></ul>
+<h2 id="h-4">איך מנסחים בקשה לקובץ שהעליתם</h2>
+<p>ארבעה דברים הופכים &quot;תסכם את זה&quot; לבקשה שעובדת:</p>
+<ol><li><strong>להגיד מה הקובץ.</strong> &quot;זו הצעת מחיר מספק בסין, באנגלית, 3 עמודים&quot;. קלוד לא צריך לנחש.</li><li><strong>להגיד מה לחפש.</strong> לא &quot;תסכם&quot;, אלא &quot;תמצא את תנאי התשלום, זמן האספקה ומה קורה אם יש פגם&quot;.</li><li><strong>להגדיר את צורת התשובה.</strong> טבלה עם עמודות קבועות, או רשימה עם מספר עמוד לכל פרט.</li><li><strong>לבקש מקור.</strong> &quot;לכל נתון, תציין מאיזה עמוד הוא&quot;. ככה בודקים בשניות במקום לסמוך.</li></ol>
+<p>תבנית שאפשר להעתיק:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי [סוג הקובץ ומה הוא, למשל: חוזה עם ספק, 12 עמודים].
+המטרה: [מה אני צריך להחליט או לעשות].
+תמצא: [3 עד 5 דברים מדויקים].
+תחזיר: טבלה עם העמודות [א, ב, ג], ולכל שורה מספר עמוד.
+אם משהו לא מופיע בקובץ, תכתוב &quot;לא מופיע&quot; ואל תשלים מהראש.</code></pre></div>
+<p>השורה האחרונה חשובה במיוחד. בלי ההנחיה הזו, קלוד עלול להשלים פרט חסר מהידע הכללי שלו, ואתם לא תדעו שהוא לא הגיע מהקובץ.</p>
+<h2 id="h-5">דוגמה מלאה: בדיקת חשבונית ספק מול ההזמנה</h2>
+<p>התרחיש: הזמנתם סחורה מספק, החשבונית הגיעה כ-PDF, ואתם רוצים לוודא שהכמויות והמחירים תואמים למה שהוזמן לפני שמשלמים. <strong>הנתונים כאן להמחשה בלבד.</strong></p>
+<p><strong>שלב 1: הכנה.</strong> שומרים את ההזמנה כקובץ CSV בשם <code dir="ltr">po-1047.csv</code>:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>sku,description,qty_ordered,unit_price_usd
+MUG-01,Thermal mug black,500,3.10
+MUG-02,Thermal mug white,300,3.10
+LID-01,Replacement lid,1000,0.45
+BAG-01,Gift box,800,0.60</code></pre></div>
+<p>ואת החשבונית מהספק, כמו שהיא, כקובץ PDF. פותחים שיחה חדשה ומעלים את שני הקבצים יחד.</p>
+<p><strong>שלב 2: לוודא שקלוד קרא נכון.</strong> שולחים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי שני קבצים: po-1047.csv הוא ההזמנה שלי לספק, והקובץ השני הוא החשבונית שהספק שלח.
+לפני כל השוואה: תפרט מהחשבונית את כל השורות - מק&quot;ט או תיאור, כמות, מחיר ליחידה וסכום שורה.
+תציין גם את מספר החשבונית, התאריך, המטבע והסכום הכולל כפי שהם כתובים בחשבונית.
+אל תשווה עדיין.</code></pre></div>
+<p>עוברים על הרשימה מול ה-PDF בעיניים. אם קלוד קרא מספר לא נכון, למשל 300 במקום 800, מתקנים עכשיו. זו גם הבדיקה שהחשבונית נקראה כטקסט ולא כתמונה מטושטשת.</p>
+<p><strong>שלב 3: ההשוואה.</strong></p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>עכשיו תשווה את החשבונית להזמנה, שורה מול שורה, לפי מק&quot;ט. אם בחשבונית אין מק&quot;ט, תתאים לפי תיאור ותסמן שההתאמה לפי תיאור.
+תחזיר טבלה: מק&quot;ט, כמות שהוזמנה, כמות בחשבונית, מחיר שהוזמן, מחיר בחשבונית, הפרש בדולרים, הערה.
+תוסיף שורות לכל פריט שמופיע רק באחד הקבצים.
+בסוף: תחשב בקוד את סכום ההזמנה ואת סכום החשבונית, ותראה את שני הסכומים ואת ההפרש.
+אם משהו לא ברור בחשבונית, תכתוב &quot;לא ברור&quot; ולא תנחש.</code></pre></div>
+<p>מה קלוד יעשה: יקרא את ה-PDF, יתאים בין השורות, ואם היכולת ליצירת קבצים פעילה, יריץ קוד כדי לחשב את הסכומים במקום להעריך אותם. סכום ההזמנה בדוגמה הוא 3,410 דולר (500 כפול 3.10, ועוד 300 כפול 3.10, ועוד 1000 כפול 0.45, ועוד 800 כפול 0.60). אם קלוד מחזיר מספר אחר להזמנה, משהו בקריאה השתבש.</p>
+<p><strong>שלב 4: בדיקה שלכם.</strong> לפני ששולחים מייל לספק:</p>
+<ol><li>בוחרים שורה אחת עם הפרש ובודקים אותה ב-PDF בעצמכם.</li><li>מוודאים שהסכום הכולל שקלוד ציטט מהחשבונית זהה למה שכתוב בתחתית החשבונית.</li><li>בודקים שלא נשכחו חיובים שאינם מוצר, כמו משלוח או עמלת בנק. אם הם מופיעים, הם אמורים להופיע בטבלה כשורה שקיימת רק בחשבונית.</li></ol>
+<p><strong>שלב 5: מכתב לספק.</strong> אם נמצאו הפרשים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תכתוב מייל קצר באנגלית לספק, מנומס וענייני, שמפרט רק את ההפרשים שמצאת, עם מספר החשבונית ומספר ההזמנה PO-1047, ומבקש חשבונית מתוקנת.</code></pre></div>
+<p>אותו תהליך עובד גם לצילום של תעודת משלוח: מצלמים בטלפון, מעלים כתמונה, ומשווים לקובץ ההזמנה. צלמו באור טוב, ישר מעל הדף, כדי שהמספרים יהיו חדים.</p>
+<h2 id="h-6">טעויות נפוצות בהעלאת קבצים, ואיך מתקנים</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>מה קורה</th><th>למה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה קורה">קובץ XLSX לא עולה</td><td data-l="למה">היכולת ליצירת קבצים כבויה</td><td data-l="מה עושים">מפעילים Code execution and file creation תחת Settings ואז Capabilities, או פונים לבעל הארגון</td></tr><tr><td data-l="מה קורה">השגיאה Uploaded file is too large ב-PDF</td><td data-l="למה">יותר מ-1000 עמודים</td><td data-l="מה עושים">מפצלים את הקובץ, או שומרים רק את העמודים הרלוונטיים</td></tr><tr><td data-l="מה קורה">קלוד &quot;לא רואה&quot; גרף שבתוך המסמך</td><td data-l="למה">המסמך הוא Word, או PDF של יותר מ-100 עמודים</td><td data-l="מה עושים">מייצאים ל-PDF, או מעלים את העמודים עם הגרף כקובץ נפרד</td></tr><tr><td data-l="מה קורה">מספרים שגויים מצילום מסך</td><td data-l="למה">התמונה קטנה או מטושטשת</td><td data-l="מה עושים">מצלמים מחדש ברזולוציה גבוהה, או מייצאים את הנתונים כ-CSV</td></tr><tr><td data-l="מה קורה">קלוד מפנה לעמוד הלא נכון</td><td data-l="למה">בלבול בין מספר עמוד מודפס למספר ב-PDF</td><td data-l="מה עושים">מפנים לפי המספר בתוכנת הצפייה</td></tr><tr><td data-l="מה קורה">התשובה כללית מדי</td><td data-l="למה">הבקשה הייתה &quot;תסכם&quot;</td><td data-l="מה עושים">משתמשים בתבנית: מה הקובץ, מה לחפש, צורת התשובה, מקור לכל נתון</td></tr></tbody></table></div>
+<h2 id="h-7">מה חשוב לדעת על בטיחות ומגבלות</h2>
+<ul><li><strong>קבצים ממקור לא מוכר.</strong> המאמר הרשמי על יצירת קבצים מזהיר שאפשר להסתיר בתוך קבצים חיצוניים הוראות שגורמות לקלוד להריץ קוד או לשלוח מידע החוצה. ההמלצה שם היא לעקוב אחרי מה שקלוד עושה ולעצור אותו אם הוא ניגש לנתונים באופן לא צפוי. קובץ שהגיע ממקור שאתם לא מכירים, פתחו קודם בעצמכם.</li><li><strong>מידע אישי של לקוחות.</strong> לפני שמעלים ייצוא הזמנות, מחקו עמודות שלא נחוצות לניתוח, כמו טלפון, כתובת ושם מלא.</li><li><strong>קלוד לא מחליף בדיקה.</strong> בחשבונית, בחוזה או בדוח למס, התשובה היא נקודת פתיחה. תמיד בודקים שורה או שתיים מול המקור.</li><li><strong>קובץ בשיחה לא נשמר לשיחה הבאה.</strong> אם אתם עובדים עם אותם קבצים כל שבוע, כמו קטלוג מוצרים או הנחיות מותג, העלו אותם לאזור Files של פרויקט.</li><li><strong>כשיש הרבה קבצים בתיקייה.</strong> אם אתם מוצאים את עצמכם מעלים עשרות קבצים כל שבוע ומבצעים עליהם אותה פעולה, <a href="/claude-code/">קלוד קוד</a> עובד ישירות על הקבצים שבתיקייה במחשב, בלי להעלות אותם אחד אחד.</li></ul>
+<p>את פרטי המנויים והמחירים העדכניים בודקים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>אילו קבצים אפשר להעלות לקלוד?</summary><p>לפי מרכז העזרה של Claude: מסמכים מסוג PDF, DOCX, CSV, TXT, HTML, ODT, RTF, EPUB, JSON ו-XLSX, ותמונות מסוג JPEG, PNG, GIF ו-WebP. כדי להעלות XLSX צריך שההגדרה Code execution and file creation תהיה פעילה תחת Settings ואז Capabilities.</p></details><details><summary>כמה קבצים אפשר להעלות לשיחה אחת?</summary><p>עד 20 קבצים בשיחה. PDF מוגבל ל-1000 עמודים, ותמונה עד 8000 על 8000 פיקסלים. בארגוני Enterprise שבודקים העלאות, מגבלת הגודל לקובץ יכולה להיות נמוכה יותר.</p></details><details><summary>קלוד רואה את הגרפים והתמונות שבתוך PDF?</summary><p>כן, ב-PDF של עד 100 עמודים קלוד מנתח גם טקסט וגם אלמנטים חזותיים כמו גרפים ותמונות. ב-PDF של בין 101 ל-1000 עמודים הוא קורא רק את הטקסט. בקובצי Word ובמסמכים אחרים שאינם PDF הוא קורא רק טקסט, ולא את התמונות שבתוכם.</p></details><details><summary>למה ההעלאה של קובץ אקסל נכשלת?</summary><p>ברוב המקרים כי היכולת ליצירת קבצים כבויה. מפעילים את Code execution and file creation (בממשק המעודכן: Create and edit files) תחת Settings ואז Capabilities. בחשבונות Team ו-Enterprise רק בעל הארגון יכול לשנות את זה.</p></details><details><summary>מה ההבדל בין העלאה לשיחה להעלאה לפרויקט?</summary><p>קובץ שמעלים לשיחה זמין רק בשיחה הזו. קובץ שמעלים לאזור Files של פרויקט זמין בכל השיחות בפרויקט. בפרויקטים בגרסה הקלאסית המגבלה היא 30MB לקובץ, וגם לפרויקט כולו יש מגבלת תוכן שמוצגת בפס הקיבולת.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-limits/"><span class="k">יסודות</span><h3>מגבלות שימוש בקלוד: למה נגמר לכם, איך בודקים ואיך עובדים חכם</h3><p>מגבלות שימוש בקלוד: מה זה חלון 5 השעות והמגבלה השבועית, איפה רואים כמה נשאר, מה צורך הכי הרבה, ואיך עסק עושה יותר עבודה באותה מכסה.</p><span class="v"><time datetime="2026-12-26">26 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-code-automation/"><span class="k">קלוד קוד</span><h3>אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד</h3><p>איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.</p><span class="v"><time datetime="2026-12-25">25 בדצמבר 2026</time> · 8 דק׳ קריאה</span></a><a class="g" href="/blog/claude-meta-ads/"><span class="k">שיווק</span><h3>מודעות פייסבוק עם קלוד: זוויות, קופי ווריאציות לבדיקה</h3><p>איך כותבים מודעות פייסבוק עם קלוד: קובץ עובדות בפרויקט, זוויות מתוך שפת הלקוחות, קופי לכל שדה במודעה ווריאציות שמשנות רכיב אחד בכל פעם.</p><span class="v"><time datetime="2026-12-24">24 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="העלאת קבצים לקלוד">
+    <label class="vh" for="em-העלאת קבצים לקלוד">כתובת מייל</label>
+    <input id="em-העלאת קבצים לקלוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=my5cdw0f" defer></script>
+</body>
+</html>
