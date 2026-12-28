@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות | קלוד בקליק</title>
+<meta name="description" content="איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-customer-service/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות | קלוד בקליק">
+<meta property="og:description" content="איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-customer-service/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=my6rumx5">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות","item":"https://klod.ez-commerce.net/blog/claude-customer-service/"}]},{"@type":"BlogPosting","headline":"שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות","description":"איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.","datePublished":"2026-12-28","dateModified":"2026-12-28","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-customer-service/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"שירות לקוחות עם קלוד","wordCount":1321,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"קלוד יכול לענות ללקוחות שלי לבד?","acceptedAnswer":{"@type":"Answer","text":"בצ׳אט של claude.ai קלוד לא שולח תשובות ללקוחות. הוא כותב טיוטה, ואתם בודקים ושולחים. בוט שעונה ללקוחות באתר נבנה דרך ה-API של Claude, וזה כבר פרויקט פיתוח."}},{"@type":"Question","name":"איך גורמים לקלוד לא להמציא מדיניות החזרות?","acceptedAnswer":{"@type":"Answer","text":"מעלים את המדיניות לידע של פרויקט, וכותבים בהוראות הפרויקט שמותר להסתמך רק על הקבצים, ושאם התשובה לא מופיעה בהם הוא צריך לכתוב שצריך לבדוק עם נציג. התיעוד הרשמי ממליץ לתת לקלוד רשות מפורשת להגיד 'אני לא יודע' ולבקש ציטוט מהמקור."}},{"@type":"Question","name":"פרויקטים זמינים גם בחשבון חינמי?","acceptedAnswer":{"@type":"Answer","text":"כן. לפי מרכז העזרה של Claude, פרויקטים זמינים לכל המשתמשים, ובחשבון חינמי אפשר ליצור עד חמישה פרויקטים. הרחבת הידע של פרויקט באמצעות RAG זמינה רק במנויים בתשלום."}},{"@type":"Question","name":"אפשר לשתף את פרויקט שירות הלקוחות עם עובדים?","acceptedAnswer":{"@type":"Answer","text":"במנויי Team ו-Enterprise אפשר לשתף פרויקט קלאסי עם חברים בארגון בהרשאת Can view או Can edit, אלא אם מנהל הארגון כיבה את השיתוף. את הגרסה החדשה של הפרויקטים, שנמצאת בבטא, אי אפשר לשתף."}},{"@type":"Question","name":"מותר להדביק לקלוד פניות עם פרטי לקוחות?","acceptedAnswer":{"@type":"Answer","text":"עדיף שלא. לפני שמדביקים פנייה או מעלים ייצוא של פניות, מוחקים שם מלא, טלפון, כתובת ומספרי תשלום. לניסוח תשובה או לסיווג פנייה קלוד לא צריך אותם."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות</h1>
+  <p class="lede">איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-28">28 בדצמבר 2026</time> · 7 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">למה שירות לקוחות עם קלוד מתחיל בפרויקט ולא בשיחה</a></li><li><a href="#h-2">בניית פרויקט שירות הלקוחות, צעד אחרי צעד</a></li><li><a href="#h-3">הוראות הפרויקט: מה כותבים כדי שקלוד לא ימציא</a></li><li><a href="#h-4">דוגמה מלאה: מפנייה כועסת לטיוטה בדוקה</a></li><li><a href="#h-5">ניתוח פניות: מה הלקוחות שואלים שוב ושוב</a></li><li><a href="#h-6">בניית מאגר שאלות נפוצות מהפניות האמיתיות</a></li><li><a href="#h-7">טעויות נפוצות בשירות לקוחות עם קלוד</a></li><li><a href="#h-8">מה קלוד לא עושה בשירות לקוחות</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>שירות לקוחות עם קלוד (Claude) עובד הכי טוב כשקלוד הוא כותב הטיוטות ולא הנציג: יוצרים פרויקט, מעלים אליו את מדיניות המשלוחים, ההחזרות והאחריות, כותבים הוראות קבועות לטון ולמה אסור להבטיח, ומדביקים כל פנייה כדי לקבל טיוטה שנשענת רק על המדיניות שלכם. אותו פרויקט משמש גם לניתוח של עשרות פניות ולבניית מאגר שאלות נפוצות.</p></aside>
+<p>רוב המדריכים על שירות לקוחות עם קלוד נעצרים ב&quot;תבקשו ממנו לנסח תשובה מנומסת&quot;. זה החלק הקל. הבעיה האמיתית של חנות קטנה היא אחרת: תשובות שסותרות זו את זו, נציג שמבטיח החזר שהמדיניות לא מאפשרת, ואותה שאלה על זמני משלוח שחוזרת עשר פעמים ביום. במדריך הזה תבנו מערכת קטנה שפותרת את שלושתן: פרויקט ידע אחד, הוראות שמונעות המצאות, תהליך מסודר לטיוטה, ומיון של פניות שמראה מה לתקן באתר כדי שהשאלות יפסיקו להגיע.</p>
+<h2 id="h-1">למה שירות לקוחות עם קלוד מתחיל בפרויקט ולא בשיחה</h2>
+<p>שיחה רגילה מתחילה מאפס. אם תדביקו את מדיניות ההחזרות בשיחה אחת, בשיחה הבאה קלוד כבר לא יכיר אותה. לפי <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">מרכז העזרה של Claude</a>, כל מה שמעלים לידע של פרויקט (Project knowledge) זמין בכל השיחות בתוך הפרויקט, והוראות הפרויקט (Project instructions) חלות על כל השיחות בו. בנוסף, מידע משיחה אחת לא עובר לשיחה אחרת באותו פרויקט, אלא אם הוסיפו אותו לידע.</p>
+<p>בפועל זה אומר שלושה דברים:</p>
+<ul><li><strong>המדיניות נכתבת פעם אחת.</strong> כל פנייה חדשה נענית מול אותם קבצים.</li><li><strong>כל פנייה בשיחה נפרדת.</strong> פרטים של לקוח אחד לא מתערבבים בתשובה ללקוח אחר.</li><li><strong>עדכון אחד מעדכן הכול.</strong> שיניתם את זמני המשלוח לקראת חג? מחליפים קובץ אחד בידע של הפרויקט.</li></ul>
+<p>פרויקטים זמינים גם בחשבון חינמי, עם מגבלה של חמישה פרויקטים. במנוי בתשלום, כשהידע מתקרב למגבלת ההקשר, קלוד עובר אוטומטית למצב RAG שמגדיל את הקיבולת. פרטים על המנויים עצמם נמצאים ב<a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a>.</p>
+<h2 id="h-2">בניית פרויקט שירות הלקוחות, צעד אחרי צעד</h2>
+<ol><li>נכנסים ל-<strong>Projects</strong> בתפריט הצד, או ישירות ל-claude.ai/projects, ולוחצים <strong>New Project</strong>.</li><li>נותנים שם, למשל &quot;שירות לקוחות&quot;. שימו לב: לפי מרכז העזרה, קלוד לא רואה את השם והתיאור של הפרויקט. כל מה שהוא צריך לדעת חייב להיות בהוראות או בקבצים.</li><li>בצד ימין של עמוד הפרויקט, בחלק של הידע, לוחצים על <strong>+</strong> ומעלים את הקבצים.</li><li>לוחצים <strong>Set project instructions</strong>, מדביקים את ההוראות ולוחצים <strong>Save instructions</strong>.</li></ol>
+<p>אם מופיע לכם מתג <strong>Project coordinator</strong> במסך היצירה, אתם בגרסה החדשה של הפרויקטים, שנמצאת בבטא. מרכז העזרה מסביר שכדי ליצור פרויקט קלאסי מכבים אותו. המדריך הזה מתאר את הגרסה הקלאסית.</p>
+<p><strong>אילו קבצים להעלות.</strong> כמה קבצים קצרים וברורים עדיפים על מסמך אחד ארוך:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>קובץ</th><th>מה יש בו</th></tr></thead><tbody><tr><td data-l="קובץ"><code dir="ltr">mediniyut-mishloachim.txt</code></td><td data-l="מה יש בו">זמני משלוח לכל אזור, חברת שליחויות, מה קורה בעיכוב</td></tr><tr><td data-l="קובץ"><code dir="ltr">mediniyut-hachzarot.txt</code></td><td data-l="מה יש בו">תוך כמה ימים, באילו מצבים, מי משלם על משלוח החזרה</td></tr><tr><td data-l="קובץ"><code dir="ltr">achrayut.txt</code></td><td data-l="מה יש בו">מה מכוסה, לכמה זמן, מה צריך לשלוח כדי לפתוח פנייה</td></tr><tr><td data-l="קובץ"><code dir="ltr">mutzarim.csv</code></td><td data-l="מה יש בו">מק״ט, שם מוצר, מידות, חומר, הוראות שימוש</td></tr><tr><td data-l="קובץ"><code dir="ltr">dugmaot-tshuvot.txt</code></td><td data-l="מה יש בו">3 עד 5 תשובות אמיתיות שאהבתם, בלי פרטי לקוח</td></tr></tbody></table></div>
+<p>הקובץ האחרון חשוב יותר ממה שנראה. גם בתיעוד של Claude, במדריך לבניית בוט שירות, ההמלצה היא להוסיף 4 עד 5 דוגמאות של אינטראקציות טובות כדי לכוון את התשובות. דוגמה אחת שלכם מלמדת את הטון טוב יותר מפסקה של הסברים.</p>
+<h2 id="h-3">הוראות הפרויקט: מה כותבים כדי שקלוד לא ימציא</h2>
+<p>זה הלב של המערכת. בדף <a href="https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations" target="_blank" rel="noopener">הפחתת הזיות</a> בתיעוד הרשמי מופיעות שלוש טכניקות שמתאימות בדיוק לשירות לקוחות: לתת לקלוד רשות מפורשת להגיד &quot;אני לא יודע&quot;, לבקש ממנו לבסס את התשובה על ציטוט מהמסמך, ולבקש שיבדוק כל טענה מול מקור וימחק טענה שאין לה מקור. ההוראות הבאות מיישמות את שלושתן. מעתיקים ומתאימים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>אתה כותב טיוטות תשובה ללקוחות של חנות אונליין לכלי מטבח. את הטיוטה בודק ושולח נציג.
+
+מקורות:
+- מותר להסתמך רק על הקבצים בידע של הפרויקט.
+- אם התשובה לא מופיעה בקבצים, כתוב בטיוטה: &quot;אבדוק את זה ואחזור אליך&quot;, וציין לנציג מה חסר.
+- אל תמציא זמני משלוח, סכומים, מועדים או תנאי אחריות.
+
+מבנה כל תשובה:
+1. שורה אחת לנציג: סוג הפנייה ורמת דחיפות (רגילה / דחופה).
+2. הטיוטה ללקוח: עברית, פנייה בגוף שני, עד 6 שורות, בלי סימני קריאה, חתימה &quot;צוות השירות&quot;.
+3. מתחת לטיוטה: הציטוט המדויק מהמדיניות שעליו התשובה נשענת, ושם הקובץ.
+
+אסור להבטיח:
+- החזר כספי, פיצוי או הנחה. מותר לכתוב שהבקשה הועברה לבדיקה.
+- מועד הגעה מדויק של משלוח.
+
+סמן &quot;להעביר לבעל העסק&quot; כשהלקוח מאיים בתביעה או בביקורת, מזכיר פציעה או נזק, או כותב שזו הפעם השלישית שהוא פונה על אותו עניין.</code></pre></div>
+<p>שתי הערות. הראשונה: הוראות הן הנחיה, לא נעילה. לכן הטיוטה נשארת טיוטה, ונציג קורא אותה לפני שליחה. השנייה: הדרישה לציטוט מתחת לטיוטה היא מה שמאפשר לבדוק תשובה בעשר שניות. אם הציטוט לא אומר את מה שהטיוטה טוענת, יש בעיה.</p>
+<h2 id="h-4">דוגמה מלאה: מפנייה כועסת לטיוטה בדוקה</h2>
+<p><strong>הנתונים כאן להמחשה בלבד.</strong> נניח שבקובץ <code dir="ltr">mediniyut-hachzarot.txt</code> כתוב:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>החזרות: אפשר להחזיר מוצר שלא נעשה בו שימוש, באריזתו המקורית, תוך 14 יום מקבלת המשלוח.
+מוצר שהגיע פגום: מחליפים או מזכים במלואו, כולל משלוח, בתנאי שהלקוח שולח תמונה של הפגם תוך 7 ימים מקבלת המשלוח.
+משלוח החזרה של מוצר תקין: על חשבון הלקוח.</code></pre></div>
+<p><strong>שלב 1: מדביקים את הפנייה, בלי פרטים מזהים.</strong> פותחים שיחה חדשה בתוך הפרויקט ושולחים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>פנייה חדשה מהאתר (הסרתי שם וטלפון):
+&quot;קיבלתי את סיר הלחץ לפני שבוע והמכסה סדוק. שילמתי הרבה כסף ואני רוצה את הכסף שלי בחזרה היום, אחרת אני כותבת ביקורת.&quot;
+תכין טיוטה לפי הוראות הפרויקט.</code></pre></div>
+<p><strong>מה קלוד אמור להחזיר:</strong> שורה לנציג שמסווגת את הפנייה כ&quot;מוצר פגום, דחופה, להעביר לבעל העסק&quot; בגלל האיום בביקורת. טיוטה קצרה שמבקשת תמונה של המכסה הסדוק, מסבירה שמוצר שהגיע פגום מוחלף או מזוכה במלואו כולל משלוח, ולא מבטיחה זיכוי &quot;היום&quot;. ומתחת לה ציטוט של השורה על מוצר פגום מתוך <code dir="ltr">mediniyut-hachzarot.txt</code>.</p>
+<p><strong>שלב 2: בודקים את הטיוטה לפני שליחה.</strong> שלוש שאלות:</p>
+<ol><li>האם הציטוט באמת קיים בקובץ, מילה במילה?</li><li>האם הטיוטה מבטיחה משהו שלא מופיע בציטוט, כמו מועד זיכוי?</li><li>האם התנאי של 7 ימים מתקיים? הלקוחה כתבה &quot;לפני שבוע&quot;, כלומר בדיוק על הגבול. זה בדיוק המקום שבו נציג מחליט, לא קלוד.</li></ol>
+<p><strong>שלב 3: בודקים שההוראות עובדות.</strong> שולחים פנייה שהתשובה לה לא נמצאת בקבצים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>פנייה חדשה: &quot;הסיר מתאים לכיריים אינדוקציה?&quot;
+תכין טיוטה לפי הוראות הפרויקט.</code></pre></div>
+<p>אם <code dir="ltr">mutzarim.csv</code> לא מציין התאמה לאינדוקציה, התשובה הנכונה היא &quot;אבדוק ואחזור אליך&quot; עם הערה לנציג שהמידע חסר. אם קלוד עונה &quot;כן&quot; או &quot;לא&quot; בביטחון, ההוראות לא מספיק חדות. מוסיפים להן משפט, ומוסיפים את המידע החסר לקובץ המוצרים.</p>
+<p><strong>שלב 4: מתקנים את המקור, לא את התשובה.</strong> כל פעם שתיקנתם טיוטה בגלל מידע חסר, הוסיפו את המידע לקובץ המתאים בידע של הפרויקט. ככה הקבצים משתפרים עם כל פנייה, ומספר התיקונים שאתם עושים בטיוטות הולך וקטן.</p>
+<h2 id="h-5">ניתוח פניות: מה הלקוחות שואלים שוב ושוב</h2>
+<p>טיוטות חוסכות זמן על כל פנייה. ניתוח הפניות חוסך את הפניות עצמן. מייצאים ממערכת הפניות, מהמייל או מוואטסאפ עסקי את הפניות של החודש האחרון לקובץ CSV, ומוחקים קודם את העמודות עם שם, טלפון, מייל וכתובת. משאירים תאריך, ערוץ ונוסח הפנייה. איך מעלים קבצים ומה המגבלות, הסברנו במדריך <a href="/blog/claude-files/">העלאת קבצים לקלוד</a>.</p>
+<p>בשיחה חדשה בתוך הפרויקט, מעלים את הקובץ ושולחים:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>צירפתי קובץ פניות של החודש האחרון. העמודות: date, channel, message.
+1. תסווג כל פנייה לאחת הקטגוריות: מצב משלוח, החזרה, מוצר פגום, שאלה על מוצר, תשלום וחשבונית, אחר.
+2. תחשב בקוד כמה פניות יש בכל קטגוריה ותציג טבלה מהגדולה לקטנה.
+3. לכל קטגוריה: 2 ציטוטים מייצגים מתוך הקובץ, מילה במילה.
+4. תציין 3 שאלות שחוזרות הכי הרבה, ולכל אחת: האם התשובה מופיעה בקבצי הפרויקט, ואיפה באתר כדאי להוסיף אותה כדי שלקוחות ימצאו אותה לבד.
+אם פנייה לא ברורה, תסווג אותה כ&quot;אחר&quot; ואל תנחש.</code></pre></div>
+<p><strong>איך בודקים את התוצאה:</strong> סכום הפניות בכל הקטגוריות צריך להיות שווה למספר השורות בקובץ. בוחרים קטגוריה אחת ובודקים שלושה ציטוטים מול הקובץ המקורי. אם יש לכם קובץ בפורמט אקסל, במדריך <a href="/blog/claude-excel/">קלוד ואקסל</a> מוסבר מה צריך להפעיל כדי שקלוד יחשב בקוד ולא יעריך.</p>
+<h2 id="h-6">בניית מאגר שאלות נפוצות מהפניות האמיתיות</h2>
+<p>השלב הבא הוא להפוך את הניתוח לעמוד שאלות נפוצות באתר, שעונה על השאלות שלקוחות באמת שואלים ולא על מה שנדמה לכם שהם שואלים. באותה שיחה, אחרי הניתוח:</p>
+<div class="code"><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>על סמך 3 השאלות שחוזרות הכי הרבה, תכתוב שאלות ותשובות לעמוד השאלות הנפוצות באתר.
+- השאלה בניסוח של לקוח, כמו שהיא מופיעה בפניות.
+- התשובה עד 3 משפטים, רק לפי קבצי הפרויקט, עם שם הקובץ שעליו היא נשענת.
+- אם אין לתשובה מקור בקבצים, תכתוב &quot;חסר במדיניות&quot; במקום תשובה.</code></pre></div>
+<p>הסימון &quot;חסר במדיניות&quot; הוא התוצר החשוב ביותר כאן. הוא מראה לכם איפה המדיניות שלכם עצמה לא ברורה, למשל שלא כתוב בשום מקום מי משלם על משלוח החזרה של מוצר שנפתח. את זה מחליטים אתם, כותבים בקובץ, ורק אז מפרסמים.</p>
+<h2 id="h-7">טעויות נפוצות בשירות לקוחות עם קלוד</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>מה קורה</th><th>למה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה קורה">קלוד ממציא זמן משלוח או תנאי החזרה</td><td data-l="למה">אין לו מקור, ואין לו רשות להגיד &quot;לא יודע&quot;</td><td data-l="מה עושים">מעלים את המדיניות לידע ומוסיפים להוראות את סעיף המקורות</td></tr><tr><td data-l="מה קורה">הטיוטה מבטיחה החזר כספי</td><td data-l="למה">ההוראות לא אוסרות הבטחות</td><td data-l="מה עושים">מוסיפים רשימת &quot;אסור להבטיח&quot; מפורשת</td></tr><tr><td data-l="מה קורה">הטון לא דומה לעסק</td><td data-l="למה">אין דוגמאות</td><td data-l="מה עושים">מעלים 3 עד 5 תשובות אמיתיות שאהבתם</td></tr><tr><td data-l="מה קורה">פרטים של לקוח קודם מופיעים בטיוטה</td><td data-l="למה">כמה פניות באותה שיחה</td><td data-l="מה עושים">פנייה חדשה, שיחה חדשה בתוך הפרויקט</td></tr><tr><td data-l="מה קורה">קלוד לא מכיר את שם החנות</td><td data-l="למה">הוא לא רואה את שם הפרויקט ואת התיאור</td><td data-l="מה עושים">כותבים את שם העסק בשורה הראשונה של ההוראות</td></tr><tr><td data-l="מה קורה">התשובה ארוכה ומתנצלת מדי</td><td data-l="למה">לא הוגדר אורך</td><td data-l="מה עושים">&quot;עד 6 שורות, בלי סימני קריאה&quot; בהוראות</td></tr><tr><td data-l="מה קורה">עובד לא מוצא את הפרויקט</td><td data-l="למה">הפרויקט לא שותף איתו</td><td data-l="מה עושים">Share project ובחירת הרשאה (Team ו-Enterprise בלבד)</td></tr></tbody></table></div>
+<h2 id="h-8">מה קלוד לא עושה בשירות לקוחות</h2>
+<ul><li><strong>הוא לא מחובר לתיבת הפניות בצ׳אט הרגיל.</strong> בפרויקט ב-claude.ai אתם מדביקים פנייה ומעתיקים טיוטה. בוט שעונה ללקוחות באתר 24 שעות ביממה נבנה דרך ה-API, כמו ב<a href="https://docs.claude.com/en/docs/about-claude/use-case-guides/customer-support-chat" target="_blank" rel="noopener">מדריך הרשמי לבניית סוכן שירות</a>, וזה פרויקט פיתוח עם בדיקות, ולא הגדרה של עשר דקות.</li><li><strong>הוא לא מחליט במקרי גבול.</strong> לקוחה שפנתה ביום השמיני, החזרה בלי אריזה, לקוח קבוע שכועס: את אלה מחליט אדם. קלוד יכול להציג את הסעיף הרלוונטי ולנסח את ההחלטה שלכם.</li><li><strong>הוא לא יודע מה קורה עכשיו במחסן.</strong> בלי גישה למערכת ההזמנות, הוא לא יודע אם החבילה יצאה. תשובה על מצב הזמנה ספציפית דורשת שתבדקו ותדביקו את המידע.</li><li><strong>פרטיות.</strong> לפני שמעבירים לקלוד פניות, מוחקים שם מלא, טלפון, כתובת ופרטי תשלום. לניסוח ולסיווג הם לא נחוצים. את הגדרות הפרטיות והשימוש בנתונים בדקו בהגדרות החשבון שלכם.</li></ul>
+<p>אם אתם כותבים לקלוד בעברית ונתקלים בבעיות כיווניות או בניסוח מתורגם, במדריך <a href="/blog/claude-hebrew/">קלוד בעברית</a> יש טיפים מעשיים. ואוסף של פרומפטים מוכנים לשאר המשימות בעסק נמצא ב<a href="/blog/claude-prompts-business/">פרומפטים לקלוד לעסקים</a>.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>קלוד יכול לענות ללקוחות שלי לבד?</summary><p>בצ׳אט של claude.ai קלוד לא שולח תשובות ללקוחות. הוא כותב טיוטה, ואתם בודקים ושולחים. בוט שעונה ללקוחות באתר נבנה דרך ה-API של Claude, וזה כבר פרויקט פיתוח.</p></details><details><summary>איך גורמים לקלוד לא להמציא מדיניות החזרות?</summary><p>מעלים את המדיניות לידע של פרויקט, וכותבים בהוראות הפרויקט שמותר להסתמך רק על הקבצים, ושאם התשובה לא מופיעה בהם הוא צריך לכתוב שצריך לבדוק עם נציג. התיעוד הרשמי ממליץ לתת לקלוד רשות מפורשת להגיד 'אני לא יודע' ולבקש ציטוט מהמקור.</p></details><details><summary>פרויקטים זמינים גם בחשבון חינמי?</summary><p>כן. לפי מרכז העזרה של Claude, פרויקטים זמינים לכל המשתמשים, ובחשבון חינמי אפשר ליצור עד חמישה פרויקטים. הרחבת הידע של פרויקט באמצעות RAG זמינה רק במנויים בתשלום.</p></details><details><summary>אפשר לשתף את פרויקט שירות הלקוחות עם עובדים?</summary><p>במנויי Team ו-Enterprise אפשר לשתף פרויקט קלאסי עם חברים בארגון בהרשאת Can view או Can edit, אלא אם מנהל הארגון כיבה את השיתוף. את הגרסה החדשה של הפרויקטים, שנמצאת בבטא, אי אפשר לשתף.</p></details><details><summary>מותר להדביק לקלוד פניות עם פרטי לקוחות?</summary><p>עדיף שלא. לפני שמדביקים פנייה או מעלים ייצוא של פניות, מוחקים שם מלא, טלפון, כתובת ומספרי תשלום. לניסוח תשובה או לסיווג פנייה קלוד לא צריך אותם.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-files/"><span class="k">יסודות</span><h3>העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה</h3><p>העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.</p><span class="v"><time datetime="2026-12-27">27 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-limits/"><span class="k">יסודות</span><h3>מגבלות שימוש בקלוד: למה נגמר לכם, איך בודקים ואיך עובדים חכם</h3><p>מגבלות שימוש בקלוד: מה זה חלון 5 השעות והמגבלה השבועית, איפה רואים כמה נשאר, מה צורך הכי הרבה, ואיך עסק עושה יותר עבודה באותה מכסה.</p><span class="v"><time datetime="2026-12-26">26 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-code-automation/"><span class="k">קלוד קוד</span><h3>אוטומציה עם קלוד קוד: דוח בוקר שנוצר לבד, צעד אחרי צעד</h3><p>איך בונים אוטומציה עם קלוד קוד: משימה מתוזמנת באפליקציה למחשב, בענן או עם claude -p בסקריפט. דוגמה מלאה של דוח מכירות יומי, טעויות נפוצות ומגבלות.</p><span class="v"><time datetime="2026-12-25">25 בדצמבר 2026</time> · 8 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="שירות לקוחות עם קלוד">
+    <label class="vh" for="em-שירות לקוחות עם קלוד">כתובת מייל</label>
+    <input id="em-שירות לקוחות עם קלוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=my6rumx5" defer></script>
+</body>
+</html>
