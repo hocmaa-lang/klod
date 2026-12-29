@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק | קלוד בקליק</title>
+<meta name="description" content="איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-content-calendar/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק | קלוד בקליק">
+<meta property="og:description" content="איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-content-calendar/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=my87a7a4">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק","item":"https://klod.ez-commerce.net/blog/claude-content-calendar/"}]},{"@type":"BlogPosting","headline":"לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק","description":"איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.","datePublished":"2026-12-29","dateModified":"2026-12-29","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-content-calendar/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"לוח תוכן עם קלוד","wordCount":1029,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"קלוד יכול לפרסם ולתזמן את הפוסטים ברשתות בשבילי?","acceptedAnswer":{"@type":"Answer","text":"בשיחה רגילה ב-claude.ai קלוד בונה את התוכנית וכותב את הטקסטים. את הפרסום והתזמון עושים בכלי התזמון שלכם או ישירות ברשת. הקובץ שקלוד מייצר נועד לשמש בסיס לעבודה הזו, לא להחליף אותה."}},{"@type":"Question","name":"צריך מנוי בתשלום כדי לבנות לוח תוכן עם קלוד?","acceptedAnswer":{"@type":"Answer","text":"לא בהכרח. לפי מרכז העזרה, פרויקטים זמינים גם בחשבון החינמי (עד חמישה פרויקטים), ויצירת קבצים כמו אקסל זמינה גם בו. מנוי בתשלום נותן יותר שימוש. את הפירוט העדכני בודקים בעמוד המחירים הרשמי."}},{"@type":"Question","name":"קלוד יודע מתי חגים ומועדים בלוח השנה העברי?","acceptedAnswer":{"@type":"Answer","text":"אל תסמכו עליו בזה. כתבו בעצמכם בקובץ האירועים את התאריכים של החגים והמבצעים שחשובים לכם, ובקשו מקלוד להשתמש רק בהם. כך גם קל לבדוק שהלוח לא כולל מועד שגוי."}},{"@type":"Question","name":"מה עושים אם אין לי נתונים מפוסטים קודמים?","acceptedAnswer":{"@type":"Answer","text":"מתחילים בלי ניתוח: נותנים לקלוד את קובץ המותג, את עמודי התוכן ואת המועדים של החודש, ובונים לוח ראשון. אחרי חודש של פרסום מייצאים את התוצאות ומתחילים את הסבב הבא מהנתונים."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק</h1>
+  <p class="lede">איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-29">29 בדצמבר 2026</time> · 5 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">למה &quot;תבנה לי לוח תוכן לחודש&quot; לא עובד</a></li><li><a href="#h-2">ההכנה: פרויקט, קובץ מותג וקובץ אירועים</a></li><li><a href="#h-3">לוח תוכן עם קלוד: דוגמה מלאה לחודש פברואר</a></li><li><a href="#h-4">הסבב החודשי: איך הלוח משתפר מחודש לחודש</a></li><li><a href="#h-5">טעויות נפוצות, ואיך מתקנים אותן</a></li><li><a href="#h-6">מה קלוד לא יעשה בשבילכם</a></li><li><a href="#h-7">מקורות רשמיים</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>לוח תוכן עם קלוד בונים בארבעה שלבים: פותחים פרויקט עם קובץ מותג ורשימת עובדות, מעלים לקלוד ייצוא של הפוסטים הקודמים ומבקשים ניתוח מספרי בלבד, מאשרים איתו מבנה (כמה פוסטים, באיזו רשת, מאיזה עמוד תוכן), ורק אז מבקשים קובץ אקסל לחודש שלם. בסוף מבקשים מקלוד לבדוק את הקובץ מול הכללים שלכם, ועוברים עליו בעצמכם לפני שמתזמנים.</p></aside>
+<p>רוב לוחות התוכן שנבנים עם בינה מלאכותית נכשלים מאותה סיבה: הם נראים מלאים, אבל הם לא קשורים לעסק. שלושים פוסטים של &quot;טיפ יומי&quot; ו&quot;שאלה לקהל&quot;, בלי מבצע אמיתי, בלי המוצרים שבאמת נמכרים ובלי מה שהקהל שלכם הגיב אליו בחודש שעבר. לוח תוכן עם קלוד יכול להיות אחר, אם מתחילים מהנתונים של העסק ולא מבקשה כללית. במדריך הזה תמצאו דוגמה מלאה לחנות אונליין, את הפרומפטים להעתקה, ואת הבדיקות שכדאי לעשות לפני שמשהו עולה לאוויר.</p>
+<h2 id="h-1">למה &quot;תבנה לי לוח תוכן לחודש&quot; לא עובד</h2>
+<p>קלוד לא מכיר את העסק שלכם. כשהבקשה כללית, הוא משלים את החסר בממוצע של כל לוחות התוכן שהוא מכיר. התוצאה היא טבלה שאפשר להדביק לכל עסק אחר.</p>
+<p>עמוד שיטות העבודה המומלצות לכתיבת פרומפטים מציע לחשוב על קלוד כמו על עובד חדש ומבריק שלא מכיר את הנהלים שלכם (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">מקור</a>). עובד חדש שמתכנן לכם חודש של תוכן היה צריך שלושה דברים:</p>
+<ul><li><strong>מי אתם ומה מותר להגיד.</strong> מוצרים, קהל, טון, ומה אסור להבטיח.</li><li><strong>מה עבד עד עכשיו.</strong> נתונים מהפוסטים הקודמים, לא תחושות.</li><li><strong>מה קורה החודש.</strong> השקות, מבצעים, חגים וימים שבהם אתם לא מפרסמים.</li></ul>
+<p>את הראשון שמים בפרויקט. את השני מעלים כקובץ. את השלישי כותבים בעצמכם.</p>
+<h2 id="h-2">ההכנה: פרויקט, קובץ מותג וקובץ אירועים</h2>
+<p>כדי לא להסביר את העסק מחדש בכל שיחה, פותחים פרויקט. לפי מרכז העזרה של Claude (<a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">מקור</a>):</p>
+<ol><li>בצד שמאל לוחצים <strong>Projects</strong> (או נכנסים ל-claude.ai/projects), ואז <strong>New Project</strong> בפינה הימנית העליונה.</li><li>נותנים שם, למשל &quot;תוכן לרשתות&quot;. השם והתיאור לא נראים לקלוד.</li><li>מעלים לידע של הפרויקט את קובץ המותג.</li><li>לוחצים <strong>Set project instructions</strong>, כותבים את ההוראות ולוחצים <strong>Save instructions</strong>.</li></ol>
+<p>חשוב לדעת: שיחות באותו פרויקט לא רואות אחת את השנייה. מה שקלוד צריך בכל שיחה חייב להיות בידע של הפרויקט או בהוראות.</p>
+<p>הדוגמה כאן היא חנות אונליין דמיונית לתה צמחים, &quot;עלה ירוק&quot;. קובץ המותג שלה:</p>
+<div class="code"><span class="lbl">מותג.txt</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>מותג: עלה ירוק. חנות אונליין לתערובות תה צמחים, נשלחות מישראל.
+קהל: בני 25 עד 50, שותים תה בבית ובעבודה, קונים גם מתנות.
+פנייה: גוף שני רבים. טון: רגוע, מעשי, בלי סימני קריאה.
+רשתות: אינסטגרם (פיד וסטוריז), פייסבוק.
+
+עמודי תוכן:
+1. איך מכינים (חליטה, כמויות, טמפרטורה)
+2. מאחורי הקלעים (אריזה, בחירת צמחים)
+3. מוצר ומבצע
+4. לקוחות (תמונות ששלחו, בהסכמתם)
+
+עובדות שמותר להשתמש בהן:
+- משלוח חינם בהזמנה מעל 200 ש&quot;ח.
+- תערובת חדשה &quot;ערב שקט&quot; עולה לאתר ב-10 בפברואר.
+- אין פרסום בשבת.
+
+אסור לכתוב:
+- כל טענה רפואית (מרגיע, מרפא, מוריד לחץ)
+- מבצע, תאריך או מחיר שלא מופיעים ברשימת העובדות</code></pre></div>
+<p>והוראות הפרויקט:</p>
+<div class="code"><span class="lbl">הוראות פרויקט</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>אתה מתכנן תוכן לרשתות של &quot;עלה ירוק&quot;.
+השתמש רק בעובדות שבמותג.txt ובקבצים שאני מעלה. אם חסרה עובדה, שאל אותי.
+כשאני מעלה נתונים, הסתמך רק על המספרים שבקובץ ואל תשלים מספרים חסרים.
+כל רעיון לפוסט חייב להשתייך לאחד מעמודי התוכן.</code></pre></div>
+<p>שימו לב לשורה על טענות רפואיות. עמוד שיטות העבודה ממליץ להסביר לקלוד את הסיבה שמאחורי הוראה, ולכתוב מה כן לעשות במקום מה לא לעשות. אם יש לכם סיבה, כתבו אותה ליד הכלל.</p>
+<h2 id="h-3">לוח תוכן עם קלוד: דוגמה מלאה לחודש פברואר</h2>
+<p><strong>שלב 1: ניתוח מה עבד.</strong> מייצאים מכלי הניתוח של הרשת או מכלי התזמון קובץ CSV או אקסל של הפוסטים מהחודשיים האחרונים, עם עמודות כמו תאריך, סוג פוסט, טקסט, חשיפות, שמירות ותגובות. לפי מרכז העזרה אפשר להעלות לשיחה קובצי CSV ו-XLSX, עד 20 קבצים בשיחה. כדי להעלות XLSX צריך קודם להפעיל את יצירת הקבצים בהגדרות (<a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">מקור</a>). פותחים שיחה חדשה בפרויקט, מעלים את הקובץ ושולחים:</p>
+<div class="code"><span class="lbl">שלב 1</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>מצורף ייצוא של הפוסטים שלנו מהחודשיים האחרונים.
+1. שייך כל פוסט לאחד מעמודי התוכן במותג.txt.
+2. תן טבלה: עמוד תוכן | מספר פוסטים | ממוצע חשיפות | ממוצע שמירות | ממוצע תגובות.
+3. תן את 5 הפוסטים עם הכי הרבה שמירות, ובמשפט אחד מה משותף להם.
+השתמש רק במספרים שבקובץ. אם עמודה חסרה, כתוב שהיא חסרה ואל תעריך.</code></pre></div>
+<p><strong>איך בודקים:</strong> בוחרים שורה אחת בטבלה של קלוד ומחשבים אותה באקסל שלכם. אם המספרים לא תואמים, מבקשים מקלוד להראות איך חישב.</p>
+<p><strong>שלב 2: מבנה לפני תוכן.</strong> אחרי הניתוח מבקשים תוכנית, עדיין בלי פוסטים:</p>
+<div class="code"><span class="lbl">שלב 2</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>על סמך הניתוח, הצע מבנה לפברואר 2027:
+כמה פוסטים בשבוע בכל רשת, מה החלוקה בין עמודי התוכן, ובאילו ימים.
+כללים: אין פרסום בשבת. סביב 10 בפברואר (השקת &quot;ערב שקט&quot;) ריכוז של פוסטים מעמוד &quot;מוצר ומבצע&quot;.
+14 בפברואר הוא ולנטיין, מותר להזכיר אותו כרעיון למתנה.
+הסבר בשורה אחת כל החלטה, עם הנתון מהניתוח שעליו היא מבוססת.</code></pre></div>
+<p>זה הרגע לתקן כיוון. למשל: &quot;שלושה פוסטים בשבוע בפייסבוק זה יותר ממה שאני מספיק, תוריד לשניים&quot;. תיקון כאן עולה משפט. תיקון אחרי לוח מלא עולה סבב שלם.</p>
+<p><strong>שלב 3: הקובץ עצמו.</strong> קלוד יכול ליצור קובצי Excel, Word, PowerPoint ו-PDF. מפעילים את זה ב-<strong>Settings</strong> תחת <strong>Capabilities</strong>, באפשרות <strong>Code execution and file creation</strong> (בממשק החדש היא נקראת <strong>Create and edit files</strong>). לפי מרכז העזרה זה זמין גם בחשבון החינמי, ויצירת קבצים צורכת יותר ממגבלת השימוש מאשר שיחה רגילה (<a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">מקור</a>).</p>
+<div class="code"><span class="lbl">שלב 3</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>המבנה מאושר. צור קובץ אקסל בשם &quot;לוח-תוכן-פברואר-2027.xlsx&quot; עם העמודות:
+תאריך | יום | רשת | פורמט | עמוד תוכן | נושא | משפט פתיחה | קריאה לפעולה | מה צריך לצלם | סטטוס
+בעמודת סטטוס כתוב &quot;טיוטה&quot; בכל השורות.
+בגיליון שני תן סיכום: מספר פוסטים לפי עמוד תוכן ולפי רשת.</code></pre></div>
+<p><strong>שלב 4: בדיקה.</strong> בשיחה חדשה באותו פרויקט מעלים את הקובץ שקיבלתם ושולחים:</p>
+<div class="code"><span class="lbl">שלב 4</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>אתה עורך קפדני. בדוק את הקובץ המצורף ותן טבלה: שורה | בעיה | תיקון מוצע.
+בדוק בחישוב ולא בהערכה: אין תאריך שנופל בשבת, כל התאריכים בפברואר 2027, ואין יום עם יותר משני פוסטים.
+בדוק בטקסט: אין טענה רפואית, אין מבצע או מחיר שלא מופיעים במותג.txt, וכל שורה משויכת לעמוד תוכן קיים.
+אם הכול תקין, כתוב &quot;לא נמצאו בעיות&quot; ואל תמציא הערות.</code></pre></div>
+<p>למה בשיחה חדשה? כדי שהבדיקה תתבסס רק על הקובץ ועל קובץ המותג, ולא על התיקונים שהצטברו בשיחה הקודמת.</p>
+<p><strong>איך יודעים שזה עבד:</strong> בגיליון הסיכום החלוקה בין עמודי התוכן תואמת את המבנה שאישרתם. שבוע ההשקה מלא יותר מהשאר. אין שורה בשבת. אין בטקסט &quot;מרגיע&quot; או מבצע שלא קיים. ואם תקראו את משפטי הפתיחה ברצף, הם נשמעים כמו החנות שלכם.</p>
+<p><strong>שלב 5: טקסטים לשבוע הראשון.</strong> לא כותבים את כל החודש מראש. מבקשים רק את השבוע הקרוב:</p>
+<div class="code"><span class="lbl">שלב 5</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>כתוב את הטקסטים המלאים לפוסטים של 1 עד 7 בפברואר מתוך הלוח.
+לכל פוסט: טקסט, 3 עד 5 האשטגים, ותיאור קצר לצלם או למעצב.
+אינסטגרם עד 120 מילים, פייסבוק עד 80 מילים.</code></pre></div>
+<p>כך אפשר לשלב בשבוע השני את מה שלמדתם מהשבוע הראשון.</p>
+<h2 id="h-4">הסבב החודשי: איך הלוח משתפר מחודש לחודש</h2>
+<p>הערך האמיתי מגיע בחודש השני. בסוף פברואר מייצאים שוב את הנתונים, מעלים אותם לשיחה חדשה בפרויקט, ומבקשים השוואה:</p>
+<div class="code"><span class="lbl">סבב חודשי</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>מצורפים הלוח של פברואר וייצוא התוצאות.
+השווה בין מה שתכננו לבין מה שקרה: אילו עמודי תוכן עברו את הממוצע של החודשיים הקודמים ואילו לא.
+הצע 3 שינויים ללוח של מרץ, וכל שינוי עם הנתון שמצדיק אותו.</code></pre></div>
+<p>כדאי לשמור בידע של הפרויקט קובץ קצר בשם &quot;מה-למדנו.txt&quot; ולעדכן אותו כל חודש בשלוש או ארבע שורות. כך כל שיחה חדשה מתחילה עם הלקחים, גם בלי לראות את השיחות הקודמות.</p>
+<h2 id="h-5">טעויות נפוצות, ואיך מתקנים אותן</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>מה קורה</th><th>למה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה קורה">הלוח גנרי ומתאים לכל עסק</td><td data-l="למה">לא הועלו נתונים ולא הוגדרו עמודי תוכן</td><td data-l="מה עושים">מתחילים מקובץ מותג וניתוח, כמו בשלבים 1 ו-2</td></tr><tr><td data-l="מה קורה">קלוד ממציא מבצע או מועד</td><td data-l="למה">אין רשימת עובדות סגורה</td><td data-l="מה עושים">כותבים בהוראות &quot;רק עובדות ממותג.txt, ואם חסר, שאל&quot;</td></tr><tr><td data-l="מה קורה">המספרים בניתוח לא תואמים לאקסל</td><td data-l="למה">שמות עמודות לא ברורים או נתונים חסרים</td><td data-l="מה עושים">מבקשים מקלוד לפרט את החישוב, ובודקים שורה אחת בעצמכם</td></tr><tr><td data-l="מה קורה">אין אפשרות לקבל קובץ אקסל</td><td data-l="למה">יצירת קבצים כבויה, או חסומה בארגון</td><td data-l="מה עושים">מפעילים ב-Settings תחת Capabilities. בחשבון Team או Enterprise רק בעלי הארגון יכולים להפעיל</td></tr><tr><td data-l="מה קורה">בשיחה חדשה קלוד &quot;שכח&quot; את הלקחים</td><td data-l="למה">שיחות בפרויקט לא חולקות הקשר</td><td data-l="מה עושים">שומרים את הלקחים בקובץ בידע של הפרויקט</td></tr><tr><td data-l="מה קורה">שלושים פוסטים שנשמעים אותו דבר</td><td data-l="למה">נכתבו בבת אחת בלי דוגמאות</td><td data-l="מה עושים">כותבים שבוע בכל פעם, ומעלים לפרויקט 3 עד 5 פוסטים קודמים שאהבתם</td></tr></tbody></table></div>
+<h2 id="h-6">מה קלוד לא יעשה בשבילכם</h2>
+<ul><li><strong>הוא לא מפרסם ולא מתזמן</strong> בשיחה רגילה. הלוח הוא תוכנית. את התזמון עושים בכלי שלכם.</li><li><strong>הוא לא רואה את החשבונות שלכם.</strong> בלי ייצוא נתונים, ההמלצות שלו מבוססות על הנחות כלליות.</li><li><strong>הוא לא אחראי ללוח השנה.</strong> תאריכי חגים, מבצעים והשקות כותבים בעצמכם, וקלוד רק משבץ אותם.</li><li><strong>הוא לא מצלם.</strong> עמודת &quot;מה צריך לצלם&quot; היא בריף. את התמונות והסרטונים מכינים אתם או המעצב.</li><li><strong>הוא לא מחליף אישור אחרון.</strong> את מה שעולה לרשת הקהל רואה מיד, ותיקון אחרי פרסום תמיד מביך יותר מבדיקה לפני.</li></ul>
+<p>רוצים לכתוב גם את המודעות? במדריך <a href="/blog/claude-meta-ads/">מודעות פייסבוק עם קלוד</a> יש תהליך דומה לזוויות ולקופי. ולעבודה עם קובצי נתונים, ראו את המדריך <a href="/blog/claude-excel/">קלוד ואקסל</a>.</p>
+<h2 id="h-7">מקורות רשמיים</h2>
+<p>העובדות על קלוד בפוסט נבדקו מול העמודים האלה ב-29 בדצמבר 2026:</p>
+<ul><li><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices" target="_blank" rel="noopener">שיטות עבודה מומלצות לכתיבת פרומפטים</a></li><li><a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" target="_blank" rel="noopener">יצירה וניהול של פרויקטים</a></li><li><a href="https://support.claude.com/en/articles/8241126-upload-files-to-claude" target="_blank" rel="noopener">העלאת קבצים לקלוד</a></li><li><a href="https://support.claude.com/en/articles/12111783-create-and-edit-files-with-claude" target="_blank" rel="noopener">יצירה ועריכה של קבצים</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener">עמוד המחירים הרשמי</a></li></ul>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>קלוד יכול לפרסם ולתזמן את הפוסטים ברשתות בשבילי?</summary><p>בשיחה רגילה ב-claude.ai קלוד בונה את התוכנית וכותב את הטקסטים. את הפרסום והתזמון עושים בכלי התזמון שלכם או ישירות ברשת. הקובץ שקלוד מייצר נועד לשמש בסיס לעבודה הזו, לא להחליף אותה.</p></details><details><summary>צריך מנוי בתשלום כדי לבנות לוח תוכן עם קלוד?</summary><p>לא בהכרח. לפי מרכז העזרה, פרויקטים זמינים גם בחשבון החינמי (עד חמישה פרויקטים), ויצירת קבצים כמו אקסל זמינה גם בו. מנוי בתשלום נותן יותר שימוש. את הפירוט העדכני בודקים בעמוד המחירים הרשמי.</p></details><details><summary>קלוד יודע מתי חגים ומועדים בלוח השנה העברי?</summary><p>אל תסמכו עליו בזה. כתבו בעצמכם בקובץ האירועים את התאריכים של החגים והמבצעים שחשובים לכם, ובקשו מקלוד להשתמש רק בהם. כך גם קל לבדוק שהלוח לא כולל מועד שגוי.</p></details><details><summary>מה עושים אם אין לי נתונים מפוסטים קודמים?</summary><p>מתחילים בלי ניתוח: נותנים לקלוד את קובץ המותג, את עמודי התוכן ואת המועדים של החודש, ובונים לוח ראשון. אחרי חודש של פרסום מייצאים את התוצאות ומתחילים את הסבב הבא מהנתונים.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-customer-service/"><span class="k">שימושים</span><h3>שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות</h3><p>איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.</p><span class="v"><time datetime="2026-12-28">28 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-files/"><span class="k">יסודות</span><h3>העלאת קבצים לקלוד: אילו קבצים נתמכים, מגבלות ואיך מנסחים בקשה</h3><p>העלאת קבצים לקלוד בפועל: אילו סוגי קבצים נתמכים, מגבלות גודל ועמודים, מה קלוד רואה ב-PDF ובתמונה, ודוגמה מלאה לבדיקת חשבונית ספק מול הזמנה.</p><span class="v"><time datetime="2026-12-27">27 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-limits/"><span class="k">יסודות</span><h3>מגבלות שימוש בקלוד: למה נגמר לכם, איך בודקים ואיך עובדים חכם</h3><p>מגבלות שימוש בקלוד: מה זה חלון 5 השעות והמגבלה השבועית, איפה רואים כמה נשאר, מה צורך הכי הרבה, ואיך עסק עושה יותר עבודה באותה מכסה.</p><span class="v"><time datetime="2026-12-26">26 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="לוח תוכן עם קלוד">
+    <label class="vh" for="em-לוח תוכן עם קלוד">כתובת מייל</label>
+    <input id="em-לוח תוכן עם קלוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=my87a7a4" defer></script>
+</body>
+</html>
