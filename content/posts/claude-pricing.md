@@ -176,4 +176,6 @@ claude auth login
 - [שימוש בקלוד קוד עם מנוי Pro, Max או Ultra](https://support.claude.com/en/articles/11145838-use-claude-code-with-your-pro-max-or-ultra-plan)
 - [קרדיטי API חודשיים ב-Max, Ultra ו-Team](https://support.claude.com/en/articles/17154008-monthly-api-credits-for-max-ultra-and-team-plans)
 
+אחרי שבחרתם תוכנית, [המדריך המלא לקלוד](/claude/) מסביר איך להקים פרויקט לעסק ומה כדאי להעביר לקלוד כבר בשבוע הראשון.
+
 רוצים להמשיך? כל [המדריכים באתר](/guides/) נכתבים באותה שיטה, ולצוותים שרוצים ללמוד לעבוד עם קלוד יחד יש גם [סדנאות](/workshops/).
