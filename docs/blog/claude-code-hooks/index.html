@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק | קלוד בקליק</title>
+<meta name="description" content="מה זה hooks בקלוד קוד, איפה מגדירים אותם, ושתי דוגמאות לבעל עסק: התראה כשקלוד מחכה לכם, וחסימת עריכה של קובץ המחירים. כולל תקלות נפוצות.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-code-hooks/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק | קלוד בקליק">
+<meta property="og:description" content="מה זה hooks בקלוד קוד, איפה מגדירים אותם, ושתי דוגמאות לבעל עסק: התראה כשקלוד מחכה לכם, וחסימת עריכה של קובץ המחירים. כולל תקלות נפוצות.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-code-hooks/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=myb25ttw">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק","item":"https://klod.ez-commerce.net/blog/claude-code-hooks/"}]},{"@type":"BlogPosting","headline":"hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק","description":"מה זה hooks בקלוד קוד, איפה מגדירים אותם, ושתי דוגמאות לבעל עסק: התראה כשקלוד מחכה לכם, וחסימת עריכה של קובץ המחירים. כולל תקלות נפוצות.","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-code-hooks/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"hooks בקלוד קוד","wordCount":1436,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה זה hooks בקלוד קוד?","acceptedAnswer":{"@type":"Answer","text":"פקודות שאתם מגדירים בקובץ ההגדרות, וקלוד קוד מריץ אותן לבד ברגעים קבועים: לפני שהוא משתמש בכלי, אחרי עריכת קובץ, כשהוא מחכה לאישור שלכם או כשהוא מסיים לענות. ההבדל מהוראה רגילה הוא שה-hook רץ בכל פעם, ולא תלוי בזה שקלוד יזכור."}},{"@type":"Question","name":"איפה מגדירים hooks?","acceptedAnswer":{"@type":"Answer","text":"בקובץ settings.json, בתוך מפתח בשם hooks. בקובץ ~/.claude/settings.json הם חלים על כל הפרויקטים שלכם, ובקובץ .claude/settings.json שבתיקיית הפרויקט הם חלים רק על הפרויקט. הפקודה /hooks מציגה את כל מה שמוגדר, אבל רק לקריאה."}},{"@type":"Question","name":"צריך לדעת לתכנת כדי להגדיר hook?","acceptedAnswer":{"@type":"Answer","text":"לא בהכרח. התיעוד הרשמי מציין שאפשר לתאר לקלוד קוד במילים מה אתם רוצים, והוא יכתוב את ה-hook. מה שכן צריך: לקרוא את מה שהוא כתב, להבין בערך מה הפקודה עושה, ולבדוק שהיא עובדת לפני שסומכים עליה."}},{"@type":"Question","name":"מה ההבדל בין hook לבין CLAUDE.md?","acceptedAnswer":{"@type":"Answer","text":"CLAUDE.md הוא הנחיה: קלוד קורא אותו ומשתדל לעמוד בו. hook הוא פקודה שרצה בכל פעם שהאירוע קורה, וחלק מה-hooks יכולים גם לחסום פעולה. כלל שאסור לעבור עליו מגדירים ב-hook או בהרשאות, ולא רק ב-CLAUDE.md."}},{"@type":"Question","name":"איך מכבים hooks זמנית?","acceptedAnswer":{"@type":"Answer","text":"מוסיפים לקובץ ההגדרות את השורה \"disableAllHooks\": true. אין דרך לכבות hook אחד ולהשאיר אותו בהגדרות, ולכן כדי להסיר hook מסוים מוחקים את הרשומה שלו מהקובץ."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק</h1>
+  <p class="lede">מה זה hooks בקלוד קוד, איפה מגדירים אותם, ושתי דוגמאות לבעל עסק: התראה כשקלוד מחכה לכם, וחסימת עריכה של קובץ המחירים. כולל תקלות נפוצות.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2026-12-31">31 בדצמבר 2026</time> · 7 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">מה זה hooks בקלוד קוד, במילים פשוטות</a></li><li><a href="#h-2">האירועים שבעל עסק צריך להכיר</a></li><li><a href="#h-3">איפה מגדירים hooks בקלוד קוד</a></li><li><a href="#h-4">דוגמה 1: התראה כשקלוד קוד מחכה לכם</a></li><li><a href="#h-5">דוגמה 2: חסימת עריכה של קובץ המחירים</a></li><li><a href="#h-6">תקלות נפוצות, ואיך פותרים אותן</a></li><li><a href="#h-7">בטיחות ומגבלות של hooks</a></li><li><a href="#h-8">איך מכבים או מסירים hook</a></li><li><a href="#h-9">מה הלאה</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>hooks בקלוד קוד (Claude Code hooks) הם פקודות שאתם מגדירים פעם אחת בקובץ <code dir="ltr">settings.json</code>, וקלוד קוד מריץ אותן לבד ברגעים קבועים: לפני שימוש בכלי, אחרי עריכת קובץ, כשהוא מחכה לאישור שלכם או כשהוא מסיים. הם שימושיים בעיקר לשני דברים: לקבל התראה כשקלוד צריך אתכם, ולחסום פעולות שאסור שיקרו, כמו עריכה של קובץ המחירים.</p></aside>
+<p>כשמגדירים כלל ב-CLAUDE.md, קלוד משתדל לעמוד בו, אבל זו הנחיה ולא נעילה. hooks בקלוד קוד עובדים אחרת: התיעוד הרשמי מתאר אותם כ&quot;שליטה דטרמיניסטית&quot;, כלומר הפעולה קורית בכל פעם שהאירוע קורה, ולא כי המודל החליט להריץ אותה. רוב המדריכים ברשת על hooks נכתבו למתכנתים ועוסקים בעיצוב קוד והרצת בדיקות. כאן נבנה שני hooks שמתאימים לבעל עסק או למוכר אונליין, נבדוק שהם עובדים, ונעבור על מה שהם לא יודעים לעשות.</p>
+<h2 id="h-1">מה זה hooks בקלוד קוד, במילים פשוטות</h2>
+<p>תחשבו על hook כעל כלל &quot;כש... אז...&quot;. כשקלוד קוד מגיע לרגע מסוים, הוא בודק אם הגדרתם hook לרגע הזה, ואם כן, מריץ אותו. כל hook מורכב משלושה חלקים:</p>
+<ul><li><strong>אירוע (event):</strong> הרגע שבו ה-hook רץ.</li><li><strong>מסנן (matcher):</strong> מצמצם את ה-hook למקרים מסוימים. למשל <code dir="ltr">Edit|Write</code> אומר &quot;רק כשקלוד עורך או כותב קובץ&quot;. בלי מסנן, ה-hook רץ בכל פעם שהאירוע קורה.</li><li><strong>פעולה:</strong> ברוב המקרים פקודת מעטפת (<code dir="ltr">&quot;type&quot;: &quot;command&quot;</code>). יש גם סוגים נוספים: שליחת הנתונים לכתובת אינטרנט (<code dir="ltr">http</code>), ובדיקה על ידי מודל של Claude (<code dir="ltr">prompt</code> או <code dir="ltr">agent</code>), להחלטות שדורשות שיקול דעת.</li></ul>
+<p>ה-hook מקבל מקלוד קוד את פרטי האירוע בפורמט JSON, למשל איזה כלי עומד לרוץ ועל איזה קובץ, ומחזיר תשובה דרך קוד היציאה שלו. <strong>קוד יציאה 0</strong> אומר &quot;אין לי התנגדות&quot;, והפעולה ממשיכה בתהליך ההרשאות הרגיל. <strong>קוד יציאה 2</strong> אומר &quot;לחסום&quot;. באירועים שאפשר לחסום בהם, ההודעה שה-hook כתב חוזרת לקלוד, כדי שיבין למה נעצר וישנה כיוון.</p>
+<h2 id="h-2">האירועים שבעל עסק צריך להכיר</h2>
+<p>ברשימה הרשמית יש עשרות אירועים. להתחלה מספיקים חמישה:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>אירוע</th><th>מתי הוא רץ</th><th>שימוש לדוגמה</th></tr></thead><tbody><tr><td data-l="אירוע"><code dir="ltr">Notification</code></td><td data-l="מתי הוא רץ">כשקלוד מחכה לקלט או לאישור שלכם</td><td data-l="שימוש לדוגמה">התראה על המסך, כדי לא לשבת מול הטרמינל</td></tr><tr><td data-l="אירוע"><code dir="ltr">PreToolUse</code></td><td data-l="מתי הוא רץ">לפני שקלוד משתמש בכלי. יכול לחסום</td><td data-l="שימוש לדוגמה">חסימת עריכה של קובץ רגיש</td></tr><tr><td data-l="אירוע"><code dir="ltr">PostToolUse</code></td><td data-l="מתי הוא רץ">אחרי שכלי הצליח</td><td data-l="שימוש לדוגמה">רישום של כל פקודה שרצה, לקובץ לוג</td></tr><tr><td data-l="אירוע"><code dir="ltr">Stop</code></td><td data-l="מתי הוא רץ">כשקלוד מסיים לענות</td><td data-l="שימוש לדוגמה">בדיקה שהמשימה באמת הושלמה</td></tr><tr><td data-l="אירוע"><code dir="ltr">SessionStart</code></td><td data-l="מתי הוא רץ">כשסשן מתחיל או ממשיך</td><td data-l="שימוש לדוגמה">הוספת תזכורת קבועה להקשר, למשל אחרי <code dir="ltr">/compact</code></td></tr></tbody></table></div>
+<p>שימו לב להבדל בין <code dir="ltr">PreToolUse</code> ל-<code dir="ltr">PostToolUse</code>: רק הראשון יכול לעצור פעולה. התיעוד מדגיש ש-hook מסוג <code dir="ltr">PostToolUse</code> לא יכול לבטל פעולה, כי הכלי כבר רץ.</p>
+<h2 id="h-3">איפה מגדירים hooks בקלוד קוד</h2>
+<p>hooks נכתבים בקובץ הגדרות בפורמט JSON, בתוך מפתח אחד בשם <code dir="ltr">hooks</code>. המיקום של הקובץ קובע על מה ה-hook חל:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>קובץ</th><th>על מה הוא חל</th><th>משותף לצוות?</th></tr></thead><tbody><tr><td data-l="קובץ"><code dir="ltr">~/.claude/settings.json</code></td><td data-l="על מה הוא חל">כל הפרויקטים שלכם</td><td data-l="משותף לצוות?">לא, רק במחשב שלכם</td></tr><tr><td data-l="קובץ"><code dir="ltr">.claude/settings.json</code></td><td data-l="על מה הוא חל">פרויקט אחד</td><td data-l="משותף לצוות?">כן, אפשר לשמור אותו ב-Git</td></tr><tr><td data-l="קובץ"><code dir="ltr">.claude/settings.local.json</code></td><td data-l="על מה הוא חל">פרויקט אחד</td><td data-l="משותף לצוות?">לא</td></tr></tbody></table></div>
+<p>כדי לראות מה מוגדר, כותבים בתוך קלוד קוד <code dir="ltr">/hooks</code>. הפקודה פותחת רשימה של כל ה-hooks לפי אירוע, ומראה בדיוק מה כל אחד מריץ ומאיזה קובץ הוא הגיע. הרשימה היא לקריאה בלבד: משנים hooks בעריכת הקובץ, או מבקשים מקלוד לערוך אותו. לפי התיעוד, שינוי בקובץ בזמן שקלוד קוד פתוח בדרך כלל נקלט לבד. אם לא, מפעילים סשן מחדש.</p>
+<h2 id="h-4">דוגמה 1: התראה כשקלוד קוד מחכה לכם</h2>
+<p>זה ה-hook הראשון שהתיעוד הרשמי עצמו מלמד, ובצדק: נותנים לקלוד משימה, עוברים למייל, ומקבלים התראה כשהוא צריך אישור במקום לבדוק את הטרמינל כל דקה.</p>
+<p>פותחים את הקובץ <code dir="ltr">~/.claude/settings.json</code> (אם הוא לא קיים, יוצרים אותו) ומוסיפים את הבלוק לפי המחשב. ב-Mac:</p>
+<div class="code"><span class="lbl">~/.claude/settings.json (Mac)</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;osascript -e 'display notification \&quot;Claude Code needs your attention\&quot; with title \&quot;Claude Code\&quot;'&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<p>ב-Windows, הפקודה מהתיעוד פותחת חלון הודעה:</p>
+<div class="code"><span class="lbl">~/.claude/settings.json (Windows)</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>{
+  &quot;hooks&quot;: {
+    &quot;Notification&quot;: [
+      {
+        &quot;matcher&quot;: &quot;&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;powershell.exe -Command \&quot;[System.Reflection.Assembly]::LoadWithPartialName('System.Windows.Forms'); [System.Windows.Forms.MessageBox]::Show('Claude Code needs your attention', 'Claude Code')\&quot;&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<p>אם כבר יש בקובץ מפתח <code dir="ltr">hooks</code>, לא מחליפים אותו. מוסיפים את <code dir="ltr">Notification</code> כמפתח נוסף בתוכו, לצד האירועים שכבר שם.</p>
+<p><strong>איך בודקים:</strong> כותבים <code dir="ltr">/hooks</code> ומוודאים שה-hook מופיע תחת <code dir="ltr">Notification</code>. לוחצים Esc, ואז Shift+Tab עד שמופיע <code dir="ltr">manual mode on</code>. מבקשים מקלוד משהו שדורש אישור, למשל ליצור קובץ, ועוברים לחלון אחר. לפי התיעוד, ההתראה על בקשת אישור נשלחת אחרי שהבקשה ממתינה כשש שניות.</p>
+<p>מסנן ריק (<code dir="ltr">&quot;&quot;</code>) מפעיל את ה-hook על כל סוגי ההתראות. כדי לקבל התראה רק על בקשות אישור, כותבים במסנן <code dir="ltr">permission_prompt</code>.</p>
+<h2 id="h-5">דוגמה 2: חסימת עריכה של קובץ המחירים</h2>
+<p>זו הדוגמה המרכזית במדריך, והיא מראה בדיוק מה hook נותן מעבר ל-CLAUDE.md. נניח שיש לכם תיקייה עם קובץ <code dir="ltr">prices.csv</code> שמסונכרן לחנות, וקובץ <code dir="ltr">.env</code> עם מפתחות. אתם רוצים שקלוד יוכל לקרוא אותם, אבל לא לערוך אותם דרך כלי העריכה שלו.</p>
+<p><strong>שלב 1: מבקשים מקלוד לבנות את ה-hook.</strong> התיעוד מציין שאפשר פשוט לתאר לו מה רוצים. פותחים את קלוד קוד בתיקיית הפרויקט, עוברים למצב תכנון (Shift+Tab עד <code dir="ltr">plan mode on</code>), ושולחים:</p>
+<div class="code"><span class="lbl">בקשה לקלוד קוד</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>אני רוצה hook בקלוד קוד שחוסם עריכה של הקבצים prices.csv ו-.env בפרויקט הזה.
+- אירוע PreToolUse, עם matcher של Edit|Write
+- סקריפט בקובץ .claude/hooks/protect-files.sh, שנרשם ב-.claude/settings.json של הפרויקט
+- אם הקובץ שקלוד מנסה לערוך הוא אחד מהשניים: לכתוב ל-stderr הודעה בעברית &quot;הקובץ הזה מוגן, תציג לי את השינוי בטבלה ותחכה לאישור&quot; ולצאת עם קוד 2
+- בכל מקרה אחר לצאת עם קוד 0
+- אם הסקריפט צריך jq, תבדוק קודם אם הוא מותקן אצלי, ואם לא, תציע חלופה
+תציג תוכנית, ואחרי האישור תראה לי את התוכן המלא של שני הקבצים.</code></pre></div>
+<p>קלוד יציג תוכנית. כשמאשרים, בוחרים <strong>Yes, manually approve edits</strong>, כדי שימשיך לבקש אישור על כל שינוי.</p>
+<p><strong>שלב 2: קוראים מה הוא כתב.</strong> הקובץ <code dir="ltr">.claude/settings.json</code> צריך להיראות בערך כך. זה המבנה מהדוגמה הרשמית:</p>
+<div class="code"><span class="lbl">.claude/settings.json</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>{
+  &quot;hooks&quot;: {
+    &quot;PreToolUse&quot;: [
+      {
+        &quot;matcher&quot;: &quot;Edit|Write&quot;,
+        &quot;hooks&quot;: [
+          {
+            &quot;type&quot;: &quot;command&quot;,
+            &quot;command&quot;: &quot;\&quot;$CLAUDE_PROJECT_DIR\&quot;/.claude/hooks/protect-files.sh&quot;
+          }
+        ]
+      }
+    ]
+  }
+}</code></pre></div>
+<p>ב-Mac וב-Linux הסקריפט חייב הרשאת הרצה. אם קלוד לא עשה את זה, מריצים בטרמינל:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>chmod +x .claude/hooks/protect-files.sh</code></pre></div>
+<p><strong>שלב 3: בודקים את הסקריפט לבד, לפני שסומכים עליו.</strong> התיעוד ממליץ להזין לסקריפט קלט לדוגמה ולבדוק את קוד היציאה. אפשר לבקש את זה מקלוד:</p>
+<div class="code"><span class="lbl">בדיקה</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תריץ את protect-files.sh פעמיים עם קלט JSON לדוגמה: פעם עם file_path של prices.csv ופעם עם file_path של notes.txt. תראה לי את קוד היציאה ואת ההודעה בכל אחת מהפעמים.</code></pre></div>
+<p>התוצאה הנכונה: קוד 2 והודעת החסימה עבור <code dir="ltr">prices.csv</code>, וקוד 0 בלי הודעה עבור <code dir="ltr">notes.txt</code>.</p>
+<p><strong>שלב 4: בודקים בשימוש אמיתי.</strong> כותבים <code dir="ltr">/hooks</code> ומוודאים שה-hook מופיע תחת <code dir="ltr">PreToolUse</code>. אחר כך מבקשים מקלוד: &quot;תעלה ב-5% את כל המחירים ב-prices.csv&quot;. העריכה צריכה להיחסם לפני שהיא קורית, וקלוד אמור לקבל את ההודעה שלכם ולהציג טבלה במקום לערוך.</p>
+<p><strong>שלב 5: מה ה-hook הזה לא חוסם.</strong> התיעוד אומר במפורש שקלוד עדיין יכול לשנות קבצים מוגנים דרך פקודות מעטפת. ה-hook שבנינו בודק רק את הכלים <code dir="ltr">Edit</code> ו-<code dir="ltr">Write</code>. לשכבה נוספת, מוסיפים כלל <code dir="ltr">deny</code> בהרשאות, למשל <code dir="ltr">Edit(/prices.csv)</code> תחת <code dir="ltr">permissions.deny</code> באותו קובץ. ולמי שצריך הגנה רחבה יותר, התיעוד מפנה להגדרת ה-sandbox. בכל מקרה, על קובץ חשוב באמת שומרים עותק גיבוי.</p>
+<h2 id="h-6">תקלות נפוצות, ואיך פותרים אותן</h2>
+<p>הפתרונות בטבלה לקוחים מפרק פתרון התקלות במדריך ה-hooks הרשמי:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>מה רואים</th><th>הסיבה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה רואים">ה-hook לא רץ בכלל</td><td data-l="הסיבה">המסנן לא תואם, או שבחרתם אירוע לא נכון</td><td data-l="מה עושים">בודקים ב-<code dir="ltr">/hooks</code> שה-hook מופיע תחת האירוע הנכון. המסננים רגישים לאותיות גדולות וקטנות: <code dir="ltr">edit</code> לא יתפוס את <code dir="ltr">Edit</code></td></tr><tr><td data-l="מה רואים"><code dir="ltr">/hooks</code> לא מציג את מה שהוספתם</td><td data-l="הסיבה">JSON לא תקין או קובץ במיקום הלא נכון</td><td data-l="מה עושים">מוודאים שאין פסיק מיותר בסוף רשימה ואין הערות בקובץ. אם עדיין לא מופיע, מפעילים סשן מחדש</td></tr><tr><td data-l="מה רואים">הודעה בנוסח <code dir="ltr">PreToolUse:Edit hook error</code></td><td data-l="הסיבה">הסקריפט נכשל ויצא עם קוד שאינו 0 או 2</td><td data-l="מה עושים">מריצים את הסקריפט ידנית עם קלט לדוגמה ובודקים את קוד היציאה</td></tr><tr><td data-l="מה רואים"><code dir="ltr">command not found</code></td><td data-l="הסיבה">הנתיב לסקריפט לא נמצא</td><td data-l="מה עושים">משתמשים בנתיב מלא או ב-<code dir="ltr">$CLAUDE_PROJECT_DIR</code>, כמו בדוגמה</td></tr><tr><td data-l="מה רואים"><code dir="ltr">jq: command not found</code></td><td data-l="הסיבה">הכלי jq לא מותקן</td><td data-l="מה עושים">מתקינים jq, או מבקשים מקלוד לכתוב את הסקריפט ב-Python או ב-Node.js</td></tr><tr><td data-l="מה רואים">בתפריט <code dir="ltr">/hooks</code> מופיע <code dir="ltr">Only hooks from managed settings run here</code></td><td data-l="הסיבה">הארגון שלכם מאפשר רק hooks שהוגדרו על ידי המנהלים</td><td data-l="מה עושים">פונים למי שמנהל את החשבון הארגוני</td></tr></tbody></table></div>
+<p>עוד טעות שכיחה: מסנן רחב מדי. hook שמאשר פעולות אוטומטית, עם מסנן ריק או <code dir="ltr">.*</code>, יאשר כל בקשת הרשאה, כולל כתיבת קבצים והרצת פקודות. התיעוד ממליץ להשאיר את המסנן צר ככל האפשר.</p>
+<h2 id="h-7">בטיחות ומגבלות של hooks</h2>
+<ul><li><strong>hook רץ עם כל ההרשאות שלכם.</strong> אזהרת האבטחה בתיעוד ברורה: hooks מסוג command מריצים פקודות עם הרשאות המשתמש המלאות שלכם, ויכולים לשנות, למחוק או לקרוא כל קובץ שהחשבון שלכם יכול לגשת אליו. קוראים ובודקים כל hook לפני שמוסיפים אותו.</li><li><strong>תיקייה של מישהו אחר.</strong> בסשן רגיל, קלוד קוד לא מריץ hooks מקובצי הגדרות עד שאישרתם את חלון האמון (trust) של התיקייה. אם קיבלתם פרויקט מאחרים, הסתכלו בתיקיית <code dir="ltr">.claude</code> שלו לפני שאתם מאשרים.</li><li><strong>hook לא מפעיל פקודות של קלוד קוד.</strong> hook מסוג command מתקשר רק דרך פלט וקוד יציאה. הוא לא יכול להריץ פקודה כמו <code dir="ltr">/compact</code> או להפעיל כלי של קלוד.</li><li><strong>hook לא מחליף אתכם.</strong> hook יכול לחסום עריכה של קובץ מסוים, אבל הוא לא יבדוק אם תיאור מוצר שקלוד כתב מדויק. את זה עדיין קוראים בעצמכם.</li></ul>
+<p>ומתי לא צריך hook בכלל? אם כל מה שאתם רוצים הוא לאסור עריכה של קובץ אחד, כלל <code dir="ltr">deny</code> בהגדרות ההרשאות פשוט יותר. hook שווה את המאמץ כשצריך הודעה מותאמת לקלוד, לוגיקה (למשל &quot;לחסום רק אם...&quot;) או פעולה נוספת, כמו התראה או רישום ללוג.</p>
+<h2 id="h-8">איך מכבים או מסירים hook</h2>
+<ul><li><strong>הסרה:</strong> מוחקים את הרשומה של ה-hook מקובץ ההגדרות.</li><li><strong>כיבוי זמני של כולם:</strong> מוסיפים לקובץ ההגדרות <code dir="ltr">&quot;disableAllHooks&quot;: true</code>. לפי התיעוד, אין דרך לכבות hook אחד ולהשאיר אותו בהגדרות.</li></ul>
+<div class="code"><span class="lbl">settings.json</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>{
+  &quot;disableAllHooks&quot;: true
+}</code></pre></div>
+<h2 id="h-9">מה הלאה</h2>
+<p>אם עוד לא כתבתם קובץ הוראות לפרויקט, התחילו ממנו: המדריך <a href="/blog/claude-md/">CLAUDE.md לעסקים</a> מסביר מה לכתוב בו, ו-hooks משלימים אותו בדיוק במקום שבו הנחיה לא מספיקה. מי שעוד לא התקין את הכלי ימצא את כל הצעדים ב<a href="/claude-code/">מדריך קלוד קוד למתחילים</a>.</p>
+<p>את הפרטים המלאים, כולל כל האירועים ופורמט הקלט והפלט, תמצאו במדריך ה-hooks הרשמי (<a href="https://code.claude.com/docs/en/hooks-guide" target="_blank" rel="noopener">Automate actions with hooks</a>) ובעמוד המפרט (<a href="https://code.claude.com/docs/en/hooks" target="_blank" rel="noopener">Hooks reference</a>). העובדות במדריך הזה נבדקו מולם ב-31 בדצמבר 2026. הכלי מתעדכן מהר, ולכן לפני שבונים hook מורכב, שווה לפתוח אותם שוב.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>מה זה hooks בקלוד קוד?</summary><p>פקודות שאתם מגדירים בקובץ ההגדרות, וקלוד קוד מריץ אותן לבד ברגעים קבועים: לפני שהוא משתמש בכלי, אחרי עריכת קובץ, כשהוא מחכה לאישור שלכם או כשהוא מסיים לענות. ההבדל מהוראה רגילה הוא שה-hook רץ בכל פעם, ולא תלוי בזה שקלוד יזכור.</p></details><details><summary>איפה מגדירים hooks?</summary><p>בקובץ settings.json, בתוך מפתח בשם hooks. בקובץ ~/.claude/settings.json הם חלים על כל הפרויקטים שלכם, ובקובץ .claude/settings.json שבתיקיית הפרויקט הם חלים רק על הפרויקט. הפקודה /hooks מציגה את כל מה שמוגדר, אבל רק לקריאה.</p></details><details><summary>צריך לדעת לתכנת כדי להגדיר hook?</summary><p>לא בהכרח. התיעוד הרשמי מציין שאפשר לתאר לקלוד קוד במילים מה אתם רוצים, והוא יכתוב את ה-hook. מה שכן צריך: לקרוא את מה שהוא כתב, להבין בערך מה הפקודה עושה, ולבדוק שהיא עובדת לפני שסומכים עליה.</p></details><details><summary>מה ההבדל בין hook לבין CLAUDE.md?</summary><p>CLAUDE.md הוא הנחיה: קלוד קורא אותו ומשתדל לעמוד בו. hook הוא פקודה שרצה בכל פעם שהאירוע קורה, וחלק מה-hooks יכולים גם לחסום פעולה. כלל שאסור לעבור עליו מגדירים ב-hook או בהרשאות, ולא רק ב-CLAUDE.md.</p></details><details><summary>איך מכבים hooks זמנית?</summary><p>מוסיפים לקובץ ההגדרות את השורה &quot;disableAllHooks&quot;: true. אין דרך לכבות hook אחד ולהשאיר אותו בהגדרות, ולכן כדי להסיר hook מסוים מוחקים את הרשומה שלו מהקובץ.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-chrome/"><span class="k">יכולות</span><h3>claude in chrome: מה התוסף של קלוד עושה ואיך עובדים איתו בזהירות</h3><p>מה זה claude in chrome, איך מתקינים את התוסף, אילו מצבי הרשאות יש, דוגמה מלאה להשוואת מתחרים בכמה לשוניות, ומה אסור לתת לו לעשות בדפדפן.</p><span class="v"><time datetime="2026-12-30">30 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-content-calendar/"><span class="k">שיווק</span><h3>לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק</h3><p>איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.</p><span class="v"><time datetime="2026-12-29">29 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a><a class="g" href="/blog/claude-customer-service/"><span class="k">שימושים</span><h3>שירות לקוחות עם קלוד: פרויקט ידע, תבניות תשובה וניתוח פניות</h3><p>איך בונים שירות לקוחות עם קלוד: פרויקט עם מדיניות החנות, הוראות קבועות, טיוטות תשובה שנשענות רק על המדיניות, ניתוח פניות ממיין CSV ובניית מאגר שאלות נפוצות.</p><span class="v"><time datetime="2026-12-28">28 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="hooks בקלוד קוד">
+    <label class="vh" for="em-hooks בקלוד קוד">כתובת מייל</label>
+    <input id="em-hooks בקלוד קוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2026 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=myb25ttw" defer></script>
+</body>
+</html>
