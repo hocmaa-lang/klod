@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>סוכנים בקלוד קוד (subagents): איך מפצלים משימה גדולה, עם דוגמה | קלוד בקליק</title>
+<meta name="description" content="מה הם סוכנים בקלוד קוד (subagents), מתי הם עוזרים ומתי לא, ודוגמה מלאה למוכר: ניתוח ביקורות של שלושה מתחרים במקביל, וסוכן קבוע שבודק ליסטינגים.">
+<link rel="canonical" href="https://klod.ez-commerce.net/blog/claude-code-subagents/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="קלוד בקליק">
+<meta property="og:title" content="סוכנים בקלוד קוד (subagents): איך מפצלים משימה גדולה, עם דוגמה | קלוד בקליק">
+<meta property="og:description" content="מה הם סוכנים בקלוד קוד (subagents), מתי הם עוזרים ומתי לא, ודוגמה מלאה למוכר: ניתוח ביקורות של שלושה מתחרים במקביל, וסוכן קבוע שבודק ליסטינגים.">
+<meta property="og:url" content="https://klod.ez-commerce.net/blog/claude-code-subagents/">
+<meta property="og:image" content="https://klod.ez-commerce.net/assets/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2323ff">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="קלוד בקליק" href="https://klod.ez-commerce.net/rss.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Karantina:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/site.css?v=mychlvrp">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-69C2K6RE14"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-69C2K6RE14");</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קלוד בקליק","item":"https://klod.ez-commerce.net/"},{"@type":"ListItem","position":2,"name":"בלוג","item":"https://klod.ez-commerce.net/blog/"},{"@type":"ListItem","position":3,"name":"סוכנים בקלוד קוד (subagents): איך מפצלים משימה גדולה, עם דוגמה","item":"https://klod.ez-commerce.net/blog/claude-code-subagents/"}]},{"@type":"BlogPosting","headline":"סוכנים בקלוד קוד (subagents): איך מפצלים משימה גדולה, עם דוגמה","description":"מה הם סוכנים בקלוד קוד (subagents), מתי הם עוזרים ומתי לא, ודוגמה מלאה למוכר: ניתוח ביקורות של שלושה מתחרים במקביל, וסוכן קבוע שבודק ליסטינגים.","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"he-IL","mainEntityOfPage":"https://klod.ez-commerce.net/blog/claude-code-subagents/","image":"https://klod.ez-commerce.net/assets/img/og.jpg","keywords":"סוכנים בקלוד קוד","wordCount":1493,"author":{"@id":"https://klod.ez-commerce.net/#dvir","@type":"Person","name":"דביר כהן","url":"https://klod.ez-commerce.net/about/"},"publisher":{"@id":"https://klod.ez-commerce.net/#dvir"}},{"@type":"Person","@id":"https://klod.ez-commerce.net/#dvir","name":"דביר כהן","alternateName":"Dvir Cohen","jobTitle":"מייסד EZ-Commerce, יזם ומרצה ל-AI באיקומרס","image":"https://klod.ez-commerce.net/assets/img/dvir-sm.jpg","url":"https://klod.ez-commerce.net/about/","worksFor":{"@type":"Organization","name":"EZ-Commerce","url":"https://ez-commerce.net"},"alumniOf":{"@type":"CollegeOrUniversity","name":"אוניברסיטת בן-גוריון בנגב"},"knowsAbout":["Claude","Claude Code","בינה מלאכותית לעסקים","איקומרס","Amazon","Shopify"],"sameAs":["https://ez-commerce.net","https://consulting.ez-commerce.net/about/"]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מה זה סוכנים בקלוד קוד?","acceptedAnswer":{"@type":"Answer","text":"סוכן משנה (subagent) הוא עוזר שקלוד קוד מפעיל לצורך משימת צד. הוא עובד בחלון הקשר נפרד, עם הנחיות וכלים משלו, ומחזיר לשיחה הראשית רק סיכום. ככה השיחה הראשית לא מתמלאת בתוכן של קבצים, לוגים ותוצאות חיפוש."}},{"@type":"Question","name":"איפה שומרים סוכן שיצרתי?","acceptedAnswer":{"@type":"Answer","text":"סוכן הוא קובץ Markdown עם כותרת YAML. בתיקייה .claude/agents/ שבפרויקט הוא זמין רק בפרויקט, ובתיקייה ~/.claude/agents/ הוא זמין בכל הפרויקטים שלכם. השדות היחידים שחובה למלא הם name ו-description."}},{"@type":"Question","name":"סוכנים חוסכים במכסת השימוש?","acceptedAnswer":{"@type":"Answer","text":"לא בהכרח. לפי התיעוד, כל סוכן שולח בקשות משלו, והן נספרות באותה מכסה של השיחה הראשית. מה שהם חוסכים הוא מקום בחלון ההקשר של השיחה הראשית. אפשר להוזיל סוכן פשוט אם מגדירים לו מודל קל יותר, כמו haiku."}},{"@type":"Question","name":"הסוכן רואה את מה שכתבתי בשיחה?","acceptedAnswer":{"@type":"Answer","text":"לא. סוכן רגיל מתחיל עם הקשר נקי: הוא לא רואה את היסטוריית השיחה ואת הקבצים שקלוד כבר קרא. הוא מקבל הודעת משימה שקלוד כותב לו, ואת קובצי ה-CLAUDE.md. לכן מה שחשוב כותבים במפורש בבקשה."}},{"@type":"Question","name":"איך מפעילים סוכן מסוים?","acceptedAnswer":{"@type":"Answer","text":"שלוש דרכים: לכתוב את שמו בבקשה רגילה (למשל Use the listing-checker subagent), לכתוב @ ולבחור אותו מהרשימה, או להפעיל את כל הסשן בתור הסוכן עם הפקודה claude --agent ושם הסוכן."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+<nav class="top" aria-label="ראשי"><div class="in">
+  <a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a>
+  <div class="links"><a href="/guides/">מדריכים</a><a href="/claude-code/">קלוד קוד</a><a href="/blog/" aria-current="page">בלוג</a><a href="/workshops/">סדנאות לצוותים</a><a href="/about/">מי אני</a></div>
+  <a class="btn p sm" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener">לקורס</a>
+</div></nav>
+<main id="main">
+<article class="post">
+<header class="post-hero band"><div class="wrap narrow">
+  <nav class="crumbs" aria-label="פירורי לחם"><a href="/">קלוד בקליק</a><span>›</span><a href="/blog/">בלוג</a></nav>
+  <h1>סוכנים בקלוד קוד (subagents): איך מפצלים משימה גדולה, עם דוגמה</h1>
+  <p class="lede">מה הם סוכנים בקלוד קוד (subagents), מתי הם עוזרים ומתי לא, ודוגמה מלאה למוכר: ניתוח ביקורות של שלושה מתחרים במקביל, וסוכן קבוע שבודק ליסטינגים.</p>
+  <div class="byline"><img src="/assets/img/dvir-sm.jpg" alt="" width="44" height="44"><span><b>דביר כהן</b> · מייסד EZ-Commerce<br><time datetime="2027-01-01">1 בינואר 2027</time> · 7 דקות קריאה</span></div>
+</div></header>
+<div class="wrap post-grid">
+  <aside class="toc" aria-label="תוכן העניינים"><b>במדריך הזה</b><ol><li><a href="#h-1">מה זה סוכנים בקלוד קוד, ולמה צריך אותם</a></li><li><a href="#h-2">הסוכנים המובנים: קלוד קוד כבר משתמש בהם</a></li><li><a href="#h-3">מתי להשתמש בסוכנים, ומתי עדיף לא</a></li><li><a href="#h-4">דוגמה מלאה: ניתוח ביקורות של שלושה מתחרים במקביל</a></li><li><a href="#h-5">איך בונים סוכן קבוע משלכם</a></li><li><a href="#h-6">שלוש דרכים להפעיל סוכן</a></li><li><a href="#h-7">תקלות נפוצות עם סוכנים בקלוד קוד</a></li><li><a href="#h-8">מה סוכנים לא עושים</a></li><li><a href="#h-9">מה הלאה</a></li></ol></aside>
+  <div class="prose"><aside class="answer"><p>סוכנים בקלוד קוד (Claude Code subagents) הם עוזרים שקלוד קוד מפעיל למשימות צד: כל סוכן עובד בחלון הקשר נפרד, עם הנחיות וכלים משלו, ומחזיר לשיחה הראשית רק סיכום. משתמשים בהם כשמשימה מתפצלת לחלקים עצמאיים, למשל ניתוח ביקורות של שלושה מתחרים במקביל, או כשרוצים &quot;עובד קבוע&quot; עם כללים והרשאות מוגבלות, כמו סוכן שבודק ליסטינגים ולא יכול לערוך קבצים.</p></aside>
+<p>רוב המדריכים על סוכנים בקלוד קוד נכתבו למתכנתים: סוכן שבודק קוד, סוכן שמריץ בדיקות. אבל אותו מנגנון עובד מצוין גם למוכר אונליין, כי הרבה מהעבודה שלו היא קריאה של הרבה חומר כדי להגיע לתשובה קצרה. במדריך הזה נבין מה סוכן עושה ומה הוא לא עושה, נריץ דוגמה מלאה על ביקורות של מתחרים, ונבנה סוכן קבוע שאפשר להשתמש בו כל שבוע.</p>
+<h2 id="h-1">מה זה סוכנים בקלוד קוד, ולמה צריך אותם</h2>
+<p>כל שיחה בקלוד קוד עובדת בתוך חלון הקשר מוגבל. כשקלוד קורא שלושה קובצי ביקורות ארוכים, כל הטקסט הזה נכנס לשיחה ונשאר בה, גם אחרי שכבר הפקתם ממנו את מה שצריך. שיחה עמוסה פוגעת בדיוק, וגם מתקרבת מהר יותר לסיכום האוטומטי.</p>
+<p>סוכן משנה פותר את זה. קלוד כותב לסוכן הודעת משימה, הסוכן קורא את החומר בחלון משלו, ולשיחה הראשית חוזר רק הסיכום. לפי <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">התיעוד הרשמי על subagents</a>, זה השימוש המרכזי: משימת צד שהייתה מציפה את השיחה בתוצאות חיפוש, לוגים או תוכן קבצים שלא תחזרו אליהם.</p>
+<p>התיעוד מונה עוד כמה יתרונות:</p>
+<ul><li><strong>הגבלת כלים.</strong> אפשר להגדיר סוכן שיכול רק לקרוא, בלי לערוך.</li><li><strong>שימוש חוזר.</strong> סוכן שנשמר בתיקייה האישית זמין בכל הפרויקטים.</li><li><strong>התמחות.</strong> לכל סוכן יש הנחיות משלו, למשל &quot;אתה בודק ליסטינגים לפי רשימת מילים אסורות&quot;.</li><li><strong>בחירת מודל.</strong> אפשר להריץ משימה פשוטה על מודל מהיר וזול יותר, כמו Haiku.</li></ul>
+<h2 id="h-2">הסוכנים המובנים: קלוד קוד כבר משתמש בהם</h2>
+<p>גם אם לא הגדרתם שום סוכן, קלוד קוד מפעיל סוכנים מובנים כשהוא חושב שזה מתאים. שלושה שכדאי להכיר:</p>
+<div class="tbl"><table class="stack"><thead><tr><th>סוכן</th><th>מה הוא עושה</th><th>מה הוא לא יכול</th></tr></thead><tbody><tr><td data-l="סוכן">Explore</td><td data-l="מה הוא עושה">חיפוש וקריאה מהירים בקבצים של הפרויקט</td><td data-l="מה הוא לא יכול">לערוך או לכתוב קבצים</td></tr><tr><td data-l="סוכן">Plan</td><td data-l="מה הוא עושה">אוסף מידע ומתכנן, בזמן מצב תכנון</td><td data-l="מה הוא לא יכול">לערוך או לכתוב קבצים</td></tr><tr><td data-l="סוכן">General-purpose</td><td data-l="מה הוא עושה">משימות מרובות שלבים שדורשות גם חקירה וגם שינוי</td><td data-l="מה הוא לא יכול">אין הגבלה מיוחדת על כלים</td></tr></tbody></table></div>
+<p>פרט שמפתיע הרבה משתמשים: לפי התיעוד, Explore ו-Plan מתחילים בלי קובצי ה-CLAUDE.md שלכם, כדי שהחיפוש יהיה מהיר וזול. השיחה הראשית עדיין קוראת את הכללים שלכם כשהיא מקבלת את התוצאות, אבל אם כלל חייב להגיע לסוכן עצמו, התיעוד ממליץ לכתוב אותו שוב בבקשה.</p>
+<h2 id="h-3">מתי להשתמש בסוכנים, ומתי עדיף לא</h2>
+<p>התיעוד נותן כלל פשוט. ככה הוא נראה בעבודה של מוכר:</p>
+<p><strong>סוכן מתאים כש:</strong></p>
+<ul><li>המשימה מייצרת הרבה פלט שלא תצטרכו בשיחה הראשית, כמו קריאה של אלפי ביקורות או דוח חיפוש ארוך.</li><li>יש כמה חלקים עצמאיים שאפשר להריץ במקביל, כמו שלושה מתחרים או חמש קטגוריות.</li><li>רוצים להגביל כלים או הרשאות, כמו סוכן שרק קורא.</li></ul>
+<p><strong>השיחה הראשית עדיפה כש:</strong></p>
+<ul><li>צריך הרבה הלוך ושוב ותיקונים, למשל ניסוח של תיאור מוצר.</li><li>השלבים תלויים זה בזה וחולקים הרבה הקשר.</li><li>זה שינוי קטן ומהיר. סוכן מתחיל מאפס, ולוקח לו זמן לאסוף הקשר.</li></ul>
+<p>ועוד דבר שחשוב להבין לפני שמתחילים: סוכנים לא חוסכים במכסה. לפי התיעוד, כל סוכן שולח בקשות משלו, והן נספרות באותה מכסת שימוש של השיחה הראשית. שלושה סוכנים במקביל הם שלוש עבודות, לא אחת. את הניצול בודקים עם <code dir="ltr">/usage</code>, ואת המחירים בעמוד <a href="https://claude.com/pricing" target="_blank" rel="noopener">המחירים הרשמי</a>.</p>
+<h2 id="h-4">דוגמה מלאה: ניתוח ביקורות של שלושה מתחרים במקביל</h2>
+<p>נניח שאתם מוכרים קרש חיתוך מעץ, ואספתם ביקורות של שלושה מתחרים לשלושה קבצים. המטרה: לדעת על מה הלקוחות שלהם מתלוננים, כדי לשפר את הליסטינג שלכם. זו משימה מושלמת לסוכנים, כי כל קובץ עומד בפני עצמו, והשיחה הראשית צריכה רק את השורה התחתונה.</p>
+<p><strong>שלב 1: הכנה.</strong> יוצרים תיקייה חדשה, ובתוכה תיקייה בשם <code dir="ltr">reviews</code> עם שלושה קבצים: <code dir="ltr">competitor-a.csv</code>, <code dir="ltr">competitor-b.csv</code>, <code dir="ltr">competitor-c.csv</code>. עובדים על עותקים. נכנסים לתיקייה בטרמינל ומפעילים:</p>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude</code></pre></div>
+<p><strong>שלב 2: הבקשה.</strong> לוחצים Shift+Tab עד שמופיע <code dir="ltr">plan mode on</code>, ושולחים:</p>
+<div class="code"><span class="lbl">בקשה לקלוד קוד</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>בתיקייה reviews יש שלושה קבצי ביקורות של מתחרים.
+תפעיל שלושה subagents נפרדים, אחד לכל קובץ, שירוצו במקביל.
+כל סוכן צריך להחזיר רק:
+1. כמה ביקורות יש בקובץ, וכמה מהן עם 1 או 2 כוכבים
+2. חמש התלונות שחוזרות הכי הרבה, עם מספר הביקורות שמזכירות כל אחת
+3. ציטוט קצר אחד לכל תלונה, מילה במילה מהקובץ
+הסוכנים לא עורכים ולא יוצרים שום קובץ.
+אחרי שכולם מסיימים, תבנה טבלה אחת שמשווה בין שלושת המתחרים,
+ותשמור אותה בקובץ complaints.md.
+תציג תוכנית לפני שאתה מתחיל.</code></pre></div>
+<p><strong>שלב 3: התוכנית.</strong> קלוד יציג תוכנית שמתארת את שלושת הסוכנים ואת הטבלה המסכמת. כשמאשרים, בוחרים <strong>Yes, manually approve edits</strong>, כדי שקלוד יבקש אישור לפני שהוא כותב את <code dir="ltr">complaints.md</code>.</p>
+<p><strong>מה תראו בזמן הריצה:</strong> לפי התיעוד, סוכנים שקלוד מפעיל מהשיחה הראשית רצים כברירת מחדל ברקע, ואפשר להמשיך לעבוד בינתיים. אם סוכן צריך אישור על פעולה, הבקשה מופיעה בשיחה הראשית עם השם של הסוכן. כשסוכן מסיים, התוצאה שלו מגיעה לקלוד, וקלוד מחכה שכולם יסיימו לפני שהוא מסכם. כדי לראות מה סוכן עשה, כותבים <code dir="ltr">/tasks</code> ופותחים אותו. סוכן שסיים נשאר ברשימה רק לזמן קצר, כך שכדאי להציץ בזמן שהוא רץ.</p>
+<p><strong>שלב 4: בודקים את התוצאה.</strong> מספרים מסוכנים צריך לבדוק כמו כל מספר אחר. שולחים:</p>
+<div class="code"><span class="lbl">בדיקה</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תבדוק בעצמך, בלי סוכנים: כמה שורות יש בכל אחד משלושת הקבצים?
+תשווה למספר הביקורות שכל סוכן דיווח, ותבחר שני ציטוטים מהטבלה
+ותראה לי את השורה המקורית שלהם בקובץ.</code></pre></div>
+<p>אם המספרים לא תואמים, בדרך כלל הסיבה היא קובץ עם ביקורות שנשברו לכמה שורות. מבקשים מקלוד לספור לפי עמודת המזהה של הביקורת ולא לפי שורות.</p>
+<p><strong>שלב 5: משתמשים בתוצאה.</strong> עכשיו, בשיחה הראשית שעדיין נקייה, אפשר לבקש: &quot;לפי complaints.md, תציע שלושה משפטים לליסטינג שלנו שעונים על התלונות, בלי טענות שאי אפשר להוכיח&quot;. מי שרוצה להעמיק בניתוח עצמו ימצא עוד שיטות במדריך <a href="/blog/claude-product-reviews-analysis/">ניתוח ביקורות מוצרים עם קלוד</a>.</p>
+<h2 id="h-5">איך בונים סוכן קבוע משלכם</h2>
+<p>הדוגמה הקודמת השתמשה בסוכנים זמניים שקלוד יצר לצורך המשימה. כשחוזרים על אותה עבודה כל שבוע, שווה להגדיר סוכן קבוע. סוכן כזה הוא קובץ Markdown: למעלה כותרת YAML עם ההגדרות, ולמטה ההנחיות שלו.</p>
+<p><strong>איפה שומרים אותו:</strong></p>
+<div class="tbl"><table class="stack"><thead><tr><th>מיקום</th><th>זמין ב...</th><th>מתאים ל...</th></tr></thead><tbody><tr><td data-l="מיקום"><code dir="ltr">.claude/agents/</code> בתוך הפרויקט</td><td data-l="זמין ב...">הפרויקט הזה בלבד</td><td data-l="מתאים ל...">סוכן של מותג מסוים, שאפשר לשתף עם הצוות</td></tr><tr><td data-l="מיקום"><code dir="ltr">~/.claude/agents/</code></td><td data-l="זמין ב...">כל הפרויקטים שלכם</td><td data-l="מתאים ל...">סוכן כללי שלכם</td></tr></tbody></table></div>
+<p><strong>דוגמה: סוכן שבודק ליסטינגים ולא יכול לערוך.</strong> הדרך הקלה היא לבקש מקלוד לכתוב אותו. לפי התיעוד, הפקודה <code dir="ltr">/agents</code> בגרסאות החדשות רק מזכירה לבקש מקלוד או לערוך את התיקייה ישירות, ולכן פשוט מבקשים:</p>
+<div class="code"><span class="lbl">בקשה לקלוד קוד</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>תיצור subagent בשם listing-checker בתיקייה .claude/agents/ של הפרויקט.
+הוא בודק טקסט של ליסטינג מול הקובץ rules/forbidden.txt ומחזיר טבלה:
+המשפט הבעייתי, איזה כלל הוא מפר, והצעה לניסוח אחר.
+הוא רק קורא: tools יהיו Read, Grep, Glob בלבד.
+model: sonnet. התיאור צריך להיות קצר וברור, כדי שתדע מתי להשתמש בו.
+תראה לי את הקובץ המלא אחרי שתיצור אותו.</code></pre></div>
+<p>הקובץ שיתקבל צריך להיראות בערך כך:</p>
+<div class="code"><span class="lbl">.claude/agents/listing-checker.md</span><button class="copy" type="button">העתקה</button><pre dir="rtl"><code>---
+name: listing-checker
+description: Checks listing text against rules/forbidden.txt. Use before publishing any listing or product description.
+tools: Read, Grep, Glob
+model: sonnet
+---
+
+אתה בודק ליסטינגים של חנות אונליין.
+1. קרא את rules/forbidden.txt.
+2. קרא את הטקסט שקיבלת לבדיקה.
+3. החזר טבלה: המשפט הבעייתי, הכלל שהוא מפר, הצעה לניסוח אחר.
+אל תמציא כללים שלא מופיעים בקובץ. אם לא מצאת בעיות, כתוב זאת במפורש.</code></pre></div>
+<p>כמה דברים שהתיעוד מסביר על הקובץ הזה:</p>
+<ul><li><strong>רק <code dir="ltr">name</code> ו-<code dir="ltr">description</code> חובה.</strong> בלי <code dir="ltr">tools</code>, הסוכן יורש את כל הכלים שזמינים לסוכנים.</li><li><strong>ה-description קובע מתי קלוד ישתמש בו.</strong> קלוד בוחר סוכן לפי התיאור. מי שרוצה שקלוד ישתמש בסוכן גם בלי בקשה מפורשת, יכול להוסיף לתיאור ביטוי כמו &quot;use proactively&quot;.</li><li><strong><code dir="ltr">model</code></strong> מקבל <code dir="ltr">sonnet</code>, <code dir="ltr">opus</code>, <code dir="ltr">haiku</code>, <code dir="ltr">fable</code> או <code dir="ltr">inherit</code>, שאומר להשתמש במודל של השיחה.</li><li><strong>אין צורך להפעיל מחדש.</strong> לפי התיעוד, קלוד קוד מזהה קובץ חדש או שינוי בתיקייה תוך כמה שניות. אם הסוכן לא נמצא, מפעילים את קלוד קוד מחדש.</li></ul>
+<p><strong>בדיקה שהסוכן עובד:</strong> יוצרים קובץ <code dir="ltr">test-listing.txt</code> עם משפט אחד שמופיע ב-<code dir="ltr">forbidden.txt</code> בכוונה, ושולחים:</p>
+<div class="code"><span class="lbl">בדיקה</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>Use the listing-checker subagent to check test-listing.txt</code></pre></div>
+<p>התוצאה הנכונה: טבלה שמזהה את המשפט שהכנסתם. אם הסוכן לא מצא אותו, בדרך כלל הבעיה בהנחיות או בשם הקובץ של הכללים.</p>
+<h2 id="h-6">שלוש דרכים להפעיל סוכן</h2>
+<ol><li><strong>בשפה רגילה:</strong> כותבים את שם הסוכן בבקשה, וקלוד מחליט אם להעביר אליו. זה מה שעשינו בבדיקה.</li><li><strong>עם @:</strong> כותבים <code dir="ltr">@</code> ובוחרים את הסוכן מהרשימה, או מקלידים <code dir="ltr">@agent-listing-checker</code>. ככה קלוד מפעיל את הסוכן הזה למשימה.</li><li><strong>כל הסשן בתור הסוכן:</strong> מפעילים מהטרמינל:</li></ol>
+<div class="code"><span class="lbl">bash</span><button class="copy" type="button">העתקה</button><pre dir="ltr"><code>claude --agent listing-checker</code></pre></div>
+<p>במצב הזה השיחה הראשית עצמה מקבלת את ההנחיות, את הכלים ואת המודל של הסוכן. מתאים לסשן שכולו בדיקת ליסטינגים.</p>
+<h2 id="h-7">תקלות נפוצות עם סוכנים בקלוד קוד</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>מה קורה</th><th>הסיבה</th><th>מה עושים</th></tr></thead><tbody><tr><td data-l="מה קורה">הסוכן לא מופיע ולא מופעל</td><td data-l="הסיבה">חסר <code dir="ltr">description</code>, הכותרת לא מתחילה בשורה הראשונה של הקובץ, או שה-YAML לא תקין</td><td data-l="מה עושים">לפי התיעוד, קלוד קוד מדלג על קבצים כאלה. מתקנים, ומפעילים עם <code dir="ltr">claude --debug</code> כדי לראות את הסיבה בלוג</td></tr><tr><td data-l="מה קורה">הגבלתי כלים והסוכן עדיין שינה קובץ</td><td data-l="הסיבה">השארתם לו <code dir="ltr">Bash</code></td><td data-l="מה עושים">התיעוד מזהיר שסוכן עם Bash יכול לשנות קבצים דרך פקודות. לסוכן שרק קורא, משאירים <code dir="ltr">Read, Grep, Glob</code></td></tr><tr><td data-l="מה קורה">הסוכן התעלם מכלל שסיכמנו בשיחה</td><td data-l="הסיבה">סוכן לא רואה את היסטוריית השיחה</td><td data-l="מה עושים">כותבים את הכלל בבקשה, או בהנחיות של הסוכן. כללים קבועים שמים ב-CLAUDE.md</td></tr><tr><td data-l="מה קורה">שדה כמו <code dir="ltr">permissionMode</code> לא משפיע</td><td data-l="הסיבה">השיחה הראשית במצב auto או acceptEdits</td><td data-l="מה עושים">לפי התיעוד, במצבים האלה הסוכן רץ באותו מצב של השיחה. ההגדרה של הסוכן משפיעה כשהשיחה במצב ידני (<code dir="ltr">default</code>) או <code dir="ltr">dontAsk</code></td></tr><tr><td data-l="מה קורה">המכסה נגמרת מהר</td><td data-l="הסיבה">כמה סוכנים רצים במקביל, וכל אחד צורך משלו</td><td data-l="מה עושים">מריצים פחות סוכנים, או מגדירים <code dir="ltr">model: haiku</code> לסוכן שעושה עבודה פשוטה</td></tr><tr><td data-l="מה קורה">השיחה הראשית התמלאה למרות הסוכנים</td><td data-l="הסיבה">ביקשתם מכל סוכן דוח מפורט</td><td data-l="מה עושים">מגדירים לסוכן מה בדיוק להחזיר, כמו בדוגמה: מספרים, חמש תלונות, ציטוט אחד</td></tr></tbody></table></div>
+<h2 id="h-8">מה סוכנים לא עושים</h2>
+<ul><li><strong>הם לא חכמים יותר מהשיחה הראשית.</strong> סוכן הוא אותו קלוד עם הקשר נקי והנחיות ממוקדות. אם הבקשה עמומה, גם התוצאה שלו תהיה עמומה.</li><li><strong>הם לא מחליפים בדיקה.</strong> סיכום של סוכן הוא טקסט שעוד לא ראיתם את המקור שלו. מספרים, ציטוטים וטענות בודקים מול הקובץ, כמו בשלב 4.</li><li><strong>הם עובדים בתוך סשן אחד.</strong> כל סוכן מחזיר את התוצאה לקלוד, וקלוד מעביר הלאה מה שצריך. להרצה של הרבה סשנים עצמאיים במקביל, או לצוות סשנים מתואם, התיעוד מפנה ל-background agents ול-agent teams.</li><li><strong>הגבלת כלים היא לא נעילה מלאה.</strong> כלל שאסור לעבור עליו, כמו &quot;לעולם לא לערוך את קובץ המחירים&quot;, מגדירים בהרשאות או ב-hook. ראו את המדריך <a href="/blog/claude-code-hooks/">hooks בקלוד קוד</a>.</li></ul>
+<h2 id="h-9">מה הלאה</h2>
+<p>אם אתם רק מתחילים, עדיף קודם להכיר את העבודה הרגילה: <a href="/claude-code/">מדריך קלוד קוד למתחילים</a> עובר על ההתקנה, מצבי ההרשאות ו-CLAUDE.md. אחרי זה, הסוכן הראשון שכדאי לבנות הוא סוכן שרק קורא ובודק, כמו <code dir="ltr">listing-checker</code>, כי אין לו דרך לקלקל משהו.</p>
+<p>העובדות במדריך נבדקו ב-1 בינואר 2027 מול העמוד <a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener">Create custom subagents</a> בתיעוד הרשמי של קלוד קוד. הכלי מתעדכן מהר, ולכן לפני שבונים מערך של כמה סוכנים, שווה לפתוח אותו שוב.</p>
+  <h2 id="faq">שאלות נפוצות</h2><div class="faq"><details><summary>מה זה סוכנים בקלוד קוד?</summary><p>סוכן משנה (subagent) הוא עוזר שקלוד קוד מפעיל לצורך משימת צד. הוא עובד בחלון הקשר נפרד, עם הנחיות וכלים משלו, ומחזיר לשיחה הראשית רק סיכום. ככה השיחה הראשית לא מתמלאת בתוכן של קבצים, לוגים ותוצאות חיפוש.</p></details><details><summary>איפה שומרים סוכן שיצרתי?</summary><p>סוכן הוא קובץ Markdown עם כותרת YAML. בתיקייה .claude/agents/ שבפרויקט הוא זמין רק בפרויקט, ובתיקייה ~/.claude/agents/ הוא זמין בכל הפרויקטים שלכם. השדות היחידים שחובה למלא הם name ו-description.</p></details><details><summary>סוכנים חוסכים במכסת השימוש?</summary><p>לא בהכרח. לפי התיעוד, כל סוכן שולח בקשות משלו, והן נספרות באותה מכסה של השיחה הראשית. מה שהם חוסכים הוא מקום בחלון ההקשר של השיחה הראשית. אפשר להוזיל סוכן פשוט אם מגדירים לו מודל קל יותר, כמו haiku.</p></details><details><summary>הסוכן רואה את מה שכתבתי בשיחה?</summary><p>לא. סוכן רגיל מתחיל עם הקשר נקי: הוא לא רואה את היסטוריית השיחה ואת הקבצים שקלוד כבר קרא. הוא מקבל הודעת משימה שקלוד כותב לו, ואת קובצי ה-CLAUDE.md. לכן מה שחשוב כותבים במפורש בבקשה.</p></details><details><summary>איך מפעילים סוכן מסוים?</summary><p>שלוש דרכים: לכתוב את שמו בבקשה רגילה (למשל Use the listing-checker subagent), לכתוב @ ולבחור אותו מהרשימה, או להפעיל את כל הסשן בתור הסוכן עם הפקודה claude --agent ושם הסוכן.</p></details></div>
+  <section class="end-cta"><h2>רוצים ללמוד את זה איתי, בזמן אמת?</h2>
+  <div class="ec-grid">
+    <a class="ec" href="https://prompt.ez-commerce.net" target="_blank" rel="noopener"><span class="k">קורס אונליין</span><b>קורס פרומפטים לעסקים</b><span>שני מפגשי זום חיים וקבוצת וואטסאפ, עם פרק סיום על קלוד ו-Claude Code.</span><span class="go">לפרטי הקורס ←</span></a>
+    <a class="ec" href="/workshops/"><span class="k">לצוותים ולעסקים</span><b>סדנה או הטמעה בעסק</b><span>סדנה פרקטית לצוות, או שאני בונה לכם את הסוכנים, הדשבורדים והאוטומציות.</span><span class="go">לפרטים ←</span></a>
+  </div></section>
+  <div class="author-box"><img src="/assets/img/dvir-sm.jpg" alt="דביר כהן" width="88" height="88" loading="lazy"><div><b>על הכותב: דביר כהן</b><p>מייסד EZ-Commerce, בוגר מדעי המחשב מבן-גוריון. מוכר באמזון יותר מ-15 שנה ובונה לעצמו וללקוחות דשבורדים, סוכנים וכלי AI עם Claude. הרצה על אמזון, AI ו-Claude Code ב-AMAFEST UK 2026 בבירמינגהם.</p><a href="/about/">עוד עליי ←</a></div></div>
+  </div>
+</div>
+</article>
+<section class="band"><div class="wrap"><h2 class="sec">כדאי לקרוא גם</h2><div class="grid"><a class="g" href="/blog/claude-code-hooks/"><span class="k">קלוד קוד</span><h3>hooks בקלוד קוד: מה זה, ודוגמה פשוטה לבעל עסק</h3><p>מה זה hooks בקלוד קוד, איפה מגדירים אותם, ושתי דוגמאות לבעל עסק: התראה כשקלוד מחכה לכם, וחסימת עריכה של קובץ המחירים. כולל תקלות נפוצות.</p><span class="v"><time datetime="2026-12-31">31 בדצמבר 2026</time> · 7 דק׳ קריאה</span></a><a class="g" href="/blog/claude-chrome/"><span class="k">יכולות</span><h3>claude in chrome: מה התוסף של קלוד עושה ואיך עובדים איתו בזהירות</h3><p>מה זה claude in chrome, איך מתקינים את התוסף, אילו מצבי הרשאות יש, דוגמה מלאה להשוואת מתחרים בכמה לשוניות, ומה אסור לתת לו לעשות בדפדפן.</p><span class="v"><time datetime="2026-12-30">30 בדצמבר 2026</time> · 6 דק׳ קריאה</span></a><a class="g" href="/blog/claude-content-calendar/"><span class="k">שיווק</span><h3>לוח תוכן עם קלוד: תוכנית חודשית לרשתות מתוך הנתונים של העסק</h3><p>איך בונים לוח תוכן עם קלוד: פרויקט עם קובץ מותג, ניתוח הפוסטים שעבדו, טבלת אקסל לחודש שלם ובדיקה שאין בה תאריך, מבצע או טענה שלא אישרתם.</p><span class="v"><time datetime="2026-12-29">29 בדצמבר 2026</time> · 5 דק׳ קריאה</span></a></div></div></section>
+<section class="band sign" id="signup"><div class="wrap sign-in">
+  <div><h2>10 משימות איקומרס שקלוד עושה בשבילך</h2>
+    <ul><li>הפרומפטים המדויקים, מוכנים להעתקה</li><li>מותאם לאמזון, שופיפיי ואתרים בעברית</li><li>טיפ חדש פעם בשבוע, בלי ספאם</li></ul></div>
+  <div><form class="lead" novalidate data-topic="סוכנים בקלוד קוד">
+    <label class="vh" for="em-סוכנים בקלוד קוד">כתובת מייל</label>
+    <input id="em-סוכנים בקלוד קוד" name="email" type="email" placeholder="המייל שלך" autocomplete="email" required>
+    <input class="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn p" type="submit">שלחו לי</button>
+  </form><p class="form-msg" role="status" aria-live="polite"></p>
+  <p class="fine">המייל משמש רק לשליחת הרשימה והטיפים. אפשר להסיר בכל רגע.</p></div>
+</div></section>
+</main>
+<footer class="band ftr"><div class="wrap">
+  <div><a class="logo" href="/" aria-label="קלוד בקליק, לעמוד הבית">קלוד <i>בקליק</i></a><p>אתר עצמאי בעברית של דביר כהן, EZ-Commerce. האתר אינו קשור ל-Anthropic ואינו מטעמה. Claude הוא סימן מסחרי של Anthropic.</p></div>
+  <div><b>האתר</b><ul><li><a href="/guides/">כל המדריכים</a></li><li><a href="/blog/">בלוג</a></li><li><a href="/workshops/">סדנאות והטמעה</a></li><li><a href="/about/">מי אני</a></li><li><a href="/accessibility/">הצהרת נגישות</a></li></ul></div>
+  <div><b>יצירת קשר</b><ul><li>office.hocmaa@ez-commerce.net</li><li><a href="https://wa.me/972526789982" target="_blank" rel="noopener">וואטסאפ 052-678-9982</a></li><li><a href="https://ez-commerce.net" target="_blank" rel="noopener">EZ-Commerce</a></li></ul></div>
+</div><p class="copy">© 2027 דביר כהן · EZ-Commerce</p></footer>
+<script>window.SITE={"email":"office.hocmaa@ez-commerce.net","whatsapp":"972526789982","form":"https://formsubmit.co/ajax/hocmaa@gmail.com"};</script>
+<script src="/assets/js/site.js?v=mychlvrp" defer></script>
+</body>
+</html>
